@@ -3,65 +3,963 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>하루한칸랩 — 자취·공과금 디지털 상품 쇼케이스</title>
+  <title>하루한칸랩 — 자취 고정비·공과금 디지털 상품 쇼케이스</title>
+  <meta name="description" content="자취 1년차가 실제 고지서로 검산한 자취 고정비 도구. 무료 3분 점검표 12항목으로 새는 돈부터 찾고, 노션 자취 살림 OS와 실측 바이블 2027+자동계산기 4종으로 이어가세요.">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="canonical" href="https://fa0509-kor.github.io/haruhankhan-showcase/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="하루한칸랩">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="하루한칸랩 — 자취 고정비는 새는 곳이 정해져 있습니다">
+  <meta property="og:description" content="무료 자취 고정비 3분 점검표 12항목 · 노션 자취 살림 OS · 자취 고정비 방어 실측 바이블 2027 + 자동계산기 4종. 실제 구동 화면으로 확인하세요.">
+  <meta property="og:url" content="https://fa0509-kor.github.io/haruhankhan-showcase/">
+  <meta property="og:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="하루한칸랩 — 자취 고정비는 새는 곳이 정해져 있습니다">
+  <meta name="twitter:description" content="무료 3분 점검표 12항목부터 노션 자취 OS, 실측 바이블+자동계산기까지. 실제 구동 화면으로 확인하세요.">
+  <meta name="twitter:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-hero.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312503a'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
-    :root { color-scheme: light; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
+    :root {
+      --paper: #f7f4ed;
+      --paper-2: #eee8db;
+      --card: #fffdf8;
+      --ink: #17150f;
+      --ink-2: #5b5548;
+      --ink-3: #766e5e;
+      --line: rgba(23, 21, 15, 0.12);
+      --line-2: rgba(23, 21, 15, 0.22);
+      --forest: #12503a;
+      --forest-deep: #0c3a2a;
+      --forest-soft: #e6efe9;
+      --coral: #bd4e22;
+      --coral-deep: #9e3f1b;
+      --gold: #e2a35a;
+      --night: #12110d;
+      --night-ink: #f1eadf;
+      --night-soft: #b6ac9d;
+      --wrap: 1120px;
+      --shadow: 0 22px 50px -24px rgba(20, 40, 30, 0.28);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 32px 20px;
-      background: #faf7f0;
-      color: #2f2a22;
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-        "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-      line-height: 1.6;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      letter-spacing: -0.012em;
       word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    main {
-      width: 100%;
-      max-width: 560px;
-      background: #ffffff;
-      border: 1px solid #ece4d6;
-      border-radius: 20px;
-      padding: 36px 28px;
-      box-shadow: 0 10px 30px rgba(66, 48, 20, 0.06);
+    img { max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    p, h1, h2, h3, h4, figure { margin: 0; }
+    button { font: inherit; color: inherit; }
+    ::selection { background: rgba(197, 84, 42, 0.2); }
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px;
     }
-    .eyebrow {
-      margin: 0 0 10px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #b07a2a;
+    .skip:focus { top: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, .gallery:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 8px; }
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 44px); }
+    .sec { position: relative; padding: clamp(68px, 9vw, 116px) 0; scroll-margin-top: 84px; }
+    section[id] { scroll-margin-top: 84px; }
+
+    /* ---------- 상단 진행 바 · 헤더 ---------- */
+    .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 80; pointer-events: none; }
+    .progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--forest), var(--coral)); transform: scaleX(0); transform-origin: 0 50%; }
+    .site-header { position: fixed; inset: 0 0 auto 0; z-index: 70; transition: background-color .3s ease, box-shadow .3s ease; }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .site-header.scrolled { background: rgba(247, 244, 237, 0.88); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--line); }
+    .brand { display: inline-flex; align-items: baseline; gap: 8px; font-weight: 800; font-size: 18px; letter-spacing: -0.04em; white-space: nowrap; }
+    .brand small { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; color: var(--ink-3); }
+    .nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+    .nav a { position: relative; padding: 8px 0; font-size: 13.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+    .nav a:hover, .nav a.active { color: var(--ink); }
+    .nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; border-radius: 2px; background: var(--coral); }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 9px 16px;
+      border-radius: 999px; background: var(--forest); color: #fff; font-size: 13px; font-weight: 800; white-space: nowrap;
+      transition: background-color .2s ease, transform .2s ease;
     }
-    h1 {
-      margin: 0 0 14px;
-      font-size: clamp(24px, 5vw, 32px);
-      line-height: 1.3;
-      letter-spacing: -0.02em;
+    .header-cta:hover { background: var(--forest-deep); transform: translateY(-1px); }
+
+    /* ---------- 공통 타이포 · 버튼 ---------- */
+    .kicker { display: inline-flex; align-items: center; gap: 9px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--forest); text-transform: uppercase; }
+    .kicker::before { content: ""; width: 22px; height: 2px; background: var(--coral); border-radius: 2px; }
+    .kicker.light { color: var(--gold); }
+    .kicker.light::before { background: var(--gold); }
+    .sec-title { margin-top: 14px; font-size: clamp(30px, 4.2vw, 52px); font-weight: 800; line-height: 1.16; letter-spacing: -0.04em; text-wrap: balance; }
+    .sec-desc { margin-top: 16px; max-width: 640px; font-size: clamp(15px, 1.4vw, 16.5px); line-height: 1.8; color: var(--ink-2); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 52px; padding: 14px 26px; border: 1.5px solid transparent; border-radius: 999px;
+      font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; text-align: center; cursor: pointer;
+      transition: transform .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
-    p { margin: 0 0 12px; font-size: 16px; color: #4d453a; }
-    .note {
-      margin-top: 22px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: #f6f1e7;
-      font-size: 14px;
-      color: #6a5d4b;
+    .btn .arrow { font-weight: 700; transition: transform .2s ease; }
+    .btn:hover .arrow { transform: translateX(3px); }
+    .btn-primary { background: var(--coral); color: #fff; box-shadow: 0 14px 26px -14px rgba(197, 84, 42, 0.75); }
+    .btn-primary:hover { background: var(--coral-deep); transform: translateY(-2px); }
+    .btn-forest { background: var(--forest); color: #fff; box-shadow: 0 14px 26px -16px rgba(18, 80, 58, 0.7); }
+    .btn-forest:hover { background: var(--forest-deep); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
+    .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .btn-white { background: var(--card); color: var(--ink); }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.5); }
+    .btn-sm { min-height: 46px; padding: 11px 18px; font-size: 14px; }
+    .link-underline { font-size: 13.5px; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; opacity: .85; }
+    .link-underline:hover { opacity: 1; }
+
+    /* ---------- 스크롤 등장 ---------- */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .reveal.d1 { transition-delay: .08s; }
+    .js .reveal.d2 { transition-delay: .16s; }
+
+    /* ---------- 히어로 ---------- */
+    .hero { position: relative; overflow: hidden; padding: clamp(118px, 14vw, 158px) 0 clamp(36px, 4vw, 56px); }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(900px 520px at 84% 4%, rgba(18, 80, 58, 0.14), transparent 62%),
+        radial-gradient(680px 420px at 4% 2%, rgba(226, 163, 90, 0.2), transparent 60%);
     }
-    a { color: #8a5a14; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+    .hero h1 { margin-top: 18px; font-size: clamp(38px, 5.4vw, 66px); font-weight: 800; line-height: 1.12; letter-spacing: -0.05em; text-wrap: balance; }
+    .hero h1 em { font-style: normal; color: var(--forest); background: linear-gradient(transparent 64%, rgba(226, 163, 90, 0.5) 64%); padding: 0 2px; }
+    .hero .lede { margin-top: 22px; max-width: 540px; font-size: clamp(15.5px, 1.45vw, 17.5px); line-height: 1.82; color: var(--ink-2); }
+    .hero .lede strong { color: var(--ink); font-weight: 700; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; font-size: 12.5px; color: var(--ink-2); }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-meta span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--forest); flex: none; }
+
+    .hero-visual { position: relative; min-height: 580px; }
+    .hv-main {
+      position: absolute; right: 0; top: 0; width: min(72%, 356px); padding: 10px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); transform: rotate(1.4deg);
+    }
+    .hv-bar { display: flex; align-items: center; gap: 5px; padding: 2px 4px 8px; }
+    .hv-bar i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #ded4c3; }
+    .hv-bar span { margin-left: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: var(--ink-3); letter-spacing: 0.02em; }
+    .hv-main img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .hv-float {
+      position: absolute; left: 0; bottom: 18px; width: min(58%, 298px); padding: 8px; margin: 0;
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      box-shadow: 0 24px 44px -22px rgba(20, 40, 30, 0.36); transform: rotate(-1.6deg);
+    }
+    .hv-float img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .hv-badge {
+      position: absolute; left: 5%; top: 4px; z-index: 2; display: flex; flex-direction: column; gap: 1px;
+      min-width: 142px; padding: 13px 18px; border-radius: 16px; background: var(--forest); color: #fff;
+      box-shadow: var(--shadow); transform: rotate(-2deg); transition: transform .2s ease;
+    }
+    .hv-badge:hover { transform: rotate(-2deg) translateY(-3px); }
+    .hv-badge b { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.68); }
+    .hv-badge strong { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; }
+    .hv-badge span { font-size: 12px; color: rgba(255, 255, 255, 0.86); }
+
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(36px, 5vw, 60px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .fact { padding: 22px 22px 24px; border-left: 1px solid var(--line); }
+    .fact:first-child { border-left: 0; padding-left: 0; }
+    .fact b { display: flex; align-items: baseline; gap: 4px; font-size: clamp(30px, 3.4vw, 46px); font-weight: 800; line-height: 1; letter-spacing: -0.045em; color: var(--forest); }
+    .fact b small { font-size: 0.42em; font-weight: 700; letter-spacing: 0; color: var(--ink-2); }
+    .fact p { margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+
+    /* ---------- 무료 점검표 (다크 그린 패널) ---------- */
+    .free-panel {
+      position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(24px, 4vw, 52px); align-items: center; padding: clamp(28px, 5vw, 58px);
+      border-radius: 28px; background: linear-gradient(140deg, #145540 0%, #0c3a2a 62%, #0a3124 100%); color: var(--night-ink);
+      box-shadow: 0 34px 60px -34px rgba(12, 58, 42, 0.65);
+    }
+    .free-panel::after { content: ""; position: absolute; right: -120px; top: -120px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(226, 163, 90, 0.22), transparent 68%); pointer-events: none; }
+    .free-panel h2 { margin-top: 14px; font-size: clamp(28px, 3.6vw, 46px); font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; color: #fff; text-wrap: balance; }
+    .free-panel .free-lead { margin-top: 14px; font-size: 15px; line-height: 1.8; color: rgba(241, 234, 223, 0.82); max-width: 520px; }
+    .checks { margin-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+    .check-row { display: grid; grid-template-columns: 166px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .check-row b { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--gold); }
+    .check-row p { font-size: 13.5px; line-height: 1.65; color: rgba(241, 234, 223, 0.86); }
+    .free-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; }
+    .free-foot { margin-top: 14px; font-size: 12.5px; color: rgba(241, 234, 223, 0.62); }
+    .free-visual { position: relative; margin: 0; }
+    .free-shot { position: relative; }
+    .free-frame { background: rgba(255, 253, 248, 0.96); padding: 10px; border-radius: 18px; box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.6); transform: rotate(1.2deg); }
+    .free-frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .free-badge {
+      position: absolute; right: 10px; bottom: -14px; display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 999px; background: var(--gold); color: #2a1b0a; font-size: 12.5px; font-weight: 800;
+      box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.55); white-space: nowrap;
+    }
+    .free-frame-cap { margin-top: 32px; text-align: center; font-size: 12px; color: rgba(241, 234, 223, 0.68); }
+
+    /* ---------- 대표 상품 ---------- */
+    .product { border-top: 1px solid var(--line); }
+    .prod-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.82fr); gap: clamp(26px, 4vw, 56px); align-items: start; }
+    .prod-head h2 { margin-top: 14px; font-size: clamp(30px, 4vw, 50px); font-weight: 800; line-height: 1.14; letter-spacing: -0.04em; }
+    .prod-tag { margin-top: 14px; font-size: clamp(17px, 1.9vw, 21px); font-weight: 700; line-height: 1.5; letter-spacing: -0.03em; color: var(--forest); }
+    .prod-desc { margin-top: 14px; max-width: 620px; font-size: 15.5px; line-height: 1.82; color: var(--ink-2); }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .chip { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--forest-soft); color: var(--forest-deep); font-size: 12px; font-weight: 700; letter-spacing: -0.01em; }
+    .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    .feature { padding: 17px 18px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+    .feature .fno { display: block; margin-bottom: 7px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--coral); }
+    .feature b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.45; }
+    .feature p { margin-top: 5px; font-size: 13px; line-height: 1.68; color: var(--ink-2); }
+
+    .buy-card { position: sticky; top: 92px; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 20px 44px -32px rgba(20, 40, 30, 0.35); }
+    .buy-card h3 { font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--ink-3); }
+    .buy-card .card-title { margin-top: 6px; font-size: 17px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
+    .market {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; margin-top: 10px; padding: 12px 16px;
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .market:first-of-type { margin-top: 14px; }
+    .market:hover { border-color: var(--forest); transform: translateY(-1px); box-shadow: 0 12px 22px -16px rgba(18, 80, 58, 0.5); }
+    .market-name { display: flex; flex-direction: column; line-height: 1.35; }
+    .market-name b { font-size: 14.5px; font-weight: 800; }
+    .market-name span { font-size: 11.5px; color: var(--ink-3); }
+    .market-price { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--forest); white-space: nowrap; }
+    .market-price i { font-style: normal; font-size: 13px; color: var(--ink-3); }
+    .buy-note { margin-top: 12px; font-size: 11.5px; line-height: 1.6; color: var(--ink-3); }
+
+    .gal-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: clamp(30px, 4vw, 46px) 0 12px; }
+    .gal-head h3 { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; display: inline-flex; align-items: baseline; gap: 8px; }
+    .gal-head h3 span { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-3); }
+    .gal-nav { display: inline-flex; gap: 8px; }
+    .gal-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--card); font-size: 18px; line-height: 1; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease; }
+    .gal-btn:hover:not(:disabled) { background: var(--forest); border-color: var(--forest); color: #fff; }
+    .gal-btn:disabled { opacity: 0.32; cursor: default; }
+    .gallery { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 16px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; outline-offset: 4px; -webkit-overflow-scrolling: touch; }
+    .gallery::-webkit-scrollbar { height: 6px; }
+    .gallery::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 99px; }
+    .shot { flex: 0 0 auto; width: 260px; margin: 0; scroll-snap-align: start; }
+    .shot.wide { width: 372px; }
+    .shot.phone { width: 220px; }
+    .shot-frame { padding: 8px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .shot-frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .shot.phone .shot-frame { display: flex; justify-content: center; align-items: flex-start; height: 356px; padding: 12px 10px; background: #143427; }
+    .shot.phone .shot-frame img { width: auto; height: 100%; max-width: 100%; object-fit: cover; object-position: top; border: 4px solid #234438; border-radius: 14px; }
+    .shot figcaption { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+    .shot figcaption b { margin-right: 4px; font-weight: 800; color: var(--ink); }
+    .gal-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 11.5px; color: var(--ink-3); }
+    .gal-swipe { display: none; }
+
+    /* ---------- 비교 ---------- */
+    .sec-tint { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .lead-select { margin-bottom: 22px; padding: 15px 20px; border-left: 3px solid var(--coral); border-radius: 0 14px 14px 0; background: var(--card); font-size: 14.5px; line-height: 1.72; color: var(--ink-2); max-width: 820px; }
+    .lead-select b { color: var(--ink); font-weight: 800; }
+    .compare-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: 0 22px 50px -40px rgba(20, 40, 30, 0.4); }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.65; }
+    .compare-table thead th { padding: 16px 18px; background: var(--forest); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; text-align: left; vertical-align: bottom; }
+    .compare-table thead th:first-child { width: 104px; background: var(--forest-deep); color: rgba(255, 255, 255, 0.72); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; }
+    .compare-table thead th small { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.66); letter-spacing: 0; }
+    .compare-table tbody th { width: 104px; padding: 16px 18px; background: #faf7f0; border-top: 1px solid var(--line); border-right: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--ink-3); white-space: nowrap; }
+    .compare-table tbody td { padding: 16px 18px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+    .compare-table tbody td:first-of-type { border-left: 0; }
+    .compare-table tbody td strong { color: var(--ink); font-weight: 800; }
+    .compare-table .price-cell { font-size: 15px; font-weight: 800; color: var(--forest); letter-spacing: -0.02em; }
+    .compare-table .cell { display: block; min-width: 0; }
+    .compare-table .price-cell small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+    .compare-table .go { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 13px; font-weight: 800; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+    .compare-table .go:hover { color: var(--coral); }
+
+    /* ---------- FAQ ---------- */
+    .faq-wrap { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(26px, 4vw, 64px); align-items: start; }
+    .faq-list { border-top: 1px solid var(--line-2); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary { position: relative; padding: 19px 44px 19px 0; cursor: pointer; list-style: none; font-size: clamp(15px, 1.5vw, 16.5px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.5; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 400; color: var(--ink-3); }
+    .faq-list details[open] summary { color: var(--forest); }
+    .faq-list details[open] summary::after { content: "−"; color: var(--forest); }
+    .faq-list .a { padding: 0 40px 22px 0; font-size: 14.5px; line-height: 1.82; color: var(--ink-2); max-width: 700px; }
+    .faq-list .a b { color: var(--ink); font-weight: 700; }
+
+    /* ---------- 구매처 ---------- */
+    .buy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(24px, 3vw, 36px); }
+    .buy-item { display: flex; flex-direction: column; padding: 24px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+    .buy-item .tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--coral); }
+    .buy-item .tag.free { color: var(--forest); }
+    .buy-item h3 { margin-top: 8px; font-size: 18px; font-weight: 800; line-height: 1.42; letter-spacing: -0.03em; }
+    .buy-item .spec { margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+    .buy-item .actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 18px; }
+    .buy-item .btn { width: 100%; justify-content: space-between; }
+    .kmong-box { margin-top: 18px; padding: 24px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+    .kmong-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+    .kmong-head h3 { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; }
+    .kmong-head p { margin-top: 4px; font-size: 12.5px; color: var(--ink-2); flex-basis: 100%; }
+    .kmong-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .kmong-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 12px 15px; background: #fff; border: 1px solid var(--line); border-radius: 14px; transition: border-color .2s ease, transform .2s ease; }
+    .kmong-item:hover { border-color: var(--forest); transform: translateY(-1px); }
+    .kmong-item b { font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+    .kmong-item span { flex: none; font-size: 13px; font-weight: 800; color: var(--forest); white-space: nowrap; }
+
+    /* ---------- 푸터 ---------- */
+    .site-footer { background: var(--night); color: var(--night-ink); padding: clamp(56px, 8vw, 92px) 0 36px; }
+    .foot-cta { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px; padding-bottom: clamp(36px, 5vw, 56px); border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .foot-cta h2 { font-size: clamp(28px, 3.6vw, 46px); font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; max-width: 620px; text-wrap: balance; }
+    .foot-cta p { margin-top: 12px; font-size: 14.5px; line-height: 1.75; color: var(--night-soft); max-width: 520px; }
+    .foot-brand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 18px; font-weight: 800; letter-spacing: -0.04em; color: #fff; }
+    .foot-brand small { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; color: var(--night-soft); }
+    .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; padding-top: 26px; }
+    .foot-bottom p { font-size: 12px; line-height: 1.75; color: var(--night-soft); max-width: 660px; }
+    .foot-bottom .copy { white-space: nowrap; }
+    .foot-top { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--night-ink); }
+    .foot-top:hover { color: var(--gold); }
+
+    /* ---------- 반응형 ---------- */
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-visual { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 10px; align-items: start; max-width: 460px; min-height: 0; margin: 4px auto 0; }
+      .hv-main { position: static; width: 100%; transform: none; grid-row: span 2; }
+      .hv-float { position: static; width: 100%; transform: none; }
+      .hv-badge { position: static; width: 100%; min-width: 0; transform: none; padding: 12px 14px; }
+      .hv-badge:hover { transform: translateY(-3px); }
+      .free-panel { grid-template-columns: minmax(0, 1fr); }
+      .free-visual { max-width: 520px; margin: 8px auto 0; }
+      .prod-grid { grid-template-columns: minmax(0, 1fr); }
+      .buy-card { position: static; }
+      .faq-wrap { grid-template-columns: minmax(0, 1fr); }
+      .buy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .buy-item:first-child { grid-column: 1 / -1; }
+      .kmong-list { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .site-header .wrap { height: 62px; }
+      .brand { font-size: 17px; }
+      .brand small { display: none; }
+      .header-cta { padding: 8px 14px; font-size: 12.5px; }
+      .hero { padding-top: 104px; }
+      .hero h1 { font-size: clamp(34px, 10.4vw, 46px); }
+      .hero-cta .btn { flex: 1 1 100%; }
+      .hero-cta .btn-ghost { flex: 0 0 auto; min-height: 46px; padding: 11px 20px; font-size: 14px; }
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fact { padding: 18px 14px 20px; }
+      .fact:nth-child(odd) { border-left: 0; padding-left: 0; }
+      .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .check-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .free-badge { right: 6px; bottom: -14px; font-size: 11.5px; padding: 9px 13px; }
+      .free-frame-cap { margin-top: 32px; }
+      .features { grid-template-columns: minmax(0, 1fr); }
+      .shot { width: 76vw; max-width: 290px; }
+      .shot.wide { width: 86vw; max-width: 350px; }
+      .shot.phone { width: 60vw; max-width: 230px; }
+      .gal-swipe { display: inline; }
+      .buy-grid { grid-template-columns: minmax(0, 1fr); }
+      .buy-item:first-child { grid-column: auto; }
+      .faq-list summary { padding-right: 38px; }
+      .faq-list .a { padding-right: 8px; }
+
+      /* 비교표 → 카드형 */
+      .compare-wrap { background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+      .compare-table, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; width: auto; }
+      .compare-table thead { display: none; }
+      .compare-table tbody tr { margin-bottom: 12px; padding: 15px 17px 17px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+      .compare-table tbody th { width: auto; padding: 0 0 9px; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--coral); font-size: 11.5px; letter-spacing: 0.12em; }
+      .compare-table tbody td { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 10px; padding: 9px 0 0; border: 0; border-left: 0; font-size: 13.5px; line-height: 1.62; }
+      .compare-table tbody td::before { content: attr(data-label); font-size: 11.5px; font-weight: 800; line-height: 1.7; color: var(--ink-3); letter-spacing: -0.01em; }
+    }
+    @media (max-width: 420px) {
+      .hero .lede { font-size: 15px; }
+      .free-cta .btn { width: 100%; }
+      .kmong-item { flex-direction: column; align-items: flex-start; gap: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .market, .hv-badge, .gal-btn, .kmong-item { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">하루한칸랩</p>
-    <h1>자취·공과금 디지털 상품 쇼케이스</h1>
-    <p>노션 자취 올인원 OS, 자취 고정비 방어 바이블·계산기, 무료 점검표를 한 화면에서 소개하는 쇼케이스 페이지입니다.</p>
-    <p>지금 공개용 쇼케이스 본문과 이미지(<code>assets/</code>)를 준비하고 있습니다. 곧 만나요.</p>
-    <div class="note">※ 이 페이지는 준비 중 안내용입니다. 이미지와 본문은 <code>assets/</code> 폴더에 분리해 GitHub Pages로 제공됩니다.</div>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="하루한칸랩 처음으로">하루한칸랩<small>HARUHANKHAN LAB</small></a>
+      <nav class="nav" aria-label="페이지 안 이동">
+        <a href="#free">무료 점검표</a>
+        <a href="#notion-os">노션 OS</a>
+        <a href="#bible">고정비 바이블</a>
+        <a href="#compare">비교</a>
+        <a href="#faq">FAQ</a>
+        <a href="#buy">구매처</a>
+      </nav>
+      <a class="header-cta" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 점검표 0원 <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== 1. 히어로 ========== -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="kicker">하루한칸랩 · 자취 고정비 실측 도구</p>
+            <h1 id="heroTitle">자취 고정비는<br>새는 곳이 <em>정해져</em> 있습니다</h1>
+            <p class="lede">월세 50만 원 원룸 1년차가 실제 고지서와 통장으로 검산했습니다. 먼저 <strong>3분 무료 점검표</strong>로 이번 달 새는 돈 12곳을 찾고, 매달 쓰는 도구가 필요하면 노션 OS나 실측 바이블로 이어가세요.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 점검표 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#notion-os">대표 상품 2종 보기</a>
+            </div>
+            <p class="hero-meta"><span>A4 1장 PDF · 12항목 · 0원</span><span>모든 상품 화면은 실제 구동 스크린샷</span></p>
+          </div>
+
+          <div class="hero-visual" aria-label="하루한칸랩 대표 상품 실제 화면 미리보기">
+            <div class="hv-main">
+              <div class="hv-bar" aria-hidden="true"><i></i><i></i><i></i><span>notion-os-hero</span></div>
+              <img src="assets/notion-os-hero.png" width="1200" height="1680" alt="노션 OS 지출 장부 + 예산 경고 화면" fetchpriority="high" decoding="async">
+            </div>
+            <figure class="hv-float">
+              <img src="assets/fixedcost-calc-hero.png" width="1280" height="1210" alt="자취 생활비 자동계산기 — 월세 세액공제 vs 현금영수증 판정 화면" fetchpriority="high" decoding="async">
+            </figure>
+            <a class="hv-badge" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">
+              <b>무료 점검표</b>
+              <strong>0원 · 12항목</strong>
+              <span>3분 체크 →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="facts" aria-label="하루한칸랩 상품 구성 숫자">
+          <div class="fact"><b>12<small>항목</small></b><p>무료 점검표 체크 항목<br>A4 1장 PDF</p></div>
+          <div class="fact"><b>48<small>쪽</small></b><p>자취 고정비 방어<br>실측 바이블 PDF</p></div>
+          <div class="fact"><b>23<small>개 표</small></b><p>노션 OS 구성<br>수식 20개 포함</p></div>
+          <div class="fact"><b>4<small>종</small></b><p>브라우저에서 바로 도는<br>부록 자동계산기</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. 무료 리드마그넷 ========== -->
+    <section class="sec" id="free" aria-labelledby="freeTitle">
+      <div class="wrap">
+        <div class="free-panel reveal">
+          <div class="free-copy">
+            <p class="kicker light">FREE CHECKLIST · 0원</p>
+            <h2 id="freeTitle">월급날 통장만 보면 남는 게 없다면,<br>12칸만 체크해 보세요.</h2>
+            <p class="free-lead">집에서 새는 돈 4개, 매달 자동으로 빠지는 돈 4개, 받을 수 있는데 안 받은 돈 4개. A4 한 장 PDF에 체크만 하면 이번 달에 아낄 수 있는 항목이 바로 보입니다.</p>
+
+            <div class="checks" aria-label="점검표 12항목 요약">
+              <div class="check-row">
+                <b>01 · 집에서 새는 돈</b>
+                <p>월세 계좌이체 영수증 · 관리비 항목별 금액 · 전기·가스 절감 옵션 · 안 쓰는 플러그와 대기전력</p>
+              </div>
+              <div class="check-row">
+                <b>02 · 매달 빠지는 돈</b>
+                <p>휴대폰 부가서비스 · 구독 서비스 목록 · 3개월 안에 안 쓴 구독 해지 · 자동결제 카드 정리</p>
+              </div>
+              <div class="check-row">
+                <b>03 · 받을 수 있는 돈</b>
+                <p>대중교통 정기권·환급형 교통패스 · 카드 전월 실적과 캐시백 · 지자체 청년·월세 지원 · 연말정산 항목</p>
+              </div>
+            </div>
+
+            <div class="free-cta">
+              <a class="btn btn-primary" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">크티에서 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="link-underline" href="https://haruhankhan.gumroad.com/l/free-home-cost-checklist" target="_blank" rel="noopener noreferrer">Gumroad에서도 무료로 받기</a>
+            </div>
+            <p class="free-foot">체크가 3개 이하라면? 점검표 마지막 장에 이번 주·이번 달·연말 순서로 할 일을 적어 뒀어요.</p>
+          </div>
+
+          <figure class="free-visual">
+            <div class="free-shot">
+              <div class="free-frame">
+                <img src="assets/free-checklist-web.png" width="1280" height="1410" alt="무료 점검표 웹 버전 — 체크박스 12항목" loading="lazy" decoding="async">
+              </div>
+              <span class="free-badge">A4 1장 · 인쇄용 PDF</span>
+            </div>
+            <figcaption class="free-frame-cap">무료 점검표 웹 버전 — 체크박스 12항목</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. 대표 상품 ① 노션 자취 OS ========== -->
+    <section class="sec product" id="notion-os" aria-labelledby="osTitle">
+      <div class="wrap">
+        <div class="prod-grid">
+          <div class="prod-head reveal">
+            <p class="kicker">PRODUCT 01 · 노션 템플릿</p>
+            <h2 id="osTitle">2027 자취 살림·공과금<br>올인원 OS</h2>
+            <p class="prod-tag">복제 5분. 월세·공과금·구독·환급을 한 페이지에서.</p>
+            <p class="prod-desc">지출을 적는 가계부가 아니라, <strong>이번 달 쓸 수 있는 돈을 먼저 계산</strong>하는 노션 템플릿입니다. 6개 영역·표 23개·수식 20개가 이번 달 예산, 공과금 12개월, 구독, 냉장고, 세액공제, 보증금을 한곳에서 연결합니다.</p>
+            <div class="chips" aria-label="노션 OS 구성">
+              <span class="chip">노션 템플릿</span>
+              <span class="chip">가이드 PDF 7쪽</span>
+              <span class="chip">6탭 자동계산기</span>
+              <span class="chip">표 23개 · 수식 20개</span>
+            </div>
+
+            <div class="features">
+              <div class="feature">
+                <span class="fno">01</span>
+                <b>이번 달 예산 + 하루 한도</b>
+                <p>지출을 기록하면 남은 예산과 오늘 쓸 수 있는 금액이 다시 계산됩니다. 예산을 넘기면 경고가 먼저 보입니다.</p>
+              </div>
+              <div class="feature">
+                <span class="fno">02</span>
+                <b>공과금 12개월 · 단가 추적</b>
+                <p>원/kWh, 원/m³ 단가로 요금 인상과 내가 많이 쓴 것인지를 구분합니다.</p>
+              </div>
+              <div class="feature">
+                <span class="fno">03</span>
+                <b>6탭 자동계산기</b>
+                <p>예산·공과금·구독·냉장고·세액공제·보증금 탭을 브라우저에서 바로 계산합니다. 입력값은 내 기기에만 저장됩니다.</p>
+              </div>
+              <div class="feature">
+                <span class="fno">04</span>
+                <b>5분 세팅 가이드 PDF 7쪽</b>
+                <p>복제 → 예산 3칸 → 고지서 3장. 순서대로 따라 하면 끝나고, 샘플 데이터는 지우고 내 기록으로 바꾸면 됩니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="buy-card reveal d1" aria-label="노션 OS 판매처와 가격">
+            <h3>마켓별 판매가</h3>
+            <p class="card-title">2027 자취 살림·공과금 올인원 OS</p>
+            <a class="market" href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener noreferrer">
+              <span class="market-name"><b>크티</b><span>노션 템플릿 + 가이드 + 계산기</span></span>
+              <span class="market-price">12,900원 <i aria-hidden="true">→</i></span>
+            </a>
+            <a class="market" href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener noreferrer">
+              <span class="market-name"><b>위버딩</b><span>같은 상품 · 다른 가격</span></span>
+              <span class="market-price">8,000원 <i aria-hidden="true">→</i></span>
+            </a>
+            <p class="buy-note">같은 디지털 상품을 판매처별로 판매해요. 표시 가격은 각 마켓 기준입니다.</p>
+          </aside>
+        </div>
+
+        <div class="reveal" data-gallery>
+          <div class="gal-head">
+            <h3>실제 구동 화면 <span>NOTION OS · 5컷</span></h3>
+            <div class="gal-nav">
+              <button type="button" class="gal-btn" data-dir="prev" aria-label="노션 OS 이전 화면">‹</button>
+              <button type="button" class="gal-btn" data-dir="next" aria-label="노션 OS 다음 화면">›</button>
+            </div>
+          </div>
+          <div class="gallery" tabindex="0" role="region" aria-label="노션 OS 실제 구동 화면 갤러리 — 좌우로 넘겨 보세요">
+            <figure class="shot">
+              <div class="shot-frame"><img src="assets/notion-os-hero.png" width="1200" height="1680" alt="노션 OS 지출 장부 + 예산 경고 화면" loading="lazy" decoding="async"></div>
+              <figcaption><b>지출 장부 + 예산 경고</b> 남은 예산과 오늘 쓸 수 있는 금액이 한눈에</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame"><img src="assets/notion-os-utilities.png" width="1200" height="1680" alt="노션 OS 공과금 12개월·단가 추적 화면" loading="lazy" decoding="async"></div>
+              <figcaption><b>공과금 12개월 · 단가 추적</b> 요금 인상과 사용량 증가를 구분</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame"><img src="assets/notion-os-setup.png" width="1200" height="1680" alt="노션 OS 5분 세팅 안내 (단계별 표)" loading="lazy" decoding="async"></div>
+              <figcaption><b>5분 세팅 가이드</b> 복제부터 고지서 입력까지 7단계</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame"><img src="assets/notion-os-guide-cover.png" width="1200" height="1680" alt="노션 OS 구매자 사용가이드 표지" loading="lazy" decoding="async"></div>
+              <figcaption><b>구매자 사용가이드</b> PDF 7쪽 표지</figcaption>
+            </figure>
+            <figure class="shot wide">
+              <div class="shot-frame"><img src="assets/notion-os-calculator.png" width="1280" height="1055" alt="노션 OS 부록 자취 살림 자동계산기 v1.0 실제 구동 화면" loading="lazy" decoding="async"></div>
+              <figcaption><b>부록 자동계산기 v1.0</b> 6개 탭, 브라우저에서 바로 구동</figcaption>
+            </figure>
+          </div>
+          <p class="gal-foot"><span>※ 화면 속 숫자는 상품에 들어 있는 예시 값입니다.</span><span class="gal-swipe">← 옆으로 넘겨 보세요 →</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. 대표 상품 ② 고정비 바이블 + 계산기 ========== -->
+    <section class="sec product" id="bible" aria-labelledby="bibleTitle">
+      <div class="wrap">
+        <div class="prod-grid">
+          <div class="prod-head reveal">
+            <p class="kicker">PRODUCT 02 · 실측 전자책 + 웹 계산기</p>
+            <h2 id="bibleTitle">자취 고정비 방어<br>실측 바이블 2027</h2>
+            <p class="prod-tag">관리비 143,000원·전기료 82,000원 고지서에서 출발했습니다.</p>
+            <p class="prod-desc">같은 월세 50만 원이어도 건물에 따라 실제 부담은 크게 벌어집니다. 숨은 관리비부터 겨울 난방·전기 누진, 월세 세액공제와 현금영수증 중 무엇이 유리한지, <strong>2026년 12월 공식 요금표로 다시 계산</strong>한 48쪽 PDF와 부록 자동계산기 4종입니다.</p>
+            <div class="chips" aria-label="실측 바이블 구성">
+              <span class="chip">전자책 48쪽</span>
+              <span class="chip">계산기 4종</span>
+              <span class="chip">6장 구성</span>
+              <span class="chip">2026년 12월 요금표 기준</span>
+            </div>
+
+            <div class="features">
+              <div class="feature">
+                <span class="fno">01</span>
+                <b>48쪽 실측 바이블</b>
+                <p>원룸 월세·관리비 숨은 비용, 겨울 난방·전기세, 식비 30% 빼는 구조, 세액공제·현금영수증, 보증금·원상복구, 2027 청년·1인가구 지원금까지 6장.</p>
+              </div>
+              <div class="feature">
+                <span class="fno">02</span>
+                <b>자동계산기 4종</b>
+                <p>① 월세 세액공제 vs 현금영수증 ② 난방·전기 누진 시뮬레이터 ③ 실질 주거비(숨은 관리비 포함) ④ 식비 손익분기.</p>
+              </div>
+              <div class="feature">
+                <span class="fno">03</span>
+                <b>설치·회원가입 없이</b>
+                <p>HTML 파일을 브라우저에서 열면 바로 계산됩니다. 입력값은 내 브라우저에만 저장되고, 인터넷이 없어도 동작합니다.</p>
+              </div>
+              <div class="feature">
+                <span class="fno">04</span>
+                <b>요금이 바뀌면 직접 수정</b>
+                <p>화면 안 '단가 설정'에서 바뀐 요금표를 넣을 수 있습니다. 계산 결과는 추정치임을 화면에 함께 안내합니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="buy-card reveal d1" aria-label="실측 바이블 판매처와 가격">
+            <h3>마켓별 판매가</h3>
+            <p class="card-title">자취 고정비 방어 실측 바이블 2027 + 계산기 4종</p>
+            <a class="market" href="https://ctee.kr/item/store/122198" target="_blank" rel="noopener noreferrer">
+              <span class="market-name"><b>크티</b><span>전자책 48쪽 + 계산기 4종</span></span>
+              <span class="market-price">12,900원 <i aria-hidden="true">→</i></span>
+            </a>
+            <a class="market" href="https://webudding.com/store/product/detail/35997/" target="_blank" rel="noopener noreferrer">
+              <span class="market-name"><b>위버딩</b><span>같은 상품 · 다른 가격</span></span>
+              <span class="market-price">8,000원 <i aria-hidden="true">→</i></span>
+            </a>
+            <p class="buy-note">같은 디지털 상품을 판매처별로 판매해요. 표시 가격은 각 마켓 기준입니다.</p>
+          </aside>
+        </div>
+
+        <div class="reveal" data-gallery>
+          <div class="gal-head">
+            <h3>실제 구동 화면 <span>BIBLE &amp; CALCULATOR · 6컷</span></h3>
+            <div class="gal-nav">
+              <button type="button" class="gal-btn" data-dir="prev" aria-label="실측 바이블 이전 화면">‹</button>
+              <button type="button" class="gal-btn" data-dir="next" aria-label="실측 바이블 다음 화면">›</button>
+            </div>
+          </div>
+          <div class="gallery" tabindex="0" role="region" aria-label="실측 바이블과 자동계산기 실제 구동 화면 갤러리 — 좌우로 넘겨 보세요">
+            <figure class="shot">
+              <div class="shot-frame"><img src="assets/fixedcost-bible-cover.png" width="1242" height="1756" alt="자취 고정비 방어 실측 바이블 2027 전자책 표지" loading="lazy" decoding="async"></div>
+              <figcaption><b>전자책 표지</b> 48쪽 · 계산기 4종 포함</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame"><img src="assets/fixedcost-bible-sample.png" width="1242" height="1756" alt="전자책 본문 1장 원룸 월세·관리비 숨은 비용 (6쪽)" loading="lazy" decoding="async"></div>
+              <figcaption><b>본문 6쪽</b> 원룸 월세·관리비, 숨은 비용부터 해부</figcaption>
+            </figure>
+            <figure class="shot wide">
+              <div class="shot-frame"><img src="assets/fixedcost-calc-hero.png" width="1280" height="1210" alt="자취 생활비 자동계산기 — 월세 세액공제 vs 현금영수증 판정" loading="lazy" decoding="async"></div>
+              <figcaption><b>계산기 ①</b> 월세 세액공제 vs 현금영수증, 무엇이 유리한지</figcaption>
+            </figure>
+            <figure class="shot wide">
+              <div class="shot-frame"><img src="assets/fixedcost-calc-heating.png" width="1280" height="1334" alt="자동계산기 — 난방·전기 누진제 시뮬레이터" loading="lazy" decoding="async"></div>
+              <figcaption><b>계산기 ②</b> 난방·전기 누진 시뮬레이터</figcaption>
+            </figure>
+            <figure class="shot wide">
+              <div class="shot-frame"><img src="assets/fixedcost-calc-cost.png" width="1280" height="1396" alt="자동계산기 — 실질 주거비(숨은 관리비 포함)" loading="lazy" decoding="async"></div>
+              <figcaption><b>계산기 ③</b> 실질 주거비, 숨은 관리비까지 포함</figcaption>
+            </figure>
+            <figure class="shot phone">
+              <div class="shot-frame"><img src="assets/fixedcost-calc-mobile.png" width="780" height="2744" alt="자동계산기 모바일 화면 (390px 뷰포트 실제 구동)" loading="lazy" decoding="async"></div>
+              <figcaption><b>모바일 실구동</b> 390px 화면에서도 그대로 동작</figcaption>
+            </figure>
+          </div>
+          <p class="gal-foot"><span>※ 화면 속 금액은 예시입니다. 실제 고지액은 검침·계약 조건에 따라 달라질 수 있습니다.</span><span class="gal-swipe">← 옆으로 넘겨 보세요 →</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. 비교 ========== -->
+    <section class="sec sec-tint" id="compare" aria-labelledby="compareTitle">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">COMPARE</p>
+          <h2 class="sec-title" id="compareTitle">무료 점검표 · 노션 OS · 실측 바이블,<br>뭐가 다른가요?</h2>
+          <p class="sec-desc">셋 다 같은 고민에서 출발했지만 쓰는 방식이 다릅니다. 먼저 무료 점검표로 새는 항목을 찾고, 필요한 쪽만 고르세요.</p>
+        </div>
+
+        <div class="reveal d1" style="margin-top: 28px;">
+          <p class="lead-select"><b>한 줄 선택 가이드 —</b> 매달 반복해서 관리하고 싶다면 <b>노션 OS</b>, 요금 구조를 이해하고 직접 계산하고 싶다면 <b>실측 바이블 + 계산기</b>예요. 어느 쪽이 맞을지 모르겠다면 <b>0원 점검표</b>부터 받아 보세요.</p>
+
+          <div class="compare-wrap">
+            <table class="compare-table">
+              <caption class="sr-only">무료 점검표, 노션 OS, 실측 바이블 비교표</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">무료 점검표<small>0원 · A4 1장 PDF</small></th>
+                  <th scope="col">2027 자취 살림 OS<small>노션 템플릿 · PRODUCT 01</small></th>
+                  <th scope="col">고정비 방어 실측 바이블<small>전자책 + 계산기 · PRODUCT 02</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">한 줄 요약</th>
+                  <td data-label="무료 점검표"><span class="cell">3분이면 끝나는 자가 점검</span></td>
+                  <td data-label="노션 OS"><span class="cell">매달 반복되는 살림·공과금 관리</span></td>
+                  <td data-label="실측 바이블"><span class="cell">왜 이렇게 나오는지 이해하고 직접 계산</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">형식</th>
+                  <td data-label="무료 점검표"><span class="cell">A4 1장 PDF · 웹 체크리스트</span></td>
+                  <td data-label="노션 OS"><span class="cell">노션 템플릿 + 가이드 PDF 7쪽 + 부록 계산기</span></td>
+                  <td data-label="실측 바이블"><span class="cell">48쪽 PDF + 웹 계산기 4종</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">구성</th>
+                  <td data-label="무료 점검표"><span class="cell">12항목 체크리스트</span></td>
+                  <td data-label="노션 OS"><span class="cell">6개 영역 · 표 23개 · 수식 20개 · 6탭 계산기</span></td>
+                  <td data-label="실측 바이블"><span class="cell">6장 본문 + 계산기 4탭</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">이럴 때</th>
+                  <td data-label="무료 점검표"><span class="cell">일단 내가 어디서 새는지 찾고 싶을 때</span></td>
+                  <td data-label="노션 OS"><span class="cell">예산·공과금·구독·환급을 한 화면에서 관리하고 싶을 때</span></td>
+                  <td data-label="실측 바이블"><span class="cell">관리비·난방비·세액공제를 숫자로 검산하고 싶을 때</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">가격</th>
+                  <td data-label="무료 점검표" class="price-cell"><span class="cell">0원</span></td>
+                  <td data-label="노션 OS" class="price-cell"><span class="cell">크티 12,900원 · 위버딩 8,000원<small>마켓별 판매가</small></span></td>
+                  <td data-label="실측 바이블" class="price-cell"><span class="cell">크티 12,900원 · 위버딩 8,000원<small>마켓별 판매가</small></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">받는 곳</th>
+                  <td data-label="무료 점검표"><span class="cell"><a class="go" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">크티에서 무료로 받기 →</a></span></td>
+                  <td data-label="노션 OS"><span class="cell"><a class="go" href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener noreferrer">크티 →</a> &nbsp;<a class="go" href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener noreferrer">위버딩 →</a></span></td>
+                  <td data-label="실측 바이블"><span class="cell"><a class="go" href="https://ctee.kr/item/store/122198" target="_blank" rel="noopener noreferrer">크티 →</a> &nbsp;<a class="go" href="https://webudding.com/store/product/detail/35997/" target="_blank" rel="noopener noreferrer">위버딩 →</a></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 6. FAQ ========== -->
+    <section class="sec" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap">
+        <div class="faq-wrap">
+          <div class="reveal">
+            <p class="kicker">FAQ</p>
+            <h2 class="sec-title" id="faqTitle">구매 전에<br>많이 묻는 것들</h2>
+            <p class="sec-desc">노션을 처음 써도 괜찮은지, 폰에서 되는지, 가격이 왜 다른지까지 먼저 답해 드릴게요.</p>
+          </div>
+
+          <div class="faq-list reveal d1">
+            <details open>
+              <summary>노션을 한 번도 안 써봤는데, 복제가 어렵지 않나요?</summary>
+              <div class="a">복제 → 예산 한 칸 → 고지서 3장만 넣으면 됩니다. 구매자용 <b>5분 세팅 가이드 PDF 7쪽</b>과 단계별 표가 함께 들어가고, 샘플 데이터는 지우고 내 기록으로 바꾸면 됩니다.</div>
+            </details>
+            <details>
+              <summary>폰에서도 쓸 수 있나요?</summary>
+              <div class="a">네. 노션은 노션 모바일 앱과 웹에서 그대로 열립니다. 부록 자동계산기는 브라우저에서 열리는 HTML 파일이라 PC와 휴대폰 모두에서 동작하고, 390px 화면에서 구동한 화면도 위 갤러리에서 확인할 수 있습니다.</div>
+            </details>
+            <details>
+              <summary>계산기는 진짜 계산이 되나요? 인터넷 없이도 되나요?</summary>
+              <div class="a">네. 설치나 회원가입 없이 브라우저에서 열면 바로 계산됩니다. 입력값은 서버로 보내지 않고 <b>내 브라우저에만 저장</b>되며, 인터넷이 없어도 동작합니다.</div>
+            </details>
+            <details>
+              <summary>계산 결과가 실제 고지서와 똑같나요?</summary>
+              <div class="a">2026년 12월 요금표(주택용 전력, 서울 도시가스 등)와 2026년 10월 기준 전월세전환율로 계산한 <b>추정값</b>입니다. 실제 고지액은 검침·계약 조건·계절에 따라 달라질 수 있고, 화면에도 결과는 추정치라고 안내하고 있습니다.</div>
+            </details>
+            <details>
+              <summary>크티·위버딩·크몽 중 어디서 사야 하나요? 가격이 달라요.</summary>
+              <div class="a">같은 디지털 상품을 판매처별로 판매하고 있어서 마켓 정책에 따라 표시 가격이 다릅니다(예: 노션 OS 크티 12,900원, 위버딩 8,000원). 결제한 마켓의 구매 내역에서 바로 받을 수 있으니 평소 쓰는 마켓을 고르시면 됩니다.</div>
+            </details>
+            <details>
+              <summary>무료 점검표와 유료 상품은 뭐가 다른가요?</summary>
+              <div class="a">무료 점검표는 12항목 중 어디서 새는지 찾는 <b>3분 자가 점검</b>용입니다. 노션 OS는 그 항목을 매달 관리하는 도구, 실측 바이블+계산기는 요금 구조를 이해하고 직접 계산하는 쪽입니다. 먼저 무료 점검표를 받아 보고, 남는 항목이 보이면 골라도 늦지 않습니다.</div>
+            </details>
+            <details>
+              <summary>구매하면 어떤 파일을 받나요?</summary>
+              <div class="a">노션 OS는 노션 템플릿 복제 안내, 구매자 사용가이드 PDF, 부록 자동계산기 HTML입니다. 실측 바이블은 48쪽 PDF와 부록 계산기 HTML입니다. 무료 점검표는 A4 1장 인쇄용 PDF입니다.</div>
+            </details>
+            <details>
+              <summary>요금표가 바뀌면 어떻게 되나요?</summary>
+              <div class="a">노션 OS는 연도 제한 없이 쓰는 <b>만년형</b>이고, 바이블과 계산기는 2026년 12월 요금표 기준으로 만들었습니다. 계산기 화면 안 '단가 설정'에서 바뀐 요금을 직접 넣을 수 있고, 전자책에는 계산 공식을 함께 적어 두었습니다.</div>
+            </details>
+            <details>
+              <summary>환불이나 교환은 어떻게 되나요?</summary>
+              <div class="a">디지털 상품이라 구매한 마켓(크티·위버딩·크몽·Gumroad)의 환불·교환 정책을 따릅니다. 구매 전에 이 페이지의 실제 화면과 구성을 확인해 주세요.</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 7. 구매·확인 링크 ========== -->
+    <section class="sec product" id="buy" aria-labelledby="buyTitle">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">WHERE TO GET</p>
+          <h2 class="sec-title" id="buyTitle">어디서 받을 수 있나요?</h2>
+          <p class="sec-desc">상품별 판매처입니다. 버튼을 누르면 각 마켓의 상품 페이지로 이동합니다.</p>
+        </div>
+
+        <div class="buy-grid">
+          <article class="buy-item reveal">
+            <span class="tag free">FREE · 0원</span>
+            <h3>자취 고정비 3분 점검표 2027</h3>
+            <p class="spec">A4 1장 PDF · 12항목 체크리스트 · 0원</p>
+            <div class="actions">
+              <a class="btn btn-forest btn-sm" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">크티 · 0원 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost btn-sm" href="https://haruhankhan.gumroad.com/l/free-home-cost-checklist" target="_blank" rel="noopener noreferrer">Gumroad · $0+ <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="buy-item reveal d1">
+            <span class="tag">PRODUCT 01</span>
+            <h3>2027 자취 살림·공과금 올인원 OS</h3>
+            <p class="spec">노션 템플릿 · 가이드 PDF 7쪽 · 부록 자동계산기</p>
+            <div class="actions">
+              <a class="btn btn-forest btn-sm" href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener noreferrer">크티 · 12,900원 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost btn-sm" href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener noreferrer">위버딩 · 8,000원 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="buy-item reveal d2">
+            <span class="tag">PRODUCT 02</span>
+            <h3>자취 고정비 방어 실측 바이블 2027 + 계산기 4종</h3>
+            <p class="spec">48쪽 PDF · 웹 계산기 4종 · 2026년 12월 요금표 기준</p>
+            <div class="actions">
+              <a class="btn btn-forest btn-sm" href="https://ctee.kr/item/store/122198" target="_blank" rel="noopener noreferrer">크티 · 12,900원 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost btn-sm" href="https://webudding.com/store/product/detail/35997/" target="_blank" rel="noopener noreferrer">위버딩 · 8,000원 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="kmong-box reveal">
+          <div class="kmong-head">
+            <h3>크몽 공개 상품</h3>
+            <a class="link-underline" href="https://kmong.com/@%EB%B3%95%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener noreferrer">크몽 프로필 전체 보기 →</a>
+            <p>크몽에도 자취·노션 관련 공개 상품이 올라와 있습니다.</p>
+          </div>
+          <div class="kmong-list">
+            <a class="kmong-item" href="https://kmong.com/gig/861265" target="_blank" rel="noopener noreferrer">
+              <b>노션 가계부 템플릿: 대학생 자취생 올인원 플래너</b>
+              <span>9,000원 →</span>
+            </a>
+            <a class="kmong-item" href="https://kmong.com/gig/909689" target="_blank" rel="noopener noreferrer">
+              <b>자취 가계부 플래너 PDF 맞춤 제작 (관리비 정리)</b>
+              <span>20,000원~ →</span>
+            </a>
+            <a class="kmong-item" href="https://kmong.com/gig/865719" target="_blank" rel="noopener noreferrer">
+              <b>대학생 자취생 노션 대시보드 + 엑셀 자동화 제작</b>
+              <span>50,000원~ →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ========== 푸터 ========== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-cta">
+        <div>
+          <h2>먼저, 0원 점검표로<br>이번 달 새는 돈부터 찾아보세요.</h2>
+          <p>12칸 체크만 하면 어디서 돈이 빠지는지 바로 보입니다. A4 1장 PDF, 0원.</p>
+        </div>
+        <a class="btn btn-primary" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 점검표 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="foot-bottom">
+        <div>
+          <p class="foot-brand">하루한칸랩 <small>HARUHANKHAN LAB</small></p>
+          <p style="margin-top: 10px;">자취 1년차가 실제 고지서와 통장으로 검산한 생활비 도구를 만듭니다.</p>
+        </div>
+        <div>
+          <p>화면 속 금액은 상품 예시입니다. 계산 결과와 요금 기준은 2026년 12월 공식 요금표·고지서를 바탕으로 한 추정치이며, 실제 청구액은 검침·계약 조건·세법 개정에 따라 달라질 수 있습니다. 상품 가격은 판매처 정책에 따라 달라질 수 있습니다.</p>
+          <p style="margin-top: 10px;" class="copy">© 2026 하루한칸랩 · <a class="foot-top" href="#top">맨 위로 ↑</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var body = document.body;
+      body.classList.add('js');
+
+      var header = document.getElementById('siteHeader');
+      var bar = document.getElementById('progressBar');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+      var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function onScroll() {
+        var y = window.pageYOffset || root.scrollTop || 0;
+        if (header) header.classList.toggle('scrolled', y > 8);
+        if (bar) {
+          var max = root.scrollHeight - window.innerHeight;
+          bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0) + ')';
+        }
+        var current = null;
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= 130) current = sections[i].id;
+        }
+        navLinks.forEach(function (a) {
+          a.classList.toggle('active', !!current && a.getAttribute('href') === '#' + current);
+        });
+      }
+
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(function () { onScroll(); ticking = false; });
+        }
+      }, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      /* 스크롤 등장 */
+      var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if ('IntersectionObserver' in window && !reduce) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      /* 갤러리 좌우 이동 */
+      document.querySelectorAll('[data-gallery]').forEach(function (galleryRoot) {
+        var track = galleryRoot.querySelector('.gallery');
+        var prev = galleryRoot.querySelector('[data-dir="prev"]');
+        var next = galleryRoot.querySelector('[data-dir="next"]');
+        if (!track || !prev || !next) return;
+
+        function step() {
+          var first = track.querySelector('.shot');
+          return first ? first.getBoundingClientRect().width + 16 : 300;
+        }
+        function update() {
+          var max = track.scrollWidth - track.clientWidth - 2;
+          prev.disabled = track.scrollLeft <= 2;
+          next.disabled = track.scrollLeft >= max;
+        }
+        prev.addEventListener('click', function () {
+          track.scrollBy({ left: -step() * 1.5, behavior: reduce ? 'auto' : 'smooth' });
+        });
+        next.addEventListener('click', function () {
+          track.scrollBy({ left: step() * 1.5, behavior: reduce ? 'auto' : 'smooth' });
+        });
+        track.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      });
+    })();
+  </script>
 </body>
 </html>
