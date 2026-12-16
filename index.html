@@ -406,6 +406,26 @@
     .diag-empty p + p { margin-top: 10px; font-size: 13.5px; line-height: 1.75; color: rgba(241, 234, 223, 0.78); }
     .diag-noscript { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--forest-soft); color: var(--forest-deep); font-size: 13px; line-height: 1.65; }
 
+    /* ---------- 진단 결과 아래 · 절약 도구(제휴 링크) ---------- */
+    .picks { margin-top: clamp(14px, 2vw, 20px); padding: clamp(22px, 3vw, 32px); background: var(--card); border: 1px solid var(--line); border-radius: 24px; }
+    .picks-head { max-width: 780px; }
+    .picks-title { margin-top: 10px; font-size: clamp(21px, 2.3vw, 28px); font-weight: 800; line-height: 1.32; letter-spacing: -0.035em; text-wrap: balance; }
+    .picks-disclosure { margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: var(--forest-soft); border: 1px solid rgba(18, 80, 58, 0.16); font-size: 12.5px; line-height: 1.7; color: var(--forest-deep); }
+    .picks-disclosure b { font-weight: 800; }
+    .pick-list { list-style: none; display: grid; gap: 10px; margin: 18px 0 0; padding: 0; }
+    .pick-item { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 14px 22px; align-items: center; padding: 18px 18px 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+    .pick-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--coral); }
+    .pick-title { margin-top: 5px; font-size: 16.5px; font-weight: 800; line-height: 1.42; letter-spacing: -0.03em; }
+    .pick-desc { margin-top: 6px; font-size: 13px; line-height: 1.72; color: var(--ink-2); }
+    .pick-links { display: flex; flex-direction: column; gap: 8px; }
+    .pick-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--line-2); border-radius: 12px; font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink); transition: border-color .2s ease, background-color .2s ease, transform .2s ease; }
+    .pick-link:hover { border-color: var(--forest); background: var(--forest-soft); transform: translateY(-1px); }
+    .pick-link .arrow { flex: none; font-weight: 700; color: var(--forest); transition: transform .2s ease; }
+    .pick-link:hover .arrow { transform: translateX(3px); }
+    .picks-tip { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line-2); font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+    .picks-tip b { color: var(--ink); font-weight: 700; }
+    .picks-note { margin-top: 8px; font-size: 11.5px; line-height: 1.7; color: var(--ink-3); }
+
     /* ---------- 반응형 ---------- */
     @media (max-width: 960px) {
       .nav { display: none; }
@@ -418,6 +438,7 @@
       .free-panel { grid-template-columns: minmax(0, 1fr); }
       .diag-panel { grid-template-columns: minmax(0, 1fr); }
       .diag-intro { max-width: none; }
+      .pick-item { grid-template-columns: minmax(0, 1fr); }
       .free-visual { max-width: 520px; margin: 8px auto 0; }
       .prod-grid { grid-template-columns: minmax(0, 1fr); }
       .buy-card { position: static; }
@@ -474,7 +495,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
-      .btn, .market, .hv-badge, .gal-btn, .kmong-item, .diag-bar i, .diag-reset { transition: none; }
+      .btn, .market, .hv-badge, .gal-btn, .kmong-item, .diag-bar i, .diag-reset, .pick-link, .pick-link .arrow { transition: none; }
     }
   </style>
 </head>
@@ -625,6 +646,64 @@
             <p class="diag-note">결과는 입력값 단순 합산과 공개 기준에 따른 참고용 추정치예요. 실제 절감액은 요금제·계약·세법 조건에 따라 달라집니다. 월세 세액공제는 2026년 귀속 기준(무주택 세대주·근로자, 총급여 8,000만 원 이하, 연 1,000만 원 한도)이며 2027년부터 한도 1,400만 원·청년 17%로 확대됩니다(2026.12 국회 통과). 청년월세지원은 2026년 접수 마감, 다음 모집은 복지로·마이홈포털 공고를 확인하세요.</p>
             <p class="sr-only" role="status" id="diagStatus"></p>
           </div>
+        </div>
+
+        <!-- 진단 결과 아래 · 절약 도구(제휴 링크, 실제 보유 링크만) -->
+        <div class="picks reveal" id="picks" aria-labelledby="picksTitle">
+          <div class="picks-head">
+            <p class="kicker">SAVING PICKS · 제휴 링크</p>
+            <h3 class="picks-title" id="picksTitle">진단에서 관리비·난방비가 컸다면,<br>같은 항목을 줄이는 데 쓰는 도구</h3>
+            <p class="picks-disclosure"><b>이 페이지의 상품 링크는 제휴(어필리에이트) 링크입니다.</b> 이 링크를 통한 구매 시 하루한칸랩이 판매처로부터 구매 금액의 일정 비율을 수수료로 받습니다. 링크를 거치지 않을 때와 상품 가격은 같습니다.</p>
+          </div>
+
+          <ul class="pick-list">
+            <li class="pick-item">
+              <div class="pick-copy">
+                <p class="pick-tag">관리비 · 전기 사용량</p>
+                <h4 class="pick-title">실시간 전력량을 재는 스마트플러그</h4>
+                <p class="pick-desc">콘센트마다 실제로 몇 W가 나가는지 재 두면, 관리비 고지서의 전기요금이 어디서 나오는지 점검할 때 숫자 기준이 생겨요. 진단기에서 관리비 항목이 컸다면 먼저 재 보세요.</p>
+              </div>
+              <div class="pick-links">
+                <a class="pick-link" href="https://ozip.me/aaeHcSI?af" target="_blank" rel="sponsored noopener noreferrer">오늘의집 · 파워매니저 AI 스마트플러그 16A <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="pick-link" href="https://link.gmarket.co.kr/gate/curator/dDuzFwhE" target="_blank" rel="sponsored noopener noreferrer">G마켓 · IoT 스마트플러그 (실시간 전력측정) <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+            </li>
+            <li class="pick-item">
+              <div class="pick-copy">
+                <p class="pick-tag">겨울 난방비</p>
+                <h4 class="pick-title">전기매트는 소비전력(W)부터 보고 고르기</h4>
+                <p class="pick-desc">겨울 난방 기기를 새로 장만할 때는 라벨의 소비전력(W)을 먼저 봐요. 50W 미니 전기매트로, 잘 때는 취침 2시간 타이머처럼 사용 시간을 정해 두면 소비량을 가늠하기 쉬워요.</p>
+              </div>
+              <div class="pick-links">
+                <a class="pick-link" href="https://ozip.me/NM91eg7?af" target="_blank" rel="sponsored noopener noreferrer">오늘의집 · 일월 초절전형 전기매트 미니싱글 50W <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="pick-link" href="https://link.gmarket.co.kr/gate/curator/YDuzFwhE" target="_blank" rel="sponsored noopener noreferrer">G마켓 · 미니싱글 전기매트 50W <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+            </li>
+            <li class="pick-item">
+              <div class="pick-copy">
+                <p class="pick-tag">대기전력 · 멀티탭</p>
+                <h4 class="pick-title">안 쓰는 플러그를 한 번에 끄는 멀티탭</h4>
+                <p class="pick-desc">TV·충전기·조명처럼 대기전력을 남기는 플러그를 한 번에 끌 수 있는 LED 절전형 멀티탭이에요. 외출 전에 멀티탭 스위치만 내려도 대기전력 점검이 끝나요.</p>
+              </div>
+              <div class="pick-links">
+                <a class="pick-link" href="https://link.coupang.com/a/iIvIsN5mj6" target="_blank" rel="sponsored noopener noreferrer">쿠팡 · 에코파워탭 LED 절전형 멀티탭 2구 <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+            </li>
+            <li class="pick-item">
+              <div class="pick-copy">
+                <p class="pick-tag">겨울 관리비 · 단열</p>
+                <h4 class="pick-title">창문 틈과 유리로 새는 열부터 막기</h4>
+                <p class="pick-desc">문풍지와 단열뽁뽁이는 공사 없이 문틈·창문으로 드는 찬 바람을 줄이는 자취방 단열용품이에요. 난방 온도를 올리기 전에 틈부터 막아 보세요.</p>
+              </div>
+              <div class="pick-links">
+                <a class="pick-link" href="https://link.coupang.com/a/iIvN1ekvHE" target="_blank" rel="sponsored noopener noreferrer">쿠팡 · 코멧 사계절 우레탄 문풍지 3M 5개 <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="pick-link" href="https://link.coupang.com/a/iIvVoU2eD6" target="_blank" rel="sponsored noopener noreferrer">쿠팡 · 탐사 3중 단열뽁뽁이 에어캡 <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+            </li>
+          </ul>
+
+          <p class="picks-tip"><b>통신비가 TOP 1로 나왔다면</b> — 약정 만료일과 한 달 데이터 사용량을 확인한 뒤 알뜰폰·청년요금제와 비교해 보세요.</p>
+          <p class="picks-note">상품명·가격·재고·배송 조건은 판매처 사정에 따라 달라질 수 있어요. 어떤 상품을 살지는 직접 비교해 정해 주세요. 제휴 링크를 눌러도 진단기 입력값과 계산 결과에는 아무 영향이 없습니다.</p>
         </div>
 
         <noscript>
