@@ -193,6 +193,7 @@
     .free-foot { margin-top: 14px; font-size: 12.5px; color: rgba(241, 234, 223, 0.62); }
     .free-visual { position: relative; margin: 0; }
     .free-shot { position: relative; }
+    .free-cover { position: absolute; left: -14px; bottom: -16px; width: 108px; height: auto; background: #fff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.6); transform: rotate(-4deg); }
     .free-frame { background: rgba(255, 253, 248, 0.96); padding: 10px; border-radius: 18px; box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.6); transform: rotate(1.2deg); }
     .free-frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
     .free-badge {
@@ -200,7 +201,7 @@
       padding: 10px 16px; border-radius: 999px; background: var(--gold); color: #2a1b0a; font-size: 12.5px; font-weight: 800;
       box-shadow: 0 16px 30px -16px rgba(0, 0, 0, 0.55); white-space: nowrap;
     }
-    .free-frame-cap { margin-top: 32px; text-align: center; font-size: 12px; color: rgba(241, 234, 223, 0.68); }
+    .free-frame-cap { margin-top: 38px; text-align: center; font-size: 12px; color: rgba(241, 234, 223, 0.68); }
 
     /* ---------- 대표 상품 ---------- */
     .product { border-top: 1px solid var(--line); }
@@ -350,7 +351,8 @@
       .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
       .check-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
       .free-badge { right: 6px; bottom: -14px; font-size: 11.5px; padding: 9px 13px; }
-      .free-frame-cap { margin-top: 32px; }
+      .free-frame-cap { margin-top: 36px; }
+      .free-cover { left: -6px; bottom: -12px; width: 86px; }
       .features { grid-template-columns: minmax(0, 1fr); }
       .shot { width: 76vw; max-width: 290px; }
       .shot.wide { width: 86vw; max-width: 350px; }
@@ -478,6 +480,7 @@
               <div class="free-frame">
                 <img src="assets/free-checklist-web.png" width="1280" height="1410" alt="무료 점검표 웹 버전 — 체크박스 12항목" loading="lazy" decoding="async">
               </div>
+              <img class="free-cover" src="assets/free-checklist-cover.png" width="1489" height="2105" alt="무료 점검표 PDF A4 전체 페이지" loading="lazy" decoding="async">
               <span class="free-badge">A4 1장 · 인쇄용 PDF</span>
             </div>
             <figcaption class="free-frame-cap">무료 점검표 웹 버전 — 체크박스 12항목</figcaption>
