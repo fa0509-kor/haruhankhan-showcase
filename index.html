@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>하루한칸랩 — 자취 고정비·공과금 디지털 상품 쇼케이스</title>
-  <meta name="description" content="자취 1년차가 실제 고지서로 검산한 자취 고정비 도구. 무료 3분 점검표 12항목으로 새는 돈부터 찾고, 노션 자취 살림 OS와 실측 바이블 2027+자동계산기 4종으로 이어가세요.">
+  <title>하루한칸랩 — 30초 자취 고정비 진단기 · 자취 고정비·공과금 디지털 상품 쇼케이스</title>
+  <meta name="description" content="월세·관리비·통신비·구독료 네 칸으로 바로 계산하는 무료 30초 자취 고정비 진단기. 무료 3분 점검표 12항목으로 새는 돈부터 찾고, 노션 자취 살림 OS와 실측 바이블 2027+자동계산기 4종으로 이어가세요.">
   <meta name="theme-color" content="#f7f4ed">
   <link rel="canonical" href="https://fa0509-kor.github.io/haruhankhan-showcase/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="하루한칸랩">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="하루한칸랩 — 자취 고정비는 새는 곳이 정해져 있습니다">
-  <meta property="og:description" content="무료 자취 고정비 3분 점검표 12항목 · 노션 자취 살림 OS · 자취 고정비 방어 실측 바이블 2027 + 자동계산기 4종. 실제 구동 화면으로 확인하세요.">
+  <meta property="og:description" content="무료 30초 자취 고정비 진단기 · 무료 3분 점검표 12항목 · 노션 자취 살림 OS · 자취 고정비 방어 실측 바이블 2027 + 자동계산기 4종. 실제 구동 화면으로 확인하세요.">
   <meta property="og:url" content="https://fa0509-kor.github.io/haruhankhan-showcase/">
   <meta property="og:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-hero.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="하루한칸랩 — 자취 고정비는 새는 곳이 정해져 있습니다">
-  <meta name="twitter:description" content="무료 3분 점검표 12항목부터 노션 자취 OS, 실측 바이블+자동계산기까지. 실제 구동 화면으로 확인하세요.">
+  <meta name="twitter:description" content="무료 30초 고정비 진단기와 3분 점검표 12항목부터 노션 자취 OS, 실측 바이블+자동계산기까지. 실제 구동 화면으로 확인하세요.">
   <meta name="twitter:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-hero.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312503a'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -318,6 +318,94 @@
     .foot-top { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--night-ink); }
     .foot-top:hover { color: var(--gold); }
 
+    /* ---------- 30초 고정비 진단기 ---------- */
+    .diag-sec { padding-top: clamp(28px, 4vw, 56px); }
+    .hero-diag { margin-top: 14px; font-size: 13.5px; font-weight: 700; line-height: 1.6; }
+    .hero-diag a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .hero-diag a:hover { color: var(--coral-deep); }
+    .diag-intro { max-width: 760px; }
+    .diag-panel {
+      display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      margin-top: clamp(24px, 3.2vw, 40px); padding: clamp(10px, 1.4vw, 16px);
+      background: var(--card); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--shadow);
+    }
+    .diag-form { padding: clamp(12px, 2vw, 22px) clamp(10px, 1.8vw, 22px) clamp(16px, 2vw, 22px); }
+    .diag-form-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .diag-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--forest); }
+    .diag-reset {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-2);
+      border-radius: 999px; background: transparent; font-size: 12.5px; font-weight: 700; color: var(--ink-2); cursor: pointer;
+      transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+    }
+    .diag-reset:hover { border-color: var(--forest); color: var(--forest); background: var(--forest-soft); }
+    .diag-hint { margin-top: 8px; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
+    .diag-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; margin-top: 16px; }
+    .field label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .field label small { font-size: 11px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+    .money-box {
+      display: flex; align-items: center; gap: 6px; margin-top: 7px; padding: 0 14px; height: 56px; cursor: text;
+      background: #fff; border: 1.5px solid var(--line-2); border-radius: 14px;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .money-box:focus-within { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(18, 80, 58, 0.14); }
+    .money-box input {
+      flex: 1 1 auto; min-width: 0; width: 100%; height: 100%; border: 0; outline: 0; background: transparent; padding: 0;
+      font: inherit; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; text-align: right;
+      font-variant-numeric: tabular-nums; color: var(--ink);
+    }
+    .money-box input::placeholder { color: #b5ac9b; font-weight: 700; }
+    .money-box span { flex: none; font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+    .field-hint { margin-top: 5px; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); }
+    .diag-privacy { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.65; color: var(--ink-3); }
+    .diag-result {
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      padding: clamp(22px, 3vw, 34px); border-radius: 20px; color: var(--night-ink);
+      background: linear-gradient(150deg, #145540 0%, #0c3a2a 62%, #0a3124 100%);
+      box-shadow: 0 26px 50px -30px rgba(12, 58, 42, 0.6);
+    }
+    .diag-result::after { content: ""; position: absolute; right: -110px; top: -130px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(226, 163, 90, 0.2), transparent 68%); pointer-events: none; }
+    .diag-out, .diag-empty, .diag-actions, .diag-note { position: relative; z-index: 1; }
+    body:not(.js) .diag-form, body:not(.js) .diag-out, body:not(.js) .diag-actions, body:not(.js) .diag-note { display: none; }
+    .diag-sum-label { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: rgba(241, 234, 223, 0.66); }
+    .diag-sum-value { display: flex; align-items: baseline; gap: 4px; margin-top: 4px; font-size: clamp(38px, 4.4vw, 54px); font-weight: 800; line-height: 1.1; letter-spacing: -0.045em; color: #fff; font-variant-numeric: tabular-nums; }
+    .diag-sum-value small { font-size: 0.42em; font-weight: 700; letter-spacing: 0; color: rgba(241, 234, 223, 0.8); }
+    .diag-sum-year { margin-top: 8px; font-size: 13.5px; color: rgba(241, 234, 223, 0.78); }
+    .diag-sum-year strong { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .diag-sum-year span { color: rgba(241, 234, 223, 0.7); }
+    .diag-bar { display: flex; gap: 3px; height: 10px; margin-top: 18px; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, 0.12); }
+    .diag-bar i { display: block; height: 100%; width: 0; border-radius: 99px; transition: width .35s ease; }
+    .seg-rent { background: var(--gold); }
+    .seg-manage { background: #86c9aa; }
+    .seg-phone { background: #ef966c; }
+    .seg-sub { background: #d9cfba; }
+    .diag-break { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 18px; margin: 14px 0 0; padding: 0; }
+    .diag-break li { display: flex; align-items: baseline; gap: 7px; min-width: 0; font-size: 12.5px; line-height: 1.5; color: rgba(241, 234, 223, 0.8); }
+    .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; align-self: center; }
+    .diag-break-name { flex: none; color: rgba(241, 234, 223, 0.7); }
+    .diag-break b { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+    .diag-break li.is-zero { opacity: 0.5; }
+    .diag-break-pct { margin-left: auto; flex: none; color: rgba(241, 234, 223, 0.66); font-variant-numeric: tabular-nums; }
+    .diag-top { margin-top: 20px; padding: 18px 18px 17px; border-radius: 16px; background: rgba(255, 253, 248, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); }
+    .diag-top-tag { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; background: var(--gold); color: #2a1b0a; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
+    .diag-top h3 { margin-top: 11px; font-size: clamp(19px, 2vw, 23px); font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; color: #fff; }
+    .diag-top-why { margin-top: 8px; font-size: 13.5px; line-height: 1.75; color: rgba(241, 234, 223, 0.84); }
+    .diag-top-amount { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.2); font-size: 13px; font-weight: 800; line-height: 1.6; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .diag-next { margin-top: 14px; }
+    .diag-next h4 { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: rgba(241, 234, 223, 0.66); }
+    .diag-next ul { list-style: none; margin: 7px 0 0; padding: 0; display: grid; gap: 6px; }
+    .diag-next li { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; line-height: 1.55; color: rgba(241, 234, 223, 0.8); }
+    .diag-next li b { flex: none; color: #fff; font-weight: 700; }
+    .diag-next li span { color: rgba(241, 234, 223, 0.7); }
+    .diag-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .diag-actions .btn { min-height: 48px; padding: 12px 20px; font-size: 14px; }
+    .diag-btn-bible { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.34); }
+    .diag-btn-bible:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+    .diag-note { margin-top: 14px; font-size: 11.5px; line-height: 1.7; color: rgba(241, 234, 223, 0.68); }
+    .diag-empty { padding: 24px 0 6px; }
+    .diag-empty-title { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; color: #fff; }
+    .diag-empty p + p { margin-top: 10px; font-size: 13.5px; line-height: 1.75; color: rgba(241, 234, 223, 0.78); }
+    .diag-noscript { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--forest-soft); color: var(--forest-deep); font-size: 13px; line-height: 1.65; }
+
     /* ---------- 반응형 ---------- */
     @media (max-width: 960px) {
       .nav { display: none; }
@@ -328,6 +416,8 @@
       .hv-badge { position: static; width: 100%; min-width: 0; transform: none; padding: 12px 14px; }
       .hv-badge:hover { transform: translateY(-3px); }
       .free-panel { grid-template-columns: minmax(0, 1fr); }
+      .diag-panel { grid-template-columns: minmax(0, 1fr); }
+      .diag-intro { max-width: none; }
       .free-visual { max-width: 520px; margin: 8px auto 0; }
       .prod-grid { grid-template-columns: minmax(0, 1fr); }
       .buy-card { position: static; }
@@ -350,6 +440,7 @@
       .fact:nth-child(odd) { border-left: 0; padding-left: 0; }
       .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
       .check-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .diag-break { grid-template-columns: minmax(0, 1fr); }
       .free-badge { right: 6px; bottom: -14px; font-size: 11.5px; padding: 9px 13px; }
       .free-frame-cap { margin-top: 36px; }
       .free-cover { left: -6px; bottom: -12px; width: 86px; }
@@ -375,12 +466,15 @@
     @media (max-width: 420px) {
       .hero .lede { font-size: 15px; }
       .free-cta .btn { width: 100%; }
+      .diag-actions .btn { width: 100%; }
+      .money-box { padding: 0 10px; height: 52px; }
+      .money-box input { font-size: 18px; }
       .kmong-item { flex-direction: column; align-items: flex-start; gap: 2px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
-      .btn, .market, .hv-badge, .gal-btn, .kmong-item { transition: none; }
+      .btn, .market, .hv-badge, .gal-btn, .kmong-item, .diag-bar i, .diag-reset { transition: none; }
     }
   </style>
 </head>
@@ -392,6 +486,7 @@
     <div class="wrap">
       <a class="brand" href="#top" aria-label="하루한칸랩 처음으로">하루한칸랩<small>HARUHANKHAN LAB</small></a>
       <nav class="nav" aria-label="페이지 안 이동">
+        <a href="#diagnosis">30초 진단</a>
         <a href="#free">무료 점검표</a>
         <a href="#notion-os">노션 OS</a>
         <a href="#bible">고정비 바이블</a>
@@ -416,6 +511,7 @@
               <a class="btn btn-primary" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 점검표 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
               <a class="btn btn-ghost" href="#notion-os">대표 상품 2종 보기</a>
             </div>
+            <p class="hero-diag"><a href="#diagnosis">숫자 4개만 넣으면 끝 — 30초 고정비 진단기 <span aria-hidden="true">→</span></a></p>
             <p class="hero-meta"><span>A4 1장 PDF · 12항목 · 0원</span><span>모든 상품 화면은 실제 구동 스크린샷</span></p>
           </div>
 
@@ -441,6 +537,99 @@
           <div class="fact"><b>23<small>개 표</small></b><p>노션 OS 구성<br>수식 20개 포함</p></div>
           <div class="fact"><b>4<small>종</small></b><p>브라우저에서 바로 도는<br>부록 자동계산기</p></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. 30초 자취 고정비 진단기 ========== -->
+    <section class="sec diag-sec" id="diagnosis" aria-labelledby="diagTitle">
+      <div class="wrap">
+        <div class="diag-intro reveal">
+          <p class="kicker">FREE TOOL · 30초 진단</p>
+          <h2 class="sec-title" id="diagTitle">월세·관리비·통신비·구독료,<br>네 칸만 넣어 보세요</h2>
+          <p class="sec-desc">회원가입 없이 이 브라우저에서 바로 계산합니다. 이번 달 고정비 합계와 연간 누적액, 절감 여지가 가장 큰 항목 하나를 알려 드려요.</p>
+        </div>
+
+        <div class="diag-panel reveal d1" id="diagPanel">
+          <div class="diag-form">
+            <div class="diag-form-head">
+              <p class="diag-label">월 고정비 4칸</p>
+              <button type="button" class="diag-reset" id="diagReset">지우기</button>
+            </div>
+            <p class="diag-hint" id="diagHint">예시 값이 채워져 있어요. 내 숫자로 바꾸면 바로 다시 계산됩니다.</p>
+            <div class="diag-fields">
+              <div class="field">
+                <label for="diagRent">월세 <small>보증금 제외</small></label>
+                <div class="money-box"><input id="diagRent" data-diag="rent" type="text" inputmode="numeric" autocomplete="off" value="500,000" placeholder="0"><span aria-hidden="true">원</span></div>
+                <p class="field-hint">매달 내는 월 임대료</p>
+              </div>
+              <div class="field">
+                <label for="diagManage">관리비 <small>고지서 금액</small></label>
+                <div class="money-box"><input id="diagManage" data-diag="manage" type="text" inputmode="numeric" autocomplete="off" value="90,000" placeholder="0"><span aria-hidden="true">원</span></div>
+                <p class="field-hint">전기·수도·가스 포함 고지액</p>
+              </div>
+              <div class="field">
+                <label for="diagPhone">통신비 <small>휴대폰 요금</small></label>
+                <div class="money-box"><input id="diagPhone" data-diag="phone" type="text" inputmode="numeric" autocomplete="off" value="65,000" placeholder="0"><span aria-hidden="true">원</span></div>
+                <p class="field-hint">할부금 제외한 월 요금</p>
+              </div>
+              <div class="field">
+                <label for="diagSub">구독료 <small>앱·정기결제</small></label>
+                <div class="money-box"><input id="diagSub" data-diag="sub" type="text" inputmode="numeric" autocomplete="off" value="18,000" placeholder="0"><span aria-hidden="true">원</span></div>
+                <p class="field-hint">넷플릭스·음악·클라우드 등 합계</p>
+              </div>
+            </div>
+            <p class="diag-privacy">입력한 숫자는 서버로 보내지 않고 이 브라우저 안에서만 계산돼요. 페이지를 닫으면 저장되지 않습니다.</p>
+          </div>
+
+          <div class="diag-result">
+            <div class="diag-out" id="diagOut">
+              <p class="diag-sum-label">월 고정비 합계</p>
+              <p class="diag-sum-value"><span id="diagMonth">673,000</span><small>원</small></p>
+              <p class="diag-sum-year">연간 누적 <strong id="diagYear">8,076,000원</strong> <span id="diagYearMan">(약 807.6만 원)</span></p>
+
+              <div class="diag-bar" aria-hidden="true">
+                <i class="seg-rent" id="segRent"></i>
+                <i class="seg-manage" id="segManage"></i>
+                <i class="seg-phone" id="segPhone"></i>
+                <i class="seg-sub" id="segSub"></i>
+              </div>
+              <ul class="diag-break" aria-label="항목별 월 금액과 비중">
+                <li><span class="dot seg-rent" aria-hidden="true"></span><span class="diag-break-name">월세</span><b id="brRent">500,000원</b><span class="diag-break-pct" id="pcRent">74%</span></li>
+                <li><span class="dot seg-manage" aria-hidden="true"></span><span class="diag-break-name">관리비</span><b id="brManage">90,000원</b><span class="diag-break-pct" id="pcManage">13%</span></li>
+                <li><span class="dot seg-phone" aria-hidden="true"></span><span class="diag-break-name">통신비</span><b id="brPhone">65,000원</b><span class="diag-break-pct" id="pcPhone">10%</span></li>
+                <li><span class="dot seg-sub" aria-hidden="true"></span><span class="diag-break-name">구독료</span><b id="brSub">18,000원</b><span class="diag-break-pct" id="pcSub">3%</span></li>
+              </ul>
+
+              <div class="diag-top">
+                <p class="diag-top-tag">절감 여지 TOP 1</p>
+                <h3 id="diagTopTitle">월세 세액공제·청년월세지원 확인</h3>
+                <p class="diag-top-why" id="diagTopWhy"></p>
+                <p class="diag-top-amount" id="diagTopAmount"></p>
+              </div>
+
+              <div class="diag-next" id="diagNext" hidden>
+                <h4>다음으로 점검할 항목</h4>
+                <ul id="diagNextList"></ul>
+              </div>
+            </div>
+
+            <div class="diag-empty" id="diagEmpty" hidden>
+              <p class="diag-empty-title">네 칸에 숫자를 넣으면<br>바로 계산돼요</p>
+              <p>월세·관리비·통신비·구독료만 알면 이번 달 고정비 합계와 연간 누적액, 절감 여지가 가장 큰 항목을 알려 드립니다.</p>
+            </div>
+
+            <div class="diag-actions">
+              <a class="btn btn-primary" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 3분 점검표 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn diag-btn-bible" href="#bible">바이블 + 자동계산기 4종 보기 <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+            <p class="diag-note">결과는 입력값 단순 합산과 공개 기준에 따른 참고용 추정치예요. 실제 절감액은 요금제·계약·세법 조건에 따라 달라집니다. 월세 세액공제는 2026년 귀속 기준(무주택 세대주·근로자, 총급여 8,000만 원 이하, 연 1,000만 원 한도)이며 2027년부터 한도 1,400만 원·청년 17%로 확대됩니다(2026.12 국회 통과). 청년월세지원은 2026년 접수 마감, 다음 모집은 복지로·마이홈포털 공고를 확인하세요.</p>
+            <p class="sr-only" role="status" id="diagStatus"></p>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="diag-noscript">30초 고정비 진단기는 자바스크립트가 켜져 있어야 계산됩니다. 대신 <a class="link-underline" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 3분 점검표 0원</a>으로 같은 항목을 직접 점검해 보세요.</p>
+        </noscript>
       </div>
     </section>
 
@@ -756,6 +945,10 @@
               <div class="a">복제 → 예산 한 칸 → 고지서 3장만 넣으면 됩니다. 구매자용 <b>5분 세팅 가이드 PDF 7쪽</b>과 단계별 표가 함께 들어가고, 샘플 데이터는 지우고 내 기록으로 바꾸면 됩니다.</div>
             </details>
             <details>
+              <summary>30초 고정비 진단기는 어떻게 계산하나요? 무료인가요?</summary>
+              <div class="a">무료입니다. 월세·관리비·통신비·구독료 네 칸을 넣으면 월 합계와 연간 누적액은 단순 합산으로, 절감 여지 TOP 1은 공개 기준(월세 세액공제율 15%·17%, 알뜰폰 요금대, 구독·관리비 점검 기준)으로 계산한 <b>참고용 추정</b>입니다. 입력값은 서버로 보내지 않고 브라우저 안에서만 계산되며, 실제 절감액은 사람마다 다릅니다.</div>
+            </details>
+            <details>
               <summary>폰에서도 쓸 수 있나요?</summary>
               <div class="a">네. 노션은 노션 모바일 앱과 웹에서 그대로 열립니다. 부록 자동계산기는 브라우저에서 열리는 HTML 파일이라 PC와 휴대폰 모두에서 동작하고, 390px 화면에서 구동한 화면도 위 갤러리에서 확인할 수 있습니다.</div>
             </details>
@@ -962,6 +1155,195 @@
         window.addEventListener('resize', update);
         update();
       });
+    })();
+
+    /* 30초 고정비 진단기 */
+    (function () {
+      var panel = document.getElementById('diagPanel');
+      if (!panel) return;
+      var SAMPLE = { rent: 500000, manage: 90000, phone: 65000, sub: 18000 };
+      var KEYS = ['rent', 'manage', 'phone', 'sub'];
+      var KEY_LABEL = { rent: '월세', manage: '관리비', phone: '통신비', sub: '구독료' };
+      var ORDER = { rent: 0, manage: 1, phone: 2, sub: 3 };
+      var inputs = {};
+      var el = function (id) { return document.getElementById(id); };
+      KEYS.forEach(function (k) { inputs[k] = panel.querySelector('[data-diag="' + k + '"]'); });
+      var btnReset = el('diagReset');
+      var out = el('diagOut');
+      var empty = el('diagEmpty');
+      var hint = el('diagHint');
+      var status = el('diagStatus');
+      var nextBox = el('diagNext');
+      var nextList = el('diagNextList');
+      var topAmount = el('diagTopAmount');
+
+      function cap(k) { return k.charAt(0).toUpperCase() + k.slice(1); }
+      function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+      function won(n) { return fmt(n) + '원'; }
+      function man(n) { return (n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 }); }
+      function read(k) {
+        var raw = (inputs[k].value || '').replace(/[^\d]/g, '');
+        return raw ? Math.min(parseInt(raw, 10), 99999999) : 0;
+      }
+      function allEmpty() {
+        return KEYS.every(function (k) { return !(inputs[k].value || '').replace(/[^\d]/g, ''); });
+      }
+      function setHidden(node, hidden) {
+        if (hidden) node.setAttribute('hidden', ''); else node.removeAttribute('hidden');
+      }
+
+      function buildCandidates(v) {
+        var list = [];
+        if (v.rent >= 250000) {
+          var base = Math.min(v.rent * 12, 10000000);
+          var c15 = Math.round(base * 0.15 / 1000) * 1000;
+          var c17 = Math.round(base * 0.17 / 1000) * 1000;
+          list.push({
+            key: 'rent', name: '월세', score: c15 / 12,
+            title: '월세 세액공제·청년월세지원 확인',
+            why: '월세 연 ' + won(base) + '. 무주택 세대주·총급여 8,000만 원 이하 등 요건을 갖추면 연말정산에서 월세액의 15%(총급여 5,500만 원 이하 17%)를 세액공제받을 수 있어요. 청년월세지원사업(19~34세·소득·재산 요건)도 복지로·마이홈포털에서 함께 확인해 보세요.',
+            amount: '조건 충족 시 연 최대 약 ' + won(c15) + (c17 > c15 ? ' (17% 구간이면 약 ' + won(c17) + ')' : '')
+          });
+        }
+        if (v.phone >= 50000) {
+          var ps = Math.floor(Math.max(0, Math.min(v.phone - 33000, 35000)) / 1000) * 1000;
+          if (ps >= 5000) {
+            list.push({
+              key: 'phone', name: '통신비', score: ps,
+              title: '알뜰폰·청년요금제 비교',
+              why: '통신비 월 ' + won(v.phone) + '은 알뜰폰의 같은 데이터 구간 요금제(월 2~4만 원대)와 차이가 커요. 약정·위약금·결합 할인을 확인한 뒤 같은 데이터 구간으로 비교해 보세요.',
+              amount: '참고 여지: 월 최대 약 ' + won(ps) + ' · 연 ' + won(ps * 12) + ' (요금제에 따라 다름)'
+            });
+          }
+        }
+        if (v.sub >= 15000) {
+          var ss = Math.min(Math.round(v.sub * 0.4 / 1000) * 1000, 20000);
+          if (ss >= 1000) {
+            list.push({
+              key: 'sub', name: '구독료', score: ss,
+              title: '3개월 안에 안 쓴 구독 정리',
+              why: '구독료 월 ' + won(v.sub) + '. 구독 목록을 적고 3개월 동안 안 쓴 서비스부터 끊는 게 가장 빠릅니다. 카드 자동결제 내역에서 한 번에 확인해 보세요.',
+              amount: '참고 여지: 미사용 1~2개 정리 시 월 약 ' + won(ss) + ' (구독 수·금액에 따라 다름)'
+            });
+          }
+        }
+        if (v.manage >= 70000) {
+          var ms = v.manage >= 100000 ? 15000 : (v.manage >= 80000 ? 10000 : 5000);
+          list.push({
+            key: 'manage', name: '관리비', score: ms,
+            title: '관리비 내역·난방비 점검',
+            why: '관리비 월 ' + won(v.manage) + (v.rent ? '은 월세의 ' + Math.round(v.manage / v.rent * 100) + '%. ' : '. ') + '고지서 항목별 내역에서 공용관리비·수수료가 과하게 잡히지 않았는지 확인하고, 겨울 난방 온도와 대기전력을 조정해 보세요.',
+            amount: '참고 여지: 월 1~3만 원대 (집·계절에 따라 다름)'
+          });
+        }
+        list.sort(function (a, b) { return b.score - a.score || ORDER[a.key] - ORDER[b.key]; });
+        return list;
+      }
+
+      function recalc() {
+        var v = {};
+        KEYS.forEach(function (k) { v[k] = read(k); });
+        var total = v.rent + v.manage + v.phone + v.sub;
+        if (total === 0) {
+          setHidden(out, true);
+          setHidden(empty, false);
+          btnReset.textContent = allEmpty() ? '예시 값 넣기' : '지우기';
+          hint.textContent = '네 칸에 숫자를 넣으면 바로 계산됩니다.';
+          if (status) status.textContent = '네 칸에 숫자를 넣으면 고정비 합계와 절감 여지 TOP 1을 계산합니다.';
+          return;
+        }
+        setHidden(out, false);
+        setHidden(empty, true);
+        btnReset.textContent = '지우기';
+        el('diagMonth').textContent = fmt(total);
+        el('diagYear').textContent = won(total * 12);
+        el('diagYearMan').textContent = '(약 ' + man(total * 12) + '만 원)';
+        KEYS.forEach(function (k) {
+          var pct = Math.round(v[k] / total * 100);
+          var seg = el('seg' + cap(k));
+          seg.style.width = (v[k] / total * 100).toFixed(2) + '%';
+          seg.style.display = v[k] > 0 ? '' : 'none';
+          el('br' + cap(k)).textContent = won(v[k]);
+          el('pc' + cap(k)).textContent = v[k] > 0 && pct === 0 ? '1% 미만' : pct + '%';
+          var row = el('br' + cap(k)).parentNode;
+          if (row && row.classList) row.classList.toggle('is-zero', v[k] === 0);
+        });
+
+        var cands = buildCandidates(v);
+        if (cands.length) {
+          var top = cands[0];
+          el('diagTopTitle').textContent = top.title;
+          el('diagTopWhy').textContent = top.why;
+          topAmount.textContent = top.amount;
+          setHidden(topAmount, false);
+          var rest = cands.slice(1);
+          nextList.innerHTML = '';
+          if (rest.length) {
+            rest.forEach(function (c) {
+              var li = document.createElement('li');
+              var dot = document.createElement('span');
+              dot.className = 'dot seg-' + c.key;
+              dot.setAttribute('aria-hidden', 'true');
+              var b = document.createElement('b');
+              b.textContent = c.name;
+              var sp = document.createElement('span');
+              sp.textContent = c.amount;
+              li.appendChild(dot); li.appendChild(b); li.appendChild(sp);
+              nextList.appendChild(li);
+            });
+            setHidden(nextBox, false);
+          } else {
+            setHidden(nextBox, true);
+          }
+          if (status) status.textContent = '월 고정비 합계 ' + won(total) + ', 연간 누적 ' + won(total * 12) + '. 절감 여지 TOP 1 ' + top.name + ', ' + top.title + '.';
+        } else {
+          el('diagTopTitle').textContent = '크게 새는 항목은 안 보여요';
+          el('diagTopWhy').textContent = '입력한 숫자 기준으로는 참고 기준을 넘는 항목이 없어요. 남은 항목은 무료 3분 점검표 12항목으로 확인해 보세요.';
+          topAmount.textContent = '';
+          setHidden(topAmount, true);
+          setHidden(nextBox, true);
+          if (status) status.textContent = '월 고정비 합계 ' + won(total) + ', 연간 누적 ' + won(total * 12) + '. 참고 기준을 넘는 항목은 없습니다.';
+        }
+      }
+
+      var edited = false;
+      panel.querySelectorAll('.money-box').forEach(function (box) {
+        box.addEventListener('click', function (e) {
+          if (e.target && e.target.tagName !== 'INPUT') {
+            var inp = box.querySelector('input');
+            if (inp) inp.focus();
+          }
+        });
+      });
+      KEYS.forEach(function (k) {
+        inputs[k].addEventListener('input', function () {
+          var digits = inputs[k].value.replace(/[^\d]/g, '').slice(0, 8);
+          inputs[k].value = digits ? fmt(parseInt(digits, 10)) : '';
+          if (!edited) {
+            edited = true;
+            hint.textContent = '입력한 숫자로 바로 다시 계산했어요.';
+          }
+          recalc();
+        });
+        inputs[k].addEventListener('focus', function () { inputs[k].select(); });
+        inputs[k].addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); inputs[k].blur(); }
+        });
+      });
+
+      btnReset.addEventListener('click', function () {
+        if (allEmpty()) {
+          KEYS.forEach(function (k) { inputs[k].value = fmt(SAMPLE[k]); });
+          hint.textContent = '예시 값이 채워져 있어요. 내 숫자로 바꾸면 바로 다시 계산됩니다.';
+        } else {
+          KEYS.forEach(function (k) { inputs[k].value = ''; });
+          hint.textContent = '네 칸에 숫자를 넣으면 바로 계산됩니다.';
+        }
+        edited = false;
+        recalc();
+      });
+
+      recalc();
     })();
   </script>
 </body>
