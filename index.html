@@ -191,6 +191,33 @@
     .check-row p { font-size: 13.5px; line-height: 1.65; color: rgba(241, 234, 223, 0.86); }
     .free-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; }
     .free-foot { margin-top: 14px; font-size: 12.5px; color: rgba(241, 234, 223, 0.62); }
+
+    /* ---------- 무료 점검표 웹 체크 (12칸) ---------- */
+    .webcheck { margin-top: 24px; padding: 20px 20px 22px; border-radius: 18px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); }
+    .webcheck-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+    .webcheck-head h3 { font-size: 16.5px; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+    .webcheck-head p { font-size: 12.5px; font-weight: 700; color: rgba(241, 234, 223, 0.7); font-variant-numeric: tabular-nums; }
+    .webcheck-lead { margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: rgba(241, 234, 223, 0.66); }
+    .wc-group { margin: 16px 0 0; padding: 0; border: 0; }
+    .wc-group legend { padding: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; color: var(--gold); }
+    .wc-item { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; font-size: 13.5px; line-height: 1.5; color: rgba(241, 234, 223, 0.92); cursor: pointer; }
+    .wc-item input { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; margin: 2px 0 0; border-radius: 5px; border: 1.5px solid rgba(255, 255, 255, 0.45); background: transparent; display: grid; place-content: center; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+    .wc-item input::after { content: ""; width: 9px; height: 5px; margin-top: -2px; border-left: 2px solid #12362a; border-bottom: 2px solid #12362a; transform: rotate(-45deg) scale(0); transition: transform 0.12s ease; }
+    .wc-item input:checked { background: var(--gold); border-color: var(--gold); }
+    .wc-item input:checked::after { transform: rotate(-45deg) scale(1); }
+    .wc-item input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .wc-item:has(input:checked) span { color: rgba(241, 234, 223, 0.6); text-decoration: line-through; text-decoration-color: rgba(226, 163, 90, 0.55); }
+    .wc-bar { height: 6px; margin-top: 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .wc-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--gold), #f3cf9d); transition: width 0.22s ease; }
+    .wc-result { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+    .wc-result b { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .wc-result p { margin-top: 6px; font-size: 12.5px; line-height: 1.65; color: rgba(241, 234, 223, 0.82); }
+    .wc-next { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+    .wc-next li { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.5; color: rgba(241, 234, 223, 0.88); }
+    .wc-next li::before { content: "\2192"; flex: none; color: var(--gold); font-weight: 700; }
+    .wc-next:empty { display: none; }
+    .wc-reset { margin-left: auto; padding: 0; border: 0; background: none; color: rgba(241, 234, 223, 0.55); font: inherit; font-size: 11.5px; text-decoration: underline; cursor: pointer; }
+    .wc-reset:hover { color: var(--gold); }
     .free-visual { position: relative; margin: 0; }
     .free-shot { position: relative; }
     .free-cover { position: absolute; left: -14px; bottom: -16px; width: 108px; height: auto; background: #fff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.6); transform: rotate(-4deg); }
@@ -736,8 +763,49 @@
               </div>
             </div>
 
+            <div class="webcheck" id="webcheck">
+              <div class="webcheck-head">
+                <h3 id="wcHeading">받기 전에, 지금 바로 12칸 체크</h3>
+                <p><span id="wcCount">0</span>/12<span aria-hidden="true"> · </span><button type="button" class="wc-reset" id="wcReset">체크 지우기</button></p>
+              </div>
+              <p class="webcheck-lead">회원가입 없이 이 화면에서만 확인해요. 체크한 내용은 내 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+
+              <fieldset class="wc-group">
+                <legend>01 · 집에서 새는 돈</legend>
+                <label class="wc-item"><input type="checkbox" data-wc><span>월세 계좌이체 영수증을 챙겼다</span></label>
+                <label class="wc-item"><input type="checkbox" data-wc><span>관리비 고지서를 항목별로 읽었다</span></label>
+                <label class="wc-item"><input type="checkbox" data-wc><span>전기·가스 요금제(누진·할인)를 확인했다</span></label>
+                <label class="wc-item"><input type="checkbox" data-wc><span>안 쓰는 플러그·대기전력을 정리했다</span></label>
+              </fieldset>
+
+              <fieldset class="wc-group">
+                <legend>02 · 매달 자동으로 빠지는 돈</legend>
+                <label class="wc-item"><input type="checkbox" data-wc><span>휴대폰 부가서비스를 확인했다</span></label>
+                <label class="wc-item"><input type="checkbox" data-wc><span>구독 서비스 목록을 다 적었다</span></label>
+                <label class="wc-item"><input type="checkbox" data-wc><span>3개월 안에 안 쓴 구독을 해지했다</span></label>
+                <label class="wc-item"><input type="checkbox" data-wc><span>자동결제 카드를 한 장으로 몰았다</span></label>
+              </fieldset>
+
+              <fieldset class="wc-group">
+                <legend>03 · 받을 수 있는데 안 받은 돈</legend>
+                <label class="wc-item"><input type="checkbox" data-wc><span>교통 정기권·환급형 교통패스에 가입했다</span></label>
+                <label class="wc-item"><input type="checkbox" data-wc><span>카드 전월 실적·캐시백을 확인했다</span></label>
+                <label class="wc-item"><input type="checkbox" data-wc><span>지자체 청년·월세 지원 공고를 확인했다</span></label>
+                <label class="wc-item"><input type="checkbox" data-wc><span>연말정산 항목(월세·의료·교육)을 챙겼다</span></label>
+              </fieldset>
+
+              <div class="wc-bar" aria-hidden="true"><i id="wcBar"></i></div>
+              <div class="wc-result">
+                <b id="wcTitle">아직 0칸 — 3분이면 끝나요</b>
+                <p id="wcDesc">가장 먼저 할 세 가지부터 체크해 보세요. 체크가 안 된 칸이 이번 달에 아낄 수 있는 돈입니다.</p>
+                <ul class="wc-next" id="wcNext"></ul>
+                <p class="sr-only" role="status" id="wcStatus"></p>
+              </div>
+            </div>
+
             <div class="free-cta">
               <a class="btn btn-primary" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">크티에서 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-white btn-sm" href="https://webudding.com/store/product/detail/36243/" target="_blank" rel="noopener noreferrer">위버딩에서도 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
               <a class="link-underline" href="https://haruhankhan.gumroad.com/l/free-home-cost-checklist" target="_blank" rel="noopener noreferrer">Gumroad에서도 무료로 받기</a>
             </div>
             <p class="free-foot">체크가 3개 이하라면? 점검표 마지막 장에 이번 주·이번 달·연말 순서로 할 일을 적어 뒀어요.</p>
@@ -997,7 +1065,7 @@
                 </tr>
                 <tr>
                   <th scope="row">받는 곳</th>
-                  <td data-label="무료 점검표"><span class="cell"><a class="go" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">크티에서 무료로 받기 →</a></span></td>
+                  <td data-label="무료 점검표"><span class="cell"><a class="go" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">크티 →</a> &nbsp;<a class="go" href="https://webudding.com/store/product/detail/36243/" target="_blank" rel="noopener noreferrer">위버딩 →</a></span></td>
                   <td data-label="노션 OS"><span class="cell"><a class="go" href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener noreferrer">크티 →</a> &nbsp;<a class="go" href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener noreferrer">위버딩 →</a></span></td>
                   <td data-label="실측 바이블"><span class="cell"><a class="go" href="https://ctee.kr/item/store/122198" target="_blank" rel="noopener noreferrer">크티 →</a> &nbsp;<a class="go" href="https://webudding.com/store/product/detail/35997/" target="_blank" rel="noopener noreferrer">위버딩 →</a></span></td>
                 </tr>
@@ -1423,6 +1491,92 @@
       });
 
       recalc();
+    })();
+  </script>
+
+  <script>
+    /* 무료 점검표 웹 체크 — 12칸 (서버·로그인 없음, localStorage 전용) */
+    (function () {
+      var root = document.getElementById('webcheck');
+      if (!root) return;
+      var boxes = Array.prototype.slice.call(root.querySelectorAll('input[data-wc]'));
+      if (!boxes.length) return;
+      var countEl = document.getElementById('wcCount');
+      var barEl = document.getElementById('wcBar');
+      var titleEl = document.getElementById('wcTitle');
+      var descEl = document.getElementById('wcDesc');
+      var nextEl = document.getElementById('wcNext');
+      var statusEl = document.getElementById('wcStatus');
+      var resetEl = document.getElementById('wcReset');
+      var KEY = 'hh_webcheck_2027_v1';
+      var TOTAL = boxes.length;
+
+      function labelOf(cb) {
+        var sp = cb.parentNode.querySelector('span');
+        return sp ? sp.textContent.trim() : '';
+      }
+      function load() {
+        try {
+          var raw = window.localStorage.getItem(KEY);
+          if (!raw) return;
+          var idx = JSON.parse(raw);
+          if (!Array.isArray(idx)) return;
+          boxes.forEach(function (cb, i) { cb.checked = idx.indexOf(i) !== -1; });
+        } catch (e) {}
+      }
+      function save() {
+        try {
+          var idx = [];
+          boxes.forEach(function (cb, i) { if (cb.checked) idx.push(i); });
+          window.localStorage.setItem(KEY, JSON.stringify(idx));
+        } catch (e) {}
+      }
+      function render(announce) {
+        var done = 0;
+        boxes.forEach(function (cb) { if (cb.checked) done += 1; });
+        var remain = TOTAL - done;
+        countEl.textContent = String(done);
+        barEl.style.width = (done / TOTAL * 100).toFixed(1) + '%';
+
+        var title, desc;
+        if (done === 0) {
+          title = '아직 0칸 — 3분이면 끝나요';
+          desc = '가장 먼저 할 세 가지부터 체크해 보세요. 체크가 안 된 칸이 이번 달에 아낄 수 있는 돈입니다.';
+        } else if (done === TOTAL) {
+          title = '12칸 완료 — 이번 달 새는 돈은 다 확인했어요';
+          desc = '이 상태를 매달 반복하려면 기록이 자동으로 굴러가는 도구가 필요합니다. 무료 PDF로 항목을 남기고, 매달 관리가 필요하면 노션 OS로 이어가세요.';
+        } else if (done >= 7) {
+          title = '12칸 중 ' + done + '칸 확인 — 남은 ' + remain + '칸이 이번 달 아낄 돈이에요';
+          desc = '체크가 안 된 항목부터 처리하면 이번 달 고정비가 바로 줄어듭니다. 아래 순서대로 남아 있어요.';
+        } else {
+          title = '12칸 중 ' + done + '칸 확인 — 아직 새는 곳이 남아 있어요';
+          desc = '한 번에 다 하지 않아도 됩니다. 아래 세 개만 이번 주에 처리해도 이번 달 고지서가 달라집니다.';
+        }
+        titleEl.textContent = title;
+        descEl.textContent = desc;
+
+        var picks = boxes.filter(function (cb) { return !cb.checked; }).slice(0, 3);
+        nextEl.innerHTML = '';
+        picks.forEach(function (cb) {
+          var li = document.createElement('li');
+          li.textContent = labelOf(cb);
+          nextEl.appendChild(li);
+        });
+        if (announce && statusEl) statusEl.textContent = title + '. ' + desc;
+      }
+      boxes.forEach(function (cb) {
+        cb.addEventListener('change', function () { save(); render(true); });
+      });
+      if (resetEl) {
+        resetEl.addEventListener('click', function () {
+          boxes.forEach(function (cb) { cb.checked = false; });
+          save();
+          render(true);
+          boxes[0].focus();
+        });
+      }
+      load();
+      render(false);
     })();
   </script>
 </body>
