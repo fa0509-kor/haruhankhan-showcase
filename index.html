@@ -318,7 +318,7 @@
     .faq-list .a b { color: var(--ink); font-weight: 700; }
 
     /* ---------- 구매처 ---------- */
-    .buy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(24px, 3vw, 36px); }
+    .buy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(24px, 3vw, 36px); }
     .buy-item { display: flex; flex-direction: column; padding: 24px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
     .buy-item .tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--coral); }
     .buy-item .tag.free { color: var(--forest); }
@@ -728,6 +728,17 @@
                 "priceCurrency": "KRW",
                 "availability": "https://schema.org/InStock",
                 "url": "https://ctee.kr/item/store/122200",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "하루한칸랩"
+                }
+              },
+              {
+                "@type": "Offer",
+                "price": "19000",
+                "priceCurrency": "KRW",
+                "availability": "https://schema.org/InStock",
+                "url": "https://kmong.com/gig/908126",
                 "seller": {
                   "@type": "Organization",
                   "name": "하루한칸랩"
@@ -1626,6 +1637,16 @@
               <a class="btn btn-ghost btn-sm" href="https://webudding.com/store/product/detail/35997/" target="_blank" rel="noopener noreferrer">위버딩 · 8,000원 <span aria-hidden="true">→</span></a>
             </div>
           </article>
+
+          <article class="buy-item reveal d3">
+            <span class="tag">PRODUCT 03</span>
+            <h3>AI 자동화 실전 플레이북 2027</h3>
+            <p class="spec">51쪽 PDF · 프롬프트 32종 · 워크플로 6종 · 파이썬 도구 3종</p>
+            <div class="actions">
+              <a class="btn btn-forest btn-sm" href="https://ctee.kr/item/store/122200" target="_blank" rel="noopener noreferrer">크티 · 14,900원 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost btn-sm" href="https://kmong.com/gig/908126" target="_blank" rel="noopener noreferrer">크몽 · 19,000원 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
         </div>
 
         <div class="kmong-box reveal">
@@ -1638,6 +1659,14 @@
             <a class="kmong-item" href="https://kmong.com/gig/861265" target="_blank" rel="noopener noreferrer">
               <b>노션 가계부 템플릿: 대학생 자취생 올인원 플래너</b>
               <span>9,000원 →</span>
+            </a>
+            <a class="kmong-item" href="https://kmong.com/gig/908076" target="_blank" rel="noopener noreferrer">
+              <b>원룸 관리비 절약 실측 바이블 (자취 고정비 계산기)</b>
+              <span>13,000원 →</span>
+            </a>
+            <a class="kmong-item" href="https://kmong.com/gig/908126" target="_blank" rel="noopener noreferrer">
+              <b>AI 자동화 프롬프트 32종 + 워크플로 6종 플레이북</b>
+              <span>19,000원 →</span>
             </a>
             <a class="kmong-item" href="https://kmong.com/gig/909689" target="_blank" rel="noopener noreferrer">
               <b>자취 가계부 플래너 PDF 맞춤 제작 (관리비 정리)</b>
