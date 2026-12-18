@@ -9,8 +9,10 @@
 
 ```
 haruhankhan-showcase/
-├── index.html        # 쇼케이스 본문 (단일 HTML, 인라인 CSS·JS)
+├── index.html        # 쇼케이스 본문 (단일 HTML, 인라인 CSS·JS + JSON-LD 구조화 데이터)
 ├── assets/           # 상품 이미지·스크린샷 16장 + manifest.json (상대 경로 참조)
+├── sitemap.xml       # 검색엔진 사이트맵 (v1.3)
+├── robots.txt        # 크롤러 허용 + 사이트맵 위치 (v1.3)
 ├── .nojekyll         # Jekyll 빌드 비활성화
 └── README.md
 ```
@@ -32,4 +34,6 @@ haruhankhan-showcase/
 - 절약 도구(#picks, 진단기 패널 바로 아래): 제휴 링크 블록. **실제 보유·확인된 제휴 링크만** 사용합니다(오늘의집 큐레이터 `ozip.me/NM91eg7?af`·`ozip.me/aaeHcSI?af`, G마켓 큐레이터 `link.gmarket.co.kr/gate/curator/YDuzFwhE`·`dDuzFwhE`, 쿠팡 파트너스 `link.coupang.com/a/iIvIsN5mj6`·`iIvN1ekvHE`·`iIvVoU2eD6`). 링크는 `rel="sponsored noopener noreferrer"` + 새 창, 블록 첫 부분에 공정위 표시문구(제휴 링크·수수료 수취·가격 동일)를 고정합니다. 새 제휴 링크를 넣을 때는 가입·발급을 확인한 링크만 추가하고, 링크가 없으면 상품을 넣지 않습니다.
 - 시즌 팩(#season-pack): 크티 `127526` **9,900원 / 멤버특가 4,950원**, 멤버십 `ctee.kr/place/haruhankhan/membership` **월 3,900원**. 가격·구성 문구를 바꿀 때는 크티 상품 페이지의 실제 표시 가격과 먼저 대조합니다. 미리보기 이미지는 `assets/season-pack-2027-{thumb,p1,p2}.png`(원본 `downloads/시즌팩_2027연말정산월세/미리보기/`).
 - 연말정산 수치 기준: 2026년 귀속(2027년 2월 정산) 한도 1,000만 원, 2027년 1월 1일 이후 지급분부터(2028년 2월 정산) 한도 1,400만 원·청년 17%. 개정이 더 확정되면 이 페이지 문구와 `#diagSeason` 문구를 함께 고칩니다.
+- 검색엔진 대응(v1.3, 2026-12-18): `index.html` head에 **JSON-LD 구조화 데이터**(`WebSite`·`ItemList`=상품 5종 + `Offer` 가격·판매처·InStock·`FAQPage` 12문항)를 넣고 `og:image:width/height/alt`를 보완했습니다. `sitemap.xml`·`robots.txt`를 추가해 구글·네이버(Yeti)·다음 크롤러가 사이트맵을 찾을 수 있게 했습니다. 가격·판매처 링크를 바꾸면 JSON-LD의 `offers`(가격·url)도 같이 고칩니다.
+- 모바일 하단 고정 CTA(v1.3): 720px 이하에서만 보이는 `nav.sticky-cta` — ‘30초 무료 진단’(#diagnosis) + ‘월세 점검 팩 9,900원’(크티 127526). 데스크톱에서는 `display:none`. `body`에 하단 여백(72px+safe-area)을 줘 푸터를 가리지 않습니다.
 - v2 예정: 말랑 레퍼런스·HTML 초안·전용 목업 에셋 반영, 첫 판매·후기 생기면 신뢰 블록 보강.
