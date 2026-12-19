@@ -2039,7 +2039,7 @@
         shareBtn.addEventListener('click', function () {
           var txt = buildShareText();
           if (!txt) { shareLabel('숫자를 넣으면 복사돼요'); return; }
-          if (navigator.share) {
+          if (navigator.share && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
             navigator.share({ title: '자취 고정비 30초 진단', text: txt }).then(function () {
               shareLabel('공유 완료 ✓');
               if (status) status.textContent = '진단 결과를 공유했습니다.';
