@@ -429,8 +429,9 @@
     .diag-next li span { color: rgba(241, 234, 223, 0.7); }
     .diag-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .diag-actions .btn { min-height: 48px; padding: 12px 20px; font-size: 14px; }
-    .diag-btn-bible { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.34); }
-    .diag-btn-bible:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+    .diag-btn-bible, .diag-btn-share { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.34); }
+    .diag-btn-bible:hover, .diag-btn-share:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+    .diag-btn-share { cursor: pointer; font-family: inherit; }
     .diag-note { margin-top: 14px; font-size: 11.5px; line-height: 1.7; color: rgba(241, 234, 223, 0.68); }
     .diag-empty { padding: 24px 0 6px; }
     .diag-empty-title { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; color: #fff; }
@@ -910,14 +911,15 @@
           <div class="hero-copy">
             <p class="kicker">하루한칸랩 · 자취 고정비 실측 도구</p>
             <h1 id="heroTitle">자취 고정비는<br>새는 곳이 <em>정해져</em> 있습니다</h1>
-            <p class="lede">월세 50만 원 원룸 1년차가 실제 고지서와 통장으로 검산했습니다. 먼저 <strong>3분 무료 점검표</strong>로 이번 달 새는 돈 12곳을 찾고, 매달 쓰는 도구가 필요하면 노션 OS나 실측 바이블로 이어가세요.</p>
+            <p class="lede">월세 50만 원 원룸 1년차가 실제 고지서와 통장으로 검산했습니다. <strong>숫자 4개</strong>만 넣으면 30초 만에 이번 달 고정비와 절감 여지 TOP 1을 보여 드리고, <strong>3분 무료 점검표</strong>로 새는 돈 12곳을 전부 찾아볼 수 있어요.</p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 점검표 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-primary" href="#diagnosis">30초 고정비 진단기 시작 <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 점검표 0원으로 받기</a>
               <a class="btn btn-ghost" href="#notion-os">대표 상품 2종 보기</a>
             </div>
-            <p class="hero-diag"><a href="#diagnosis">숫자 4개만 넣으면 끝 — 30초 고정비 진단기 <span aria-hidden="true">→</span></a></p>
+            <p class="hero-diag"><a href="#free">로그인 없이 웹에서 바로 — 무료 12항목 점검표 체크 <span aria-hidden="true">→</span></a></p>
             <p class="hero-season"><a href="#season-pack"><span class="hs-tag">2027 연말정산</span> 월세 세액공제 실전 점검 팩 <b>9,900원</b><span class="hs-member">멤버 4,950원</span><span aria-hidden="true">→</span></a></p>
-            <p class="hero-meta"><span>A4 1장 PDF · 12항목 · 0원</span><span>모든 상품 화면은 실제 구동 스크린샷</span></p>
+            <p class="hero-meta"><span>A4 1장 PDF · 12항목 · 0원</span><span>모든 상품 화면은 실제 구동 스크린샷</span><span>2026년 12월 요금표 기준</span></p>
           </div>
 
           <div class="hero-visual" aria-label="하루한칸랩 대표 상품 실제 화면 미리보기">
@@ -1024,8 +1026,9 @@
             </div>
 
             <div class="diag-actions">
-              <a class="btn btn-primary" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 3분 점검표 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn-primary" href="#free">무료 12항목 점검표 이어서 체크하기 <span class="arrow" aria-hidden="true">→</span></a>
               <a class="btn diag-btn-bible" href="#bible">바이블 + 자동계산기 4종 보기 <span class="arrow" aria-hidden="true">→</span></a>
+              <button type="button" class="btn diag-btn-share" id="diagShare">결과 복사·공유</button>
             </div>
             <div class="diag-season" id="diagSeason" hidden>
               <p class="diag-season-tag">월세가 가장 큰 항목이라면</p>
@@ -1987,6 +1990,74 @@
         edited = false;
         recalc();
       });
+
+      /* 결과 복사·공유 (v1.5) — 서버 전송 없이 브라우저 안에서만 문장을 조립 */
+      var shareBtn = el('diagShare');
+      var shareTimer = null;
+      function shareLabel(t) {
+        if (!shareBtn) return;
+        shareBtn.textContent = t;
+        if (shareTimer) window.clearTimeout(shareTimer);
+        shareTimer = window.setTimeout(function () { shareBtn.textContent = '결과 복사·공유'; }, 2400);
+      }
+      function buildShareText() {
+        var v = {};
+        KEYS.forEach(function (k) { v[k] = read(k); });
+        var total = v.rent + v.manage + v.phone + v.sub;
+        if (total === 0) return '';
+        var items = [];
+        KEYS.forEach(function (k) { if (v[k] > 0) items.push(KEY_LABEL[k] + ' ' + won(v[k])); });
+        var title = el('diagTopTitle') ? el('diagTopTitle').textContent : '';
+        var lines = ['자취 고정비 30초 진단'];
+        lines.push(items.join(' · '));
+        lines.push('→ 월 ' + won(total) + ' / 연 ' + won(total * 12));
+        if (title) lines.push('절감 여지 TOP 1: ' + title);
+        lines.push('30초 진단기 → https://fa0509-kor.github.io/haruhankhan-showcase/#diagnosis');
+        return lines.join('\n');
+      }
+      function legacyCopy(txt) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+      function copyResult(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(txt).then(function () { return true; }, function () { return legacyCopy(txt); });
+        }
+        return Promise.resolve(legacyCopy(txt));
+      }
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          var txt = buildShareText();
+          if (!txt) { shareLabel('숫자를 넣으면 복사돼요'); return; }
+          if (navigator.share) {
+            navigator.share({ title: '자취 고정비 30초 진단', text: txt }).then(function () {
+              shareLabel('공유 완료 ✓');
+              if (status) status.textContent = '진단 결과를 공유했습니다.';
+            }).catch(function (err) {
+              if (err && err.name === 'AbortError') return;
+              copyResult(txt).then(function (ok) {
+                shareLabel(ok ? '결과 복사됨 ✓' : '복사가 안 됐어요');
+                if (status) status.textContent = ok ? '진단 결과를 클립보드에 복사했습니다.' : '복사에 실패했습니다.';
+              });
+            });
+            return;
+          }
+          copyResult(txt).then(function (ok) {
+            shareLabel(ok ? '결과 복사됨 ✓' : '복사가 안 됐어요');
+            if (status) status.textContent = ok ? '진단 결과를 클립보드에 복사했습니다.' : '복사에 실패했습니다.';
+          });
+        });
+      }
 
       recalc();
     })();
