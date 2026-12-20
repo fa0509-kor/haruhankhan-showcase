@@ -899,6 +899,9 @@
   ]
 }
   </script>
+  <!-- 방문 계측: GoatCounter (무료·개인용, 쿠키 없음, 2026-12-20) — 대시보드 https://haruhankhan.goatcounter.com/ -->
+  <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -2224,5 +2227,96 @@
     <a class="btn btn-ghost" href="#diagnosis">30초 무료 진단</a>
     <a class="btn btn-primary" href="https://ctee.kr/item/store/127526" target="_blank" rel="noopener noreferrer">월세 점검 팩 9,900원</a>
   </nav>
+
+  <!-- ========== 방문 계측 CTA 이벤트 (v1.7, 2026-12-20) ========== -->
+  <!-- 페이지뷰는 head의 GoatCounter 스크립트가 보내고, 여기서는 주요 CTA 클릭·진단 완료를 이벤트로만 보냅니다. -->
+  <script>
+    (function () {
+      if (!document.addEventListener) return;
+      function track(name, title) {
+        try {
+          if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+            window.goatcounter.count({ path: name, title: title || name, event: true });
+          }
+        } catch (e) {}
+      }
+
+      /* 외부 상품·판매처 링크 → 이벤트 이름 (정규식, 이벤트 경로, 대시보드 제목) */
+      var EXTERNAL = [
+        [/^https?:\/\/ctee\.kr\/item\/store\/124966/, 'cta-free-checklist-ctee', '무료 점검표 0원 · 크티'],
+        [/^https?:\/\/webudding\.com\/store\/product\/detail\/36243/, 'cta-free-checklist-webudding', '무료 점검표 0원 · 위버딩'],
+        [/^https?:\/\/haruhankhan\.gumroad\.com\/l\/free-home-cost-checklist/, 'cta-free-checklist-gumroad', '무료 점검표 0원 · Gumroad'],
+        [/^https?:\/\/ctee\.kr\/item\/store\/127526/, 'cta-season-pack-ctee', '2027 연말정산·월세 점검 팩 · 크티'],
+        [/^https?:\/\/ctee\.kr\/place\/haruhankhan\/membership/, 'cta-membership-ctee', '크티 멤버십 월 3,900원'],
+        [/^https?:\/\/ctee\.kr\/item\/store\/123439/, 'cta-notion-os-ctee', '노션 자취 살림 OS · 크티'],
+        [/^https?:\/\/webudding\.com\/store\/product\/detail\/36111/, 'cta-notion-os-webudding', '노션 자취 살림 OS · 위버딩'],
+        [/^https?:\/\/ctee\.kr\/item\/store\/122198/, 'cta-bible-ctee', '실측 바이블+계산기 · 크티'],
+        [/^https?:\/\/webudding\.com\/store\/product\/detail\/35997/, 'cta-bible-webudding', '실측 바이블+계산기 · 위버딩'],
+        [/^https?:\/\/ctee\.kr\/item\/store\/122200/, 'cta-ai-playbook-ctee', 'AI 자동화 플레이북 · 크티'],
+        [/^https?:\/\/kmong\.com\/gig\/908126/, 'cta-ai-playbook-kmong', 'AI 자동화 플레이북 · 크몽'],
+        [/^https?:\/\/kmong\.com\/gig\/(\d+)/, 'cta-kmong-gig', '크몽 공개 상품'],
+        [/^https?:\/\/kmong\.com\/@/, 'cta-kmong-profile', '크몽 프로필'],
+        [/^https?:\/\/link\.coupang\.com\//, 'affiliate-coupang', '제휴 · 쿠팡 파트너스'],
+        [/^https?:\/\/link\.gmarket\.co\.kr\//, 'affiliate-gmarket', '제휴 · G마켓 큐레이터'],
+        [/^https?:\/\/ozip\.me\//, 'affiliate-ohou', '제휴 · 오늘의집 큐레이터']
+      ];
+      var ANCHORS = ['diagnosis', 'picks', 'free', 'notion-os', 'bible', 'season-pack', 'compare', 'faq', 'buy'];
+
+      document.addEventListener('click', function (e) {
+        var node = e.target;
+        while (node && node !== document && node.tagName !== 'A' && node.tagName !== 'BUTTON') node = node.parentNode;
+        if (!node || node === document) return;
+
+        if (node.tagName === 'BUTTON') {
+          if (node.id === 'diagShare') track('diag-share', '진단 결과 복사·공유');
+          return;
+        }
+
+        var href = node.getAttribute('href') || '';
+        if (href.charAt(0) === '#') {
+          var id = href.slice(1);
+          if (id && ANCHORS.indexOf(id) !== -1) track('anchor-' + id, '페이지 내 이동 #' + id);
+          return;
+        }
+        var url = node.href || '';
+        if (!/^https?:/i.test(url)) return;
+        if (url.indexOf('fa0509-kor.github.io/haruhankhan-showcase') !== -1) return;
+        for (var i = 0; i < EXTERNAL.length; i++) {
+          if (EXTERNAL[i][0].test(url)) {
+            var name = EXTERNAL[i][1];
+            var m = EXTERNAL[i][0].exec(url);
+            if (name === 'cta-kmong-gig' && m && m[1]) name += '-' + m[1];
+            track(name, EXTERNAL[i][2]);
+            return;
+          }
+        }
+        var host = url.replace(/^https?:\/\//, '').split('/')[0].replace(/[^a-z0-9.-]/gi, '');
+        track('out-' + host, '외부 링크 · ' + host);
+      }, false);
+
+      /* 30초 진단기: 숫자를 넣어 결과가 표시되면 1회 기록 */
+      var diagDone = false;
+      document.addEventListener('input', function (e) {
+        var t = e.target;
+        if (!t || !t.hasAttribute || !t.hasAttribute('data-diag') || diagDone) return;
+        var inputs = document.querySelectorAll('[data-diag]');
+        var total = 0;
+        for (var i = 0; i < inputs.length; i++) total += parseInt((inputs[i].value || '').replace(/[^\d]/g, ''), 10) || 0;
+        if (total > 0) { diagDone = true; track('diag-complete', '30초 진단기 결과 표시'); }
+      }, false);
+
+      /* 무료 12칸 웹 점검: 7칸(업셀 노출)·12칸 도달 시 1회 기록 */
+      var wc7 = false, wc12 = false;
+      document.addEventListener('change', function (e) {
+        var t = e.target;
+        if (!t || !t.hasAttribute || !t.hasAttribute('data-wc')) return;
+        var all = document.querySelectorAll('input[data-wc]');
+        var done = 0;
+        for (var i = 0; i < all.length; i++) if (all[i].checked) done++;
+        if (!wc7 && done >= 7) { wc7 = true; track('webcheck-7plus', '무료 점검표 7칸 이상'); }
+        if (!wc12 && done >= 12) { wc12 = true; track('webcheck-12', '무료 점검표 12칸 완료'); }
+      }, false);
+    })();
+  </script>
 </body>
 </html>
