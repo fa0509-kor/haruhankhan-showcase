@@ -189,7 +189,9 @@
     .check-row { display: grid; grid-template-columns: 166px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
     .check-row b { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--gold); }
     .check-row p { font-size: 13.5px; line-height: 1.65; color: rgba(241, 234, 223, 0.86); }
+    .free-cta-label { margin-top: 26px; font-size: 13px; font-weight: 800; line-height: 1.6; color: #fff; }
     .free-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; }
+    .free-cta-label + .free-cta { margin-top: 10px; }
     .free-foot { margin-top: 14px; font-size: 12.5px; color: rgba(241, 234, 223, 0.62); }
 
     /* ---------- 무료 점검표 웹 체크 (12칸) ---------- */
@@ -216,6 +218,10 @@
     .wc-next li { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.5; color: rgba(241, 234, 223, 0.88); }
     .wc-next li::before { content: "\2192"; flex: none; color: var(--gold); font-weight: 700; }
     .wc-next:empty { display: none; }
+    .wc-upsell { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .wc-upsell[hidden] { display: none; }
+    .wc-upsell a { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 9px 14px; border-radius: 999px; border: 1.5px solid rgba(226, 163, 90, 0.7); background: rgba(226, 163, 90, 0.14); font-size: 12.5px; font-weight: 800; line-height: 1.3; color: #fff; transition: background-color .2s ease, border-color .2s ease; }
+    .wc-upsell a:hover { background: rgba(226, 163, 90, 0.3); border-color: var(--gold); }
     .wc-reset { margin-left: auto; padding: 0; border: 0; background: none; color: rgba(241, 234, 223, 0.55); font: inherit; font-size: 11.5px; text-decoration: underline; cursor: pointer; }
     .wc-reset:hover { color: var(--gold); }
 
@@ -263,6 +269,10 @@
     .market-price { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--forest); white-space: nowrap; }
     .market-price i { font-style: normal; font-size: 13px; color: var(--ink-3); }
     .buy-note { margin-top: 12px; font-size: 11.5px; line-height: 1.6; color: var(--ink-3); }
+    .buy-note a { color: var(--forest); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .buy-note a:hover { color: var(--coral); }
+    .buy-note b { color: var(--forest-deep); font-weight: 800; }
+    .buy-member { margin-top: 14px; font-size: 12px; }
 
     .gal-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: clamp(30px, 4vw, 46px) 0 12px; }
     .gal-head h3 { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; display: inline-flex; align-items: baseline; gap: 8px; }
@@ -429,8 +439,8 @@
     .diag-next li span { color: rgba(241, 234, 223, 0.7); }
     .diag-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .diag-actions .btn { min-height: 48px; padding: 12px 20px; font-size: 14px; }
-    .diag-btn-bible, .diag-btn-share { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.34); }
-    .diag-btn-bible:hover, .diag-btn-share:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+    .diag-btn-next, .diag-btn-share { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.34); }
+    .diag-btn-next:hover, .diag-btn-share:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
     .diag-btn-share { cursor: pointer; font-family: inherit; }
     .diag-note { margin-top: 14px; font-size: 11.5px; line-height: 1.7; color: rgba(241, 234, 223, 0.68); }
     .diag-empty { padding: 24px 0 6px; }
@@ -457,6 +467,14 @@
     .picks-tip { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line-2); font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
     .picks-tip b { color: var(--ink); font-weight: 700; }
     .picks-note { margin-top: 8px; font-size: 11.5px; line-height: 1.7; color: var(--ink-3); }
+    .picks-details { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line-2); }
+    .picks-details > summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 46px; padding: 11px 16px; border: 1.5px solid var(--line-2); border-radius: 14px; background: #fff; font-size: 13.5px; font-weight: 800; line-height: 1.4; color: var(--ink); cursor: pointer; list-style: none; transition: border-color .2s ease; }
+    .picks-details > summary::-webkit-details-marker { display: none; }
+    .picks-details > summary::after { content: "+"; flex: none; font-weight: 700; font-size: 16px; color: var(--forest); }
+    .picks-details[open] > summary::after { content: "\2212"; }
+    .picks-details > summary:hover { border-color: var(--forest); }
+    .picks-details > summary span { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+    .picks-details .pick-list { margin-top: 14px; }
 
     /* ---------- 히어로 · 시즌 링크 ---------- */
     .hero-season { margin-top: 10px; }
@@ -899,7 +917,7 @@
         <a href="#faq">FAQ</a>
         <a href="#buy">구매처</a>
       </nav>
-      <a class="header-cta" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 점검표 0원 <span aria-hidden="true">→</span></a>
+      <a class="header-cta" href="#free">무료 점검표 0원 <span aria-hidden="true">→</span></a>
     </div>
   </header>
 
@@ -914,7 +932,7 @@
             <p class="lede">월세 50만 원 원룸 1년차가 실제 고지서와 통장으로 검산했습니다. <strong>숫자 4개</strong>만 넣으면 30초 만에 이번 달 고정비와 절감 여지 TOP 1을 보여 드리고, <strong>3분 무료 점검표</strong>로 새는 돈 12곳을 전부 찾아볼 수 있어요.</p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="#diagnosis">30초 고정비 진단기 시작 <span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn btn-ghost" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 점검표 0원으로 받기</a>
+              <a class="btn btn-ghost" href="#free">무료 점검표 0원으로 받기</a>
               <a class="btn btn-ghost" href="#notion-os">대표 상품 2종 보기</a>
             </div>
             <p class="hero-diag"><a href="#free">로그인 없이 웹에서 바로 — 무료 12항목 점검표 체크 <span aria-hidden="true">→</span></a></p>
@@ -1027,7 +1045,7 @@
 
             <div class="diag-actions">
               <a class="btn btn-primary" href="#free">무료 12항목 점검표 이어서 체크하기 <span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn diag-btn-bible" href="#bible">바이블 + 자동계산기 4종 보기 <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn diag-btn-next" id="diagNextBtn" href="#season-pack">월세 점검 팩 9,900원 보기 <span class="arrow" aria-hidden="true">→</span></a>
               <button type="button" class="btn diag-btn-share" id="diagShare">결과 복사·공유</button>
             </div>
             <div class="diag-season" id="diagSeason" hidden>
@@ -1048,6 +1066,8 @@
             <p class="picks-disclosure"><b>이 페이지의 상품 링크는 제휴(어필리에이트) 링크입니다.</b> 이 링크를 통한 구매 시 하루한칸랩이 판매처로부터 구매 금액의 일정 비율을 수수료로 받습니다. 링크를 거치지 않을 때와 상품 가격은 같습니다.</p>
           </div>
 
+          <details class="picks-details">
+            <summary>절약 도구 4가지 펼쳐 보기 <span>제휴(어필리에이트) 링크 포함</span></summary>
           <ul class="pick-list">
             <li class="pick-item">
               <div class="pick-copy">
@@ -1096,6 +1116,7 @@
 
           <p class="picks-tip"><b>통신비가 TOP 1로 나왔다면</b> — 약정 만료일과 한 달 데이터 사용량을 확인한 뒤 알뜰폰·청년요금제와 비교해 보세요.</p>
           <p class="picks-note">상품명·가격·재고·배송 조건은 판매처 사정에 따라 달라질 수 있어요. 어떤 상품을 살지는 직접 비교해 정해 주세요. 제휴 링크를 눌러도 진단기 입력값과 계산 결과에는 아무 영향이 없습니다.</p>
+          </details>
         </div>
 
         <noscript>
@@ -1164,10 +1185,15 @@
                 <b id="wcTitle">아직 0칸 — 3분이면 끝나요</b>
                 <p id="wcDesc">가장 먼저 할 세 가지부터 체크해 보세요. 체크가 안 된 칸이 이번 달에 아낄 수 있는 돈입니다.</p>
                 <ul class="wc-next" id="wcNext"></ul>
+                <div class="wc-upsell" id="wcUpsell" hidden>
+                  <a href="#notion-os">매달 반복은 노션 자취 살림 OS로 <span aria-hidden="true">→</span></a>
+                  <a href="#season-pack">1월 연말정산은 월세 점검 팩으로 <span aria-hidden="true">→</span></a>
+                </div>
                 <p class="sr-only" role="status" id="wcStatus"></p>
               </div>
             </div>
 
+            <p class="free-cta-label">체크한 내용을 인쇄해 두고 싶다면 — A4 1장 PDF로 받기 (0원)</p>
             <div class="free-cta">
               <a class="btn btn-primary" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">크티에서 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
               <a class="btn btn-white btn-sm" href="https://webudding.com/store/product/detail/36243/" target="_blank" rel="noopener noreferrer">위버딩에서도 0원으로 받기 <span class="arrow" aria-hidden="true">→</span></a>
@@ -1242,6 +1268,7 @@
               <span class="market-name"><b>위버딩</b><span>같은 상품 · 다른 가격</span></span>
               <span class="market-price">8,000원 <i aria-hidden="true">→</i></span>
             </a>
+            <p class="member-note">크티 멤버십(월 3,900원) 가입 시 <b>멤버특가 6,450원</b>(50%)에 받을 수 있어요.</p>
             <p class="buy-note">같은 디지털 상품을 판매처별로 판매해요. 표시 가격은 각 마켓 기준입니다.</p>
           </aside>
         </div>
@@ -1332,6 +1359,7 @@
               <span class="market-name"><b>위버딩</b><span>같은 상품 · 다른 가격</span></span>
               <span class="market-price">8,000원 <i aria-hidden="true">→</i></span>
             </a>
+            <p class="member-note">크티 멤버십(월 3,900원) 가입 시 <b>멤버특가 6,450원</b>(50%)에 받을 수 있어요.</p>
             <p class="buy-note">같은 디지털 상품을 판매처별로 판매해요. 표시 가격은 각 마켓 기준입니다.</p>
           </aside>
         </div>
@@ -1433,7 +1461,7 @@
 
         <div class="reveal" data-gallery>
           <div class="gal-head">
-            <h3>실제 페이지 미리보기 <span>SEASON PACK · 2컷</span></h3>
+            <h3>실제 페이지 미리보기 <span>SEASON PACK · 6컷</span></h3>
             <div class="gal-nav">
               <button type="button" class="gal-btn" data-dir="prev" aria-label="연말정산 점검 팩 이전 페이지">‹</button>
               <button type="button" class="gal-btn" data-dir="next" aria-label="연말정산 점검 팩 다음 페이지">›</button>
@@ -1448,12 +1476,24 @@
               <div class="shot-frame"><img src="assets/season-pack-2027-p2.png" width="869" height="1228" alt="점검 팩 2쪽 — 월세 세액공제 vs 현금영수증 소득공제 판정표" loading="lazy" decoding="async"></div>
               <figcaption><b>2쪽</b> 판정표 — 세액공제 vs 현금영수증</figcaption>
             </figure>
+            <figure class="shot">
+              <div class="shot-frame"><img src="assets/season-pack-2027-p3.png" width="869" height="1228" alt="점검 팩 3쪽 — 제출 전 자가진단 12항목과 자주 묻는 질문 3개" loading="lazy" decoding="async"></div>
+              <figcaption><b>3쪽</b> 제출 전 자가진단 12항목 · 자주 묻는 질문 3개</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame"><img src="assets/season-pack-2027-p4.png" width="869" height="1228" alt="점검 팩 4쪽 — 2027년 지급분부터 달라지는 것과 자주 하는 실수 TOP 6" loading="lazy" decoding="async"></div>
+              <figcaption><b>4쪽</b> 2027 개정 대비표 · 자주 하는 실수 TOP 6</figcaption>
+            </figure>
+            <figure class="shot wide">
+              <div class="shot-frame"><img src="assets/season-pack-2027-calc.png" width="1375" height="1235" alt="월세 세액공제 환급 계산기 실제 구동 화면 — 총급여 3,600만 원·월세 100만 원 예시로 2027년 2월 1,700,000원, 2028년 2월 2,040,000원 계산 결과" loading="lazy" decoding="async"></div>
+              <figcaption><b>환급 계산기 실구동</b> 총급여 3,600만 원·월세 100만 원 예시 — 두 해 차이 +340,000원</figcaption>
+            </figure>
             <figure class="shot wide">
               <div class="shot-frame"><img src="assets/season-pack-2027-thumb.png" width="1600" height="1200" alt="2027 연말정산·월세 세액공제 실전 점검 팩 썸네일 — 월세 세액공제 1,000만 → 1,400만 원" loading="lazy" decoding="async"></div>
               <figcaption><b>표지</b> 월세 세액공제 1,000만 → 1,400만 원</figcaption>
             </figure>
           </div>
-          <p class="gal-foot"><span>※ 2026년 귀속(2027년 2월 정산) 기준이며, 개정 시행령 확정 시 무료로 갱신됩니다.</span><span class="gal-swipe">← 옆으로 넘겨 보세요 →</span></p>
+          <p class="gal-foot"><span>※ 화면 속 금액은 예시입니다. 2026년 귀속(2027년 2월 정산) 기준이며, 개정 시행령 확정 시 무료로 갱신됩니다.</span><span class="gal-swipe">← 옆으로 넘겨 보세요 →</span></p>
         </div>
       </div>
     </section>
@@ -1653,6 +1693,8 @@
           </article>
         </div>
 
+        <p class="buy-note buy-member">크티 멤버십(월 3,900원)에 가입하면 유료 상품이 <b>50% 멤버특가</b>로 바뀝니다 — 노션 OS·실측 바이블 6,450원, AI 플레이북 7,450원, 연말정산 점검 팩 4,950원. <a href="https://ctee.kr/place/haruhankhan/membership" target="_blank" rel="noopener noreferrer">멤버십 보기 →</a></p>
+
         <div class="kmong-box reveal">
           <div class="kmong-head">
             <h3>크몽 공개 상품</h3>
@@ -1811,6 +1853,26 @@
       var nextBox = el('diagNext');
       var nextList = el('diagNextList');
       var topAmount = el('diagTopAmount');
+      var nextBtn = el('diagNextBtn');
+      var NEXT_MAP = {
+        rent: { href: '#season-pack', label: '월세 점검 팩 9,900원 보기' },
+        manage: { href: '#bible', label: '바이블 + 자동계산기 4종 보기' },
+        phone: { href: '#notion-os', label: '매달 고정비 관리 — 노션 OS 보기' },
+        sub: { href: '#notion-os', label: '매달 고정비 관리 — 노션 OS 보기' }
+      };
+      var NEXT_DEFAULT = { href: '#notion-os', label: '대표 상품 보기' };
+
+      function setNext(key) {
+        if (!nextBtn) return;
+        var m = (key && NEXT_MAP[key]) || NEXT_DEFAULT;
+        nextBtn.setAttribute('href', m.href);
+        nextBtn.textContent = m.label + ' ';
+        var arrow = document.createElement('span');
+        arrow.className = 'arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        nextBtn.appendChild(arrow);
+      }
 
       function cap(k) { return k.charAt(0).toUpperCase() + k.slice(1); }
       function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
@@ -1885,6 +1947,7 @@
           setHidden(el('diagSeason'), true);
           btnReset.textContent = allEmpty() ? '예시 값 넣기' : '지우기';
           hint.textContent = '네 칸에 숫자를 넣으면 바로 계산됩니다.';
+          setNext(null);
           if (status) status.textContent = '네 칸에 숫자를 넣으면 고정비 합계와 절감 여지 TOP 1을 계산합니다.';
           return;
         }
@@ -1912,6 +1975,7 @@
           el('diagTopWhy').textContent = top.why;
           topAmount.textContent = top.amount;
           setHidden(topAmount, false);
+          setNext(top.key);
           var rest = cands.slice(1);
           nextList.innerHTML = '';
           if (rest.length) {
@@ -1938,6 +2002,7 @@
           topAmount.textContent = '';
           setHidden(topAmount, true);
           setHidden(nextBox, true);
+          setNext(null);
           if (status) status.textContent = '월 고정비 합계 ' + won(total) + ', 연간 누적 ' + won(total * 12) + '. 참고 기준을 넘는 항목은 없습니다.';
         }
 
@@ -2078,6 +2143,7 @@
       var nextEl = document.getElementById('wcNext');
       var statusEl = document.getElementById('wcStatus');
       var resetEl = document.getElementById('wcReset');
+      var upsellEl = document.getElementById('wcUpsell');
       var KEY = 'hh_webcheck_2027_v1';
       var TOTAL = boxes.length;
 
@@ -2133,6 +2199,9 @@
           nextEl.appendChild(li);
         });
         if (announce && statusEl) statusEl.textContent = title + '. ' + desc;
+        if (upsellEl) {
+          if (done >= 7) upsellEl.removeAttribute('hidden'); else upsellEl.setAttribute('hidden', '');
+        }
       }
       boxes.forEach(function (cb) {
         cb.addEventListener('change', function () { save(); render(true); });

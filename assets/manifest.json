@@ -1,5 +1,6 @@
 {
   "generated": "2026-12-16",
+  "updated": "2026-12-20 (season_pack 5장 추가)",
   "by": "피클 (실물 구동 캡처)",
   "base_url": "https://fa0509-kor.github.io/haruhankhan-showcase/assets/",
   "note": "개인 연락처(이메일·전화·카카오톡 등) 없음. 파일명 영문 소문자·하이픈.",
@@ -30,6 +31,17 @@
       "files": [
         {"file": "free-checklist-cover.png", "w": 1489, "h": 2105, "alt": "무료 점검표 PDF A4 전체 페이지"},
         {"file": "free-checklist-web.png", "w": 1280, "h": 1410, "alt": "무료 점검표 웹 버전 (체크박스 12항목)"}
+      ]
+    },
+    "season_pack": {
+      "title": "2027 연말정산·월세 세액공제 실전 점검 팩 (v1.6 추가)",
+      "files": [
+        {"file": "season-pack-2027-thumb.png", "w": 1600, "h": 1200, "alt": "2027 연말정산·월세 세액공제 실전 점검 팩 썸네일"},
+        {"file": "season-pack-2027-p1.png", "w": 869, "h": 1228, "alt": "점검 팩 1쪽 — 30초 예상 환급표와 월세 세액공제 요건"},
+        {"file": "season-pack-2027-p2.png", "w": 869, "h": 1228, "alt": "점검 팩 2쪽 — 월세 세액공제 vs 현금영수증 소득공제 판정표"},
+        {"file": "season-pack-2027-p3.png", "w": 869, "h": 1228, "alt": "점검 팩 3쪽 — 제출 전 자가진단 12항목과 자주 묻는 질문 3개"},
+        {"file": "season-pack-2027-p4.png", "w": 869, "h": 1228, "alt": "점검 팩 4쪽 — 2027년 지급분부터 달라지는 것과 자주 하는 실수 TOP 6"},
+        {"file": "season-pack-2027-calc.png", "w": 1375, "h": 1235, "alt": "월세 세액공제 환급 계산기 실제 구동 화면 (총급여 3,600만 원·월세 100만 원 예시)"}
       ]
     }
   }
