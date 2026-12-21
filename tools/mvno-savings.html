@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>알뜰폰 통신비 절감 계산기 — 연간 절약액·데이터 사용량별 요금 | 하루한칸랩</title>
+  <meta name="description" content="현재 월 통신비와 한 달 데이터 사용량을 넣으면 알뜰폰 전환 시 월·연간 절약액과 2년 절약액을 계산합니다. 2026년 12월 알뜰폰 공개 요금 분포를 보수적으로 추정하고, 1인 가구 평균 통신서비스 지출(53,966원)과 비교해 줘요.">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="canonical" href="https://fa0509-kor.github.io/haruhankhan-showcase/tools/mvno-savings.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="하루한칸랩">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="알뜰폰 통신비 절감 계산기 | 하루한칸랩">
+  <meta property="og:description" content="현재 요금과 데이터 사용량만 넣으면 알뜰폰 전환 시 연간 절약액을 계산하고, 1인 가구 평균 통신비(53,966원)와 비교해 줍니다.">
+  <meta property="og:url" content="https://fa0509-kor.github.io/haruhankhan-showcase/tools/mvno-savings.html">
+  <meta property="og:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-cost.png">
+  <meta property="og:image:alt" content="하루한칸랩 자취 고정비 구성 화면">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="알뜰폰 통신비 절감 계산기 | 하루한칸랩">
+  <meta name="twitter:description" content="현재 월 통신비와 데이터 사용량으로 알뜰폰 전환 시 연간 절약액을 계산해 보세요.">
+  <meta name="twitter:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-cost.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312503a'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="tools.css">
+  <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
+  <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script type="application/ld+json" id="mvno-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/mvno-savings.html#app",
+      "name": "알뜰폰 통신비 절감 계산기",
+      "url": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/mvno-savings.html",
+      "description": "현재 월 통신비와 한 달 데이터 사용량을 입력해 알뜰폰 전환 시 월·연간·2년 절약액을 계산하고, 데이터 구간별 알뜰폰 참고 요금과 1인 가구 평균 통신비(월 53,966원)와 비교하는 무료 도구.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "dateModified": "2026-12-21",
+      "publisher": {
+        "@type": "Organization",
+        "name": "하루한칸랩"
+      },
+      "isPartOf": {
+        "@id": "https://fa0509-kor.github.io/haruhankhan-showcase/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "하루한칸랩 쇼케이스",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료 계산기 3종",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "알뜰폰 통신비 절감 계산기",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/mvno-savings.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "알뜰폰으로 바꾸면 정말 계산만큼 아끼나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산기에 채워지는 알뜰폰 예상 요금은 2026년 12월 공개 요금제 분포에서 뽑은 보수적인 참고값이라 할인 기간 중에는 더 저렴한 요금제도 많습니다. 실제 절약액은 고른 요금제의 기본료, 할인 기간과 종료 후 요금, 유심비, 위약금·할인반환금에 따라 달라집니다. 가입 직전 통신사 공식 페이지에서 최종 청구액을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "알뜰폰 요금제는 어디서 비교하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "과학기술정보통신부와 한국정보통신진흥협회가 운영하는 알뜰폰허브(mvnohub.kr)에서 무료로 요금제를 비교할 수 있고, 통신사 요금제는 스마트초이스(smartchoice.or.kr)에서 볼 수 있습니다. 첫 달 가격보다 2년 총액과 할인 종료 후 요금을 함께 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "약정이 남았는데 알뜰폰으로 바꿔도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "위약금이나 할인반환금이 남아 있으면 해지 전에 금액을 확인해야 합니다. 이 계산기의 선택 입력에 위약금을 넣으면 첫해 순절약액에서 빼서 보여 줍니다. 번호이동이 가능한 시점인지도 통신사에 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1인 가구 평균 통신비는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국가데이터처 가계동향조사 기준 1인 가구의 월평균 통신서비스 지출은 2025년 연간 53,966원입니다. 이 계산기는 현재 월 통신비를 이 평균과 비교해서 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "데이터를 거의 안 쓰는데 어떤 요금제가 맞나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 달 데이터가 2GB 이하면 2026년 12월 기준 할인 후 월 6,600원 안팎의 요금제가 있어요. 데이터를 다 쓰면 속도가 1Mbps나 3Mbps로 줄어드는 경우가 많으니, 소진 후 속도와 통화량(100분·200분·무제한)을 함께 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="tool-header" id="toolHeader">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="하루한칸랩 쇼케이스로 이동">하루한칸랩<small>HARUHANKHAN LAB</small></a>
+      <nav class="tool-nav" aria-label="무료 계산기">
+        <a href="./" data-track="toolnav-hub">계산기 3종</a>
+        <a href="rent-tax-credit.html" data-track="toolnav-rent">월세 세액공제</a>
+        <a href="living-cost-check.html" data-track="toolnav-fixed">고정비·난방비</a>
+        <a href="mvno-savings.html" class="active" aria-current="page">알뜰폰</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== 히어로 ========== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="현재 위치">
+          <a href="../index.html">하루한칸랩</a><span aria-hidden="true">›</span><a href="./">무료 계산기 3종</a><span aria-hidden="true">›</span><span>알뜰폰 통신비 절감</span>
+        </nav>
+        <p class="kicker">FREE CALCULATOR · 통신비 절감</p>
+        <h1 id="heroTitle">알뜰폰 통신비<br><em>절감 계산기</em></h1>
+        <p class="lede">지금 내는 한 달 통신비와 데이터 사용량만 넣어 보세요. 같은 데이터 구간의 알뜰폰 요금과 비교해 <strong>월·연간·2년 절약액</strong>을 계산해 드려요. 1인 가구 평균 통신비(월 53,966원)와 비교한 위치도 같이 보여 줘요.</p>
+        <ul class="trust">
+          <li>회원가입 없음</li>
+          <li>입력값 서버 전송 0</li>
+          <li>2026년 12월 요금제 기준</li>
+          <li>공식 비교 사이트 연결</li>
+        </ul>
+        <ul class="trust">
+          <li class="warn">현재 알뜰폰 제휴(수수료) 링크 없음</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 계산기 ========== -->
+    <section class="sec calc-sec" aria-label="알뜰폰 통신비 절감 계산기">
+      <div class="wrap">
+        <div class="calc-grid">
+          <form class="calc-card" id="mvnoForm" novalidate>
+            <div class="calc-head">
+              <h2>내 통신비 넣기</h2>
+              <button type="button" class="calc-reset" id="reset">예시 값으로 되돌리기</button>
+            </div>
+            <p class="calc-hint">예시 값이 채워져 있어요. 내 요금과 데이터 사용량으로 바꾸면 바로 다시 계산돼요.</p>
+
+            <div class="field">
+              <label for="current">지금 한 달 통신비 <small>기기 할부금·부가서비스 제외, 요금제 기본료</small></label>
+              <div class="unit-input">
+                <input type="text" id="current" name="current" inputmode="numeric" autocomplete="off" value="65,000">
+                <span class="unit">원</span>
+              </div>
+              <div class="chips" role="group" aria-label="현재 통신비 예시">
+                <button type="button" class="chip-btn" data-current="39000">3만 9천</button>
+                <button type="button" class="chip-btn" data-current="55000">5만 5천</button>
+                <button type="button" class="chip-btn" data-current="65000">6만 5천</button>
+                <button type="button" class="chip-btn" data-current="85000">8만 5천</button>
+              </div>
+              <p class="hint">통신사 앱의 이번 달 청구액에서 기기 할부금을 뺀 요금제 금액을 적어 주세요. 선택약정 25% 할인이 반영된 금액이면 그대로 넣으면 돼요.</p>
+            </div>
+
+            <div class="field">
+              <label for="data">한 달 데이터 사용량 <small>최근 3개월 중 가장 많이 쓴 달 기준</small></label>
+              <div class="unit-input">
+                <input type="text" id="data" name="data" inputmode="decimal" autocomplete="off" value="15">
+                <span class="unit">GB</span>
+              </div>
+              <div class="chips" role="group" aria-label="데이터 사용량 예시">
+                <button type="button" class="chip-btn" data-data="1">1GB</button>
+                <button type="button" class="chip-btn" data-data="5">5GB</button>
+                <button type="button" class="chip-btn" data-data="15">15GB</button>
+                <button type="button" class="chip-btn" data-data="80">80GB</button>
+                <button type="button" class="chip-btn" data-data="150">무제한급</button>
+              </div>
+              <p class="hint">통신사 앱 &gt; 사용량 조회에서 확인할 수 있어요. 모르면 10~20GB로 두고 계산해 보세요.</p>
+            </div>
+
+            <div class="field">
+              <label for="target">알뜰폰 예상 월 요금 <small>데이터 사용량에 맞춰 자동으로 채워져요 · 직접 고쳐도 돼요</small></label>
+              <div class="unit-input">
+                <input type="text" id="target" name="target" inputmode="numeric" autocomplete="off" value="11,000">
+                <span class="unit">원</span>
+              </div>
+              <p class="hint" id="tierHint">8~20GB 구간 · 2026년 12월 공개 요금제 분포에서 뽑은 보수적 참고값(할인 종료 후 요금 기준)이에요.</p>
+            </div>
+
+            <details class="opt-details">
+              <summary>선택 입력 · 약정 위약금(할인반환금)</summary>
+              <div class="field">
+                <label for="penalty">남은 약정을 해지할 때 내는 위약금 <small>모르면 비워 두세요</small></label>
+                <div class="unit-input">
+                  <input type="text" id="penalty" name="penalty" inputmode="numeric" autocomplete="off" value="" placeholder="예: 120,000">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">통신사 고객센터·앱에서 조회한 예상 금액을 넣으면 첫해 순절약액에서 빼서 보여 줘요.</p>
+              </div>
+            </details>
+
+            <div class="disclosure">
+              <b>안내</b> · 이 페이지에는 현재 알뜰폰 통신사 제휴(수수료) 링크가 없어요. 아래 알뜰폰허브·스마트초이스는 정부·협회 공식 비교 사이트로 연결돼요. 제휴 링크를 받게 되면 대가 관계를 이 자리에 먼저 적어요.
+            </div>
+          </form>
+
+          <div class="result-col">
+            <div class="result-card" id="resultCard" aria-live="polite">
+              <div class="result-top">
+                <span class="result-kicker">알뜰폰 전환 시</span>
+                <span class="verdict" id="verdict">계산 대기</span>
+              </div>
+              <p class="result-label">연간 절약액 (월 절약액 × 12)</p>
+              <p class="result-num"><span id="mainNum">—</span><small>원</small></p>
+              <p class="result-sub" id="mainSub">현재 통신비와 데이터 사용량을 입력하면 바로 계산돼요.</p>
+              <div class="result-alt" id="altBox" hidden></div>
+              <ul class="breakdown" aria-label="계산 내역">
+                <li><span>지금 한 달 통신비</span><b id="bCur">—</b></li>
+                <li><span>알뜰폰 예상 월 요금</span><b id="bTarget">—</b></li>
+                <li><span>월 절약액</span><b id="bMonth">—</b></li>
+                <li class="total"><span>연간 절약액</span><b id="bYear">—</b></li>
+                <li><span>2년 절약액 (위약금 차감)</span><b id="bTwo">—</b></li>
+                <li><span>1인 가구 평균(월 53,966원) 대비</span><b id="bAvg">—</b></li>
+              </ul>
+              <p class="result-note" id="resultNote">알뜰폰 예상 요금은 2026년 12월 공개 요금 분포에서 뽑은 보수적 참고값(할인 종료 후 요금 기준)이에요. 공식 평균이 아니며 실제 요금제의 기본료·할인 기간·유심비·약정에 따라 달라져요. 가입 직전 통신사 공식 화면에서 최종 청구액을 확인해 주세요.</p>
+            </div>
+
+            <aside class="cta-card" aria-label="다음 단계">
+              <p class="cta-tag">다음 단계</p>
+              <h2>통신비를 줄였다면,<br>고정비 전체도 점검해 보세요</h2>
+              <p>월세·관리비·전기·가스를 서울 원룸 기준과 비교하면 남은 절감 여지가 더 보여요.</p>
+              <div class="cta-btns">
+                <a class="btn btn-forest" href="living-cost-check.html" data-track="tool-mvno-to-fixed" data-track-title="알뜰폰 계산기 → 고정비 진단">고정비·난방비 진단 계산기 <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-btns">
+                <a class="btn btn-ghost btn-sm" href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener noreferrer" data-track="cta-mvno-notion-ctee" data-track-title="알뜰폰 계산기 · 노션 OS 크티">노션 자취 살림 OS · 크티 12,900원 <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-ghost btn-sm" href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener noreferrer" data-track="cta-mvno-notion-webudding" data-track-title="알뜰폰 계산기 · 노션 OS 위버딩">위버딩 8,000원 <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+              <p class="cta-fine">이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 해설 ========== -->
+    <section class="sec sec-tint" aria-labelledby="guideTitle">
+      <div class="wrap prose">
+        <p class="kicker">HOW IT WORKS</p>
+        <h2 id="guideTitle" style="margin-top:10px">알뜰폰 절약액, 이렇게 계산해요</h2>
+        <ol class="steps">
+          <li>한 달 데이터 사용량에 맞는 <strong>알뜰폰 예상 월 요금</strong>을 자동으로 채워요(직접 고쳐도 돼요).</li>
+          <li>월 절약액 = 지금 통신비 − 알뜰폰 예상 월 요금</li>
+          <li>연간 절약액 = 월 절약액 × 12, 2년 절약액 = 월 절약액 × 24 − 위약금(입력한 경우)</li>
+        </ol>
+        <p>예를 들어 지금 월 65,000원을 내고 데이터를 15GB 쓴다면, 8~20GB 구간 참고값 11,000원 기준으로 <strong>월 54,000원, 연 648,000원</strong>이 계산돼요. 같은 데이터 구간 통신사 요금제가 월 5만 원대이니, 차이가 큰 이유는 알뜰폰이 통신 3사 망을 빌려 쓰면서 요금제·마케팅 비용을 줄였기 때문이에요.</p>
+
+        <h3>데이터 사용량별 알뜰폰 요금 참고표 (2026년 12월)</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>한 달 데이터</th><th class="num">이 계산기 기본값<br>(할인 종료 후 기준)</th><th class="num">알뜰폰 실제 예시<br>(할인 중·할인 후)</th><th class="num">통신사 비슷한 요금제</th></tr></thead>
+            <tbody>
+              <tr><td>2GB 이하</td><td class="num">6,600원</td><td class="num">6,600원 (2GB)</td><td class="num">3만 3,000원</td></tr>
+              <tr><td>2~8GB</td><td class="num">9,000원</td><td class="num">3,800원~ (5GB)</td><td class="num">3만 7,000~4만 5,000원</td></tr>
+              <tr><td>8~20GB</td><td class="num">11,000원</td><td class="num">7,700~9,900원 (10~11GB)<br>7,900원~ (15GB)</td><td class="num">4만 7,000~5만 5,000원</td></tr>
+              <tr><td>20~100GB</td><td class="num">25,000원</td><td class="num">2만 2,500원~ (11GB+매일 2GB)</td><td class="num">6만 8,000~8만 원</td></tr>
+              <tr><td>100GB 초과·무제한급</td><td class="num">35,000원</td><td class="num">2만 2,500원~4만 4,000원</td><td class="num">6만 8,000~8만 9,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-cap">출처: 알뜰폰허브(과기정통부·KAIT) 2026년 12월 8일 공개 요금 952건 분석(생활랩), 알뜰폰 요금제 가격·데이터 구간표(2026-12-21 수집, 3,630개), 통신사 요금은 스마트초이스 표시값(선택약정 할인 전). 프로모션은 수시로 바뀌므로 가입 전 공식 페이지에서 확인하세요. '이 계산기 기본값'은 공식 평균이 아닌 보수적 참고값이에요.</p>
+
+        <h3>1인 가구 통신비, 평균은 얼마인가요?</h3>
+        <ul class="bullets">
+          <li>국가데이터처 가계동향조사 기준 1인 가구 <strong>통신서비스 지출은 월평균 53,966원</strong>(2025년 연간)이에요. 정보통신 지출 전체(휴대폰 요금+인터넷 등)는 2026년 2분기 월 10만 5,000원이에요.</li>
+          <li>이 계산기는 입력한 월 통신비를 53,966원과 비교해 평균보다 얼마나 높은지 보여 줘요.</li>
+        </ul>
+
+        <h3>전환 전에 꼭 확인할 것</h3>
+        <ul class="bullets">
+          <li><strong>할인 종료 후 요금</strong> — '첫 달 0원' 요금제는 대부분 몇 달 뒤 정상가로 올라요. 2년 총액과 할인 종료 후 월 요금을 함께 보세요.</li>
+          <li><strong>약정·위약금(할인반환금)</strong> — 남은 약정이 있으면 해지 전에 금액을 확인하고 계산기의 선택 입력에 넣어 보세요. 번호이동 가능 시점(보통 가입 3개월 이후)도 확인해요.</li>
+          <li><strong>데이터 소진 후 속도</strong> — 1Mbps·3Mbps·5Mbps로 속도 제한이 걸려요. 매일 추가 데이터를 주는 요금제는 '기본 데이터'와 '매일 추가'를 나눠 봐야 해요.</li>
+          <li><strong>통신망</strong> — SKT·KT·LG U+ 중 집과 학교·직장에서 잘 터지는 망인지 확인하세요. 5G 요금제는 별도인 경우가 있어요.</li>
+          <li><strong>유심비·결합 할인</strong> — 유심(eSIM) 구매비가 들 수 있고, 가족 결합·인터넷 결합 할인이 사라지는지도 확인해야 해요.</li>
+        </ul>
+
+        <div class="source-box">
+          <b>기준일·출처</b> (확인일 2026-12-21) · 국가데이터처 가계동향조사(1인 가구 통신서비스 지출 2025년 연간 월 53,966원, 정보통신 2026년 2분기 월 105,000원) · 알뜰폰허브(<a href="https://www.mvnohub.kr/" target="_blank" rel="noopener noreferrer">mvnohub.kr</a>, 과기정통부·한국정보통신진흥협회) · 스마트초이스(<a href="https://www.smartchoice.or.kr/" target="_blank" rel="noopener noreferrer">smartchoice.or.kr</a>) · 알뜰폰 요금제 공개 자료(2026년 12월). 이 계산기는 통신 상담이 아닌 참고용 도구예요.
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="sec" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap prose">
+        <p class="kicker">FAQ</p>
+        <h2 id="faqTitle" style="margin-top:10px">자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>알뜰폰으로 바꾸면 정말 계산만큼 아끼나요?</summary>
+            <div class="a">계산기에 채워지는 알뜰폰 예상 요금은 2026년 12월 공개 요금제 분포에서 뽑은 <strong>보수적인 참고값</strong>이라, 할인 기간 중에는 더 저렴한 요금제도 많아요. 실제 절약액은 고른 요금제의 기본료, 할인 기간과 종료 후 요금, 유심비, 위약금·할인반환금에 따라 달라집니다. 가입 직전 통신사 공식 페이지에서 최종 청구액을 확인하세요.</div>
+          </details>
+          <details>
+            <summary>알뜰폰 요금제는 어디서 비교하나요?</summary>
+            <div class="a">과학기술정보통신부와 한국정보통신진흥협회가 운영하는 <strong>알뜰폰허브(mvnohub.kr)</strong>에서 무료로 비교할 수 있고, 통신사 요금제는 <strong>스마트초이스(smartchoice.or.kr)</strong>에서 볼 수 있어요. 첫 달 가격보다 2년 총액과 할인 종료 후 요금을 함께 보세요.</div>
+          </details>
+          <details>
+            <summary>약정이 남았는데 알뜰폰으로 바꿔도 되나요?</summary>
+            <div class="a">위약금이나 할인반환금이 남아 있으면 해지 전에 금액을 확인해야 해요. 이 계산기의 선택 입력에 위약금을 넣으면 첫해 순절약액에서 빼서 보여 줘요. 번호이동 가능 시점인지도 통신사에 확인하세요.</div>
+          </details>
+          <details>
+            <summary>1인 가구 평균 통신비는 얼마인가요?</summary>
+            <div class="a">국가데이터처 가계동향조사 기준 1인 가구의 월평균 통신서비스 지출은 <strong>2025년 연간 53,966원</strong>이에요. 이 계산기는 현재 월 통신비를 이 평균과 비교해서 보여 줘요.</div>
+          </details>
+          <details>
+            <summary>데이터를 거의 안 쓰는데 어떤 요금제가 맞나요?</summary>
+            <div class="a">한 달 데이터가 2GB 이하면 2026년 12월 기준 할인 후 월 6,600원 안팎의 요금제가 있어요. 데이터를 다 쓰면 속도가 1Mbps나 3Mbps로 줄어드는 경우가 많으니, 소진 후 속도와 통화량(100분·200분·무제한)을 함께 확인하세요.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 다른 계산기 ========== -->
+    <section class="sec sec-tint" aria-label="다른 무료 계산기">
+      <div class="wrap">
+        <p class="kicker">MORE TOOLS</p>
+        <h2 class="sec-title" style="margin-top:10px">다음에 계산해 볼 것</h2>
+        <div class="related-grid">
+          <a class="related-card" href="living-cost-check.html" data-track="tool-related-fixed" data-track-title="알뜰폰 계산기 → 고정비 진단">
+            <b>서울 자취 난방비·고정비 진단 계산기</b>
+            <span>월세·관리비·전기·가스를 서울 원룸 기준과 비교해 과다 항목을 찾아요.</span>
+            <span class="arrow" aria-hidden="true">계산해 보기 →</span>
+          </a>
+          <a class="related-card" href="rent-tax-credit.html" data-track="tool-related-rent" data-track-title="알뜰폰 계산기 → 월세 계산기">
+            <b>2027 월세 세액공제 환급액 계산기</b>
+            <span>총급여·월세·개월 수로 예상 세액공제액과 2027년 개정 결과를 비교해요.</span>
+            <span class="arrow" aria-hidden="true">계산해 보기 →</span>
+          </a>
+          <a class="related-card" href="https://www.mvnohub.kr/" target="_blank" rel="noopener noreferrer" data-track="out-mvnohub-hub" data-track-title="알뜰폰 계산기 · 알뜰폰허브">
+            <b>알뜰폰허브 — 공식 알뜰폰 요금제 비교</b>
+            <span>과학기술정보통신부·KAIT 운영. 가입 전 실제 요금제를 확인하세요.</span>
+            <span class="arrow" aria-hidden="true">공식 사이트 가기 →</span>
+          </a>
+          <a class="related-card" href="https://www.smartchoice.or.kr/" target="_blank" rel="noopener noreferrer" data-track="out-smartchoice-hub" data-track-title="알뜰폰 계산기 · 스마트초이스">
+            <b>스마트초이스 — 통신사 요금제 비교</b>
+            <span>지금 쓰는 통신사의 비슷한 요금제와 비교해 보세요.</span>
+            <span class="arrow" aria-hidden="true">공식 사이트 가기 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="foot-brand">하루한칸랩 <small>HARUHANKHAN LAB</small></p>
+      <p>자취 1년차가 실제 고지서와 통장으로 검산한 생활비 도구를 만듭니다. 이 계산기의 입력값은 서버로 보내지 않고 브라우저 안에서만 계산돼요.</p>
+      <p>기준 확인일 2026-12-21 · 국가데이터처·과학기술정보통신부·한국정보통신진흥협회 공개 자료 기준. 요금제는 바뀔 수 있으니 가입 직전 공식 페이지를 확인해 주세요.</p>
+      <div class="foot-links">
+        <a href="../index.html">하루한칸랩 쇼케이스</a>
+        <a href="./">무료 계산기 3종</a>
+        <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+        <a href="living-cost-check.html">고정비·난방비 진단</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="tools.js"></script>
+  <script>
+  // >>> CORE-START (계산 로직: 검산 테스트가 이 구간을 그대로 실행합니다)
+  var PHONE_AVG = 53966; // 1인 가구 월평균 통신서비스 지출(2025년, 국가데이터처 가계동향조사)
+  // 데이터 사용량(GB) → 보수적 알뜰폰 참고 월 요금(원). 2026년 12월 알뜰폰 공개 요금 분포에서 뽑은 추정(할인 종료 후 기준).
+  var TIERS = [
+    { max: 2, price: 6600, label: '2GB 이하' },
+    { max: 8, price: 9000, label: '2~8GB' },
+    { max: 20, price: 11000, label: '8~20GB' },
+    { max: 100, price: 25000, label: '20~100GB' },
+    { max: Infinity, price: 35000, label: '100GB 초과·무제한급' }
+  ];
+  function mvnoEstimate(gb) {
+    gb = Math.max(0, gb || 0);
+    for (var i = 0; i < TIERS.length; i++) {
+      if (gb <= TIERS[i].max) return { price: TIERS[i].price, label: TIERS[i].label };
+    }
+    return { price: 35000, label: '100GB 초과·무제한급' };
+  }
+  function mvnoCalc(current, target, penalty) {
+    var cur = Math.max(0, current || 0), tgt = Math.max(0, target || 0), pen = Math.max(0, penalty || 0);
+    var month = Math.max(0, cur - tgt);
+    var year = month * 12;
+    return { month: month, year: year, firstYear: Math.max(0, year - pen), twoYear: Math.max(0, month * 24 - pen), targetYear: tgt * 12 };
+  }
+  // <<< CORE-END
+
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var curEl = $('current'), dataEl = $('data'), targetEl = $('target'), penEl = $('penalty'), tierHint = $('tierHint');
+    var verdictEl = $('verdict'), mainNum = $('mainNum'), mainSub = $('mainSub'), altBox = $('altBox');
+    var bCur = $('bCur'), bTarget = $('bTarget'), bMonth = $('bMonth'), bYear = $('bYear'), bTwo = $('bTwo'), bAvg = $('bAvg');
+    var DEFAULTS = { current: '65,000', data: '15', target: '11,000', penalty: '' };
+    var targetEdited = false;
+    var calcDone = false;
+
+    function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
+    function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+    function won(n) { return fmt(n) + '원'; }
+    function num(v, max) { var d = digits(v); if (!d) return 0; return Math.min(parseInt(d, 10), max || 999999999); }
+    function readGb() {
+      var raw = String(dataEl.value || '').replace(/[^\d.]/g, '');
+      var v = parseFloat(raw);
+      return isFinite(v) && v >= 0 ? Math.min(v, 9999) : 0;
+    }
+    function setChips(kind, val) {
+      var chips = document.querySelectorAll('[data-' + kind + ']');
+      for (var i = 0; i < chips.length; i++) {
+        chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-' + kind) === String(val) ? 'true' : 'false');
+      }
+    }
+    function trackCalc() {
+      if (calcDone) return;
+      calcDone = true;
+      if (window.hhTrack) window.hhTrack('calc-mvno-done', '알뜰폰 절감 계산 완료');
+    }
+
+    function fillTarget() {
+      var gb = readGb();
+      var est = mvnoEstimate(gb);
+      if (!targetEdited) targetEl.value = est.price.toLocaleString('ko-KR');
+      tierHint.textContent = est.label + ' 구간 · 2026년 12월 공개 요금제 분포에서 뽑은 보수적 참고값(할인 종료 후 요금 기준)이에요.';
+      setChips('data', gb);
+    }
+
+    function compute() {
+      var cur = num(curEl.value, 999999);
+      var gb = readGb();
+      var tgt = num(targetEl.value, 999999);
+      var pen = num(penEl.value, 9999999);
+      setChips('current', cur);
+
+      if (!cur && !tgt) {
+        verdictEl.textContent = '입력 대기'; verdictEl.className = 'verdict off';
+        mainNum.textContent = '—';
+        mainSub.textContent = '현재 통신비와 데이터 사용량을 입력하면 바로 계산돼요.';
+        altBox.hidden = true;
+        bCur.textContent = bTarget.textContent = bMonth.textContent = bYear.textContent = bTwo.textContent = bAvg.textContent = '—';
+        return;
+      }
+
+      var r = mvnoCalc(cur, tgt, pen);
+      bCur.textContent = won(cur);
+      bTarget.textContent = won(tgt);
+      bMonth.textContent = won(r.month);
+      bYear.textContent = won(r.year);
+      bTwo.textContent = won(r.twoYear) + (pen > 0 ? ' (위약금 ' + won(pen) + ' 차감)' : '');
+      var avgDiff = cur - PHONE_AVG;
+      bAvg.textContent = (avgDiff > 0 ? '+' + won(avgDiff) + ' 높음' : (avgDiff < 0 ? won(-avgDiff) + ' 낮음' : '같음'));
+
+      if (r.month > 0) {
+        verdictEl.textContent = '절약 가능'; verdictEl.className = 'verdict';
+        mainNum.textContent = fmt(r.year);
+        mainSub.textContent = '월 ' + won(r.month) + ' 절약 · 2년 ' + won(r.twoYear) + (pen > 0 ? ' (위약금 차감)' : ' · 데이터 ' + gb + 'GB 기준');
+        if (pen > 0) {
+          altBox.hidden = false;
+          altBox.innerHTML = '<b>첫해 순절약 ' + won(r.firstYear) + '</b> — 연간 절약액 ' + won(r.year) + '에서 위약금 ' + won(pen) + '을 뺀 금액이에요.';
+        } else {
+          altBox.hidden = true;
+        }
+      } else {
+        verdictEl.textContent = '절약 여지 작음'; verdictEl.className = 'verdict off';
+        mainNum.textContent = '0';
+        mainSub.textContent = '알뜰폰 예상 월 요금(' + won(tgt) + ')이 지금 통신비(' + won(cur) + ')보다 낮지 않아요. 더 저렴한 요금제를 직접 넣어 다시 계산해 보세요.';
+        altBox.hidden = true;
+      }
+      trackCalc();
+    }
+
+    function bindFormat(input, maxLen) {
+      input.addEventListener('input', function () {
+        var d = digits(this.value);
+        if (d.length > (maxLen || 7)) d = d.slice(0, maxLen || 7);
+        this.value = d ? parseInt(d, 10).toLocaleString('ko-KR') : '';
+        compute();
+      });
+    }
+    bindFormat(curEl, 7);
+    bindFormat(penEl, 8);
+    targetEl.addEventListener('input', function () {
+      targetEdited = true;
+      var d = digits(this.value).slice(0, 7);
+      this.value = d ? parseInt(d, 10).toLocaleString('ko-KR') : '';
+      compute();
+    });
+    dataEl.addEventListener('input', function () {
+      var raw = this.value.replace(/[^\d.]/g, '');
+      var parts = raw.split('.');
+      if (parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
+      this.value = raw.slice(0, 6);
+      fillTarget();
+      compute();
+    });
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var c = t.getAttribute('data-current');
+      var d = t.getAttribute('data-data');
+      if (c) { curEl.value = parseInt(c, 10).toLocaleString('ko-KR'); compute(); }
+      if (d) { dataEl.value = d; fillTarget(); compute(); }
+    });
+
+    $('reset').addEventListener('click', function () {
+      curEl.value = DEFAULTS.current; dataEl.value = DEFAULTS.data; penEl.value = DEFAULTS.penalty;
+      targetEdited = false;
+      fillTarget();
+      compute();
+    });
+
+    fillTarget();
+    compute();
+  })();
+  </script>
+</body>
+</html>

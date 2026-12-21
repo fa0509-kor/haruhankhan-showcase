@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>서울 자취 난방비·고정비 진단 계산기 — 관리비·전기 누진·가스비 | 하루한칸랩</title>
+  <meta name="description" content="월세·관리비·전기요금·가스요금을 넣으면 서울 원룸 월세 중앙값(48만 원)·관리비 비율(30%)·1인 가구 평균 전력(194kWh)·전기 누진 400kWh 경계와 비교해 과다 항목과 절감 여지를 알려 줍니다. 전기요금은 2026년 12월 주택용 저압 요금표로 사용량을 역산해요.">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="canonical" href="https://fa0509-kor.github.io/haruhankhan-showcase/tools/living-cost-check.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="하루한칸랩">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="서울 자취 난방비·고정비 진단 계산기 | 하루한칸랩">
+  <meta property="og:description" content="월세·관리비·전기·가스를 넣으면 서울 원룸 기준과 비교해 과다 항목과 절감 여지를 알려 줍니다. 전기 누진 400kWh 경계, 보일러 1℃ 절감까지.">
+  <meta property="og:url" content="https://fa0509-kor.github.io/haruhankhan-showcase/tools/living-cost-check.html">
+  <meta property="og:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-heating.png">
+  <meta property="og:image:alt" content="하루한칸랩 자취 난방·전기 누진제 시뮬레이터 화면">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="서울 자취 난방비·고정비 진단 계산기 | 하루한칸랩">
+  <meta name="twitter:description" content="월세·관리비·전기·가스 네 칸으로 과다 항목과 절감 여지를 진단해 보세요.">
+  <meta name="twitter:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-heating.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312503a'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="tools.css">
+  <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
+  <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script type="application/ld+json" id="fixed-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/living-cost-check.html#app",
+      "name": "서울 자취 난방비·고정비 진단 계산기",
+      "url": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/living-cost-check.html",
+      "description": "월세·관리비·전기요금·가스요금을 입력해 서울 원룸 월세 중앙값, 관리비 비율, 1인 가구 평균 전력 사용량, 전기 누진 구간과 비교해 과다 항목과 절감 여지를 진단하는 무료 계산기. 전기요금은 2026년 12월 주택용 저압 요금표로 사용량을 역산합니다.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "dateModified": "2026-12-21",
+      "publisher": {
+        "@type": "Organization",
+        "name": "하루한칸랩"
+      },
+      "isPartOf": {
+        "@id": "https://fa0509-kor.github.io/haruhankhan-showcase/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "하루한칸랩 쇼케이스",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료 계산기 3종",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "서울 자취 난방비·고정비 진단 계산기",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/living-cost-check.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "서울 1인 가구 평균은 어디서 가져왔나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전국 1인 가구 주거·수도·광열 지출 평균(2026년 2분기 월 31만 7천 원, 국가데이터처 가계동향조사)은 전세·자가 가구를 포함해 서울 월세 원룸 기준으로 쓰기 어려워요. 대신 국토교통부 전월세 실거래가의 서울 원룸(전용 33제곱미터 이하 다세대·단독) 월세 중앙값 48만 원(2026년 9~11월), 1인 가구 월평균 전력 사용량 약 194kWh(2019~2024년 가계동향조사 연구), 한국전력·서울도시가스 공개 요금표를 기준으로 진단합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전기요금 82,000원이면 몇 kWh인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 주택용(저압) 요금표로 역산하면 약 394kWh입니다. 394kWh는 81,980원, 400kWh는 83,530원, 401kWh는 90,310원으로 400kWh를 1kWh 넘기면 기본요금이 1,600원에서 7,300원으로 바뀌어 6,780원이 뛰어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "관리비가 월세의 몇 퍼센트면 높은가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 관리비가 월세의 30%를 넘으면 내역을 점검해 볼 항목으로 표시합니다. 실측 예시 143,000원은 월세 500,000원의 28.6%예요. 관리비 고지서에서 관리비, 개별사용료, 장기수선충당금 세 줄을 나눠 확인해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "겨울 가스비는 얼마가 보통인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1인 가구만 따로 집계한 공식 평균은 없어요. 참고로 2025년 1월 수도권 주택용 도시가스 판매량을 가구 수로 나눈 값은 가구당 약 120㎥였습니다(산업통상자원부 설명자료, 전체 가구 평균). 원룸은 보통 이보다 적게 나와요. 보일러 설정을 1℃ 낮추면 난방 에너지가 약 7% 줄어든다고 알려져 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 금액이 저장되거나 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 계산은 브라우저 안에서만 이루어지고 입력값은 서버로 보내지 않으며 어디에도 저장하지 않아요. 방문 수와 버튼 클릭만 쿠키 없는 GoatCounter로 익명 집계합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="tool-header" id="toolHeader">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="하루한칸랩 쇼케이스로 이동">하루한칸랩<small>HARUHANKHAN LAB</small></a>
+      <nav class="tool-nav" aria-label="무료 계산기">
+        <a href="./" data-track="toolnav-hub">계산기 3종</a>
+        <a href="rent-tax-credit.html" data-track="toolnav-rent">월세 세액공제</a>
+        <a href="living-cost-check.html" class="active" aria-current="page">고정비·난방비</a>
+        <a href="mvno-savings.html" data-track="toolnav-mvno">알뜰폰</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== 히어로 ========== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="현재 위치">
+          <a href="../index.html">하루한칸랩</a><span aria-hidden="true">›</span><a href="./">무료 계산기 3종</a><span aria-hidden="true">›</span><span>고정비·난방비 진단</span>
+        </nav>
+        <p class="kicker">FREE CALCULATOR · 서울 자취 고정비</p>
+        <h1 id="heroTitle">서울 자취 난방비·고정비<br><em>진단 계산기</em></h1>
+        <p class="lede">월세·관리비·전기요금·가스요금 네 칸만 넣어 보세요. <strong>서울 원룸 월세 중앙값(48만 원)</strong>, <strong>관리비 비율 30%</strong>, <strong>1인 가구 평균 전력(약 194kWh)</strong>, <strong>전기 누진 400kWh 경계</strong>와 비교해 어디가 과한지, 얼마를 줄일 수 있는지 알려 드려요.</p>
+        <ul class="trust">
+          <li>회원가입 없음</li>
+          <li>입력값 서버 전송 0</li>
+          <li>2026년 12월 요금표 기준</li>
+          <li>실측 고지서로 검산</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 계산기 ========== -->
+    <section class="sec calc-sec" aria-label="서울 자취 고정비 진단 계산기">
+      <div class="wrap">
+        <div class="calc-grid">
+          <form class="calc-card" id="fixedForm" novalidate>
+            <div class="calc-head">
+              <h2>이번 달 고지서 4줄 넣기</h2>
+              <button type="button" class="calc-reset" id="reset">예시 값으로 되돌리기</button>
+            </div>
+            <p class="calc-hint">예시 값은 실제 고지서(월세 50만 · 관리비 143,000 · 전기 82,000 · 가스 84,000원)예요. 내 숫자로 바꾸면 바로 다시 진단해요.</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="rent">월세 <small>보증금 제외</small></label>
+                <div class="unit-input">
+                  <input type="text" id="rent" name="rent" inputmode="numeric" autocomplete="off" value="500,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips" role="group" aria-label="월세 예시">
+                  <button type="button" class="chip-btn" data-rent="400000">40만</button>
+                  <button type="button" class="chip-btn" data-rent="500000">50만</button>
+                  <button type="button" class="chip-btn" data-rent="700000">70만</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="manage">관리비 <small>고지서 관리비 줄</small></label>
+                <div class="unit-input">
+                  <input type="text" id="manage" name="manage" inputmode="numeric" autocomplete="off" value="143,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips" role="group" aria-label="관리비 예시">
+                  <button type="button" class="chip-btn" data-manage="70000">7만</button>
+                  <button type="button" class="chip-btn" data-manage="100000">10만</button>
+                  <button type="button" class="chip-btn" data-manage="143000">14만 3천</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="elec">전기요금 <small>한 달 청구액</small></label>
+                <div class="unit-input">
+                  <input type="text" id="elec" name="elec" inputmode="numeric" autocomplete="off" value="82,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips" role="group" aria-label="전기요금 예시">
+                  <button type="button" class="chip-btn" data-elec="30000">3만</button>
+                  <button type="button" class="chip-btn" data-elec="50000">5만</button>
+                  <button type="button" class="chip-btn" data-elec="82000">8만 2천</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="gas">가스요금 <small>한 달 청구액</small></label>
+                <div class="unit-input">
+                  <input type="text" id="gas" name="gas" inputmode="numeric" autocomplete="off" value="84,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="chips" role="group" aria-label="가스요금 예시">
+                  <button type="button" class="chip-btn" data-gas="15000">1만 5천</button>
+                  <button type="button" class="chip-btn" data-gas="64000">6만 4천</button>
+                  <button type="button" class="chip-btn" data-gas="84000">8만 4천</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="season">고지서 계절 <small>가스비 참고 구간에 쓰여요</small></label>
+              <select id="season" name="season">
+                <option value="winter" selected>겨울 (12~2월)</option>
+                <option value="mid">봄·가을 (3~5월, 9~11월)</option>
+                <option value="summer">여름 (6~8월)</option>
+              </select>
+            </div>
+
+            <details class="opt-details">
+              <summary>선택 입력 · 전기 사용량(kWh) · 통신비</summary>
+              <div class="field-row">
+                <div class="field">
+                  <label for="kwh">전기 사용량 <small>고지서에 있으면</small></label>
+                  <div class="unit-input">
+                    <input type="text" id="kwh" name="kwh" inputmode="numeric" autocomplete="off" value="" placeholder="예: 394">
+                    <span class="unit">kWh</span>
+                  </div>
+                  <p class="hint">비워 두면 전기요금으로 사용량을 역산해요.</p>
+                </div>
+                <div class="field">
+                  <label for="phone">통신비 <small>선택</small></label>
+                  <div class="unit-input">
+                    <input type="text" id="phone" name="phone" inputmode="numeric" autocomplete="off" value="" placeholder="예: 65,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <p class="hint">1인 가구 평균(월 53,966원)과 비교해요.</p>
+                </div>
+              </div>
+            </details>
+          </form>
+
+          <div class="result-col">
+            <div class="result-card" id="resultCard" aria-live="polite">
+              <div class="result-top">
+                <span class="result-kicker">서울 자취 고정비 진단</span>
+                <span class="verdict" id="verdict">계산 대기</span>
+              </div>
+              <p class="result-label">월 고정비 합계 (월세+관리비+전기+가스)</p>
+              <p class="result-num"><span id="mainNum">—</span><small>원</small></p>
+              <p class="result-sub" id="mainSub">네 칸에 숫자를 넣으면 바로 진단해요.</p>
+              <div class="badges" id="badgeList" aria-label="항목별 진단"></div>
+              <ul class="breakdown" aria-label="계산 내역">
+                <li><span>월세</span><b id="bRent">—</b></li>
+                <li><span>관리비</span><b id="bManage">—</b></li>
+                <li><span>전기요금 <small id="bElecKwh" style="font-weight:600;color:rgba(241,234,223,.7)"></small></span><b id="bElec">—</b></li>
+                <li><span>가스요금 <small id="bGasM3" style="font-weight:600;color:rgba(241,234,223,.7)"></small></span><b id="bGas">—</b></li>
+                <li id="rowPhone" hidden><span>통신비</span><b id="bPhone">—</b></li>
+                <li class="total"><span>참고 절감 여지 (월)</span><b id="bSave">—</b></li>
+              </ul>
+              <p class="result-note" id="resultNote">전기요금은 2026년 12월 주택용(저압) 요금표로 계산·역산한 추정이고, 가스요금은 서울도시가스 주택용 요금표(2026년 12월)로 사용량을 역산한 추정이에요. 실제 고지서는 계량기·검침일·계절에 따라 달라질 수 있어요. 절감 여지는 공개 기준에 따른 참고용 추정입니다.</p>
+            </div>
+
+            <aside class="cta-card" aria-label="다음 단계">
+              <p class="cta-tag">다음 단계 · 선택</p>
+              <h2>매달 고지서를 한곳에서 보는<br>노션 자취 살림 OS</h2>
+              <p>예산·지출 장부·공과금 기록·체크리스트를 노션 한 곳에 모은 템플릿이에요. 고지서 숫자를 옮겨 적기만 하면 달마다 어디가 늘었는지 보여요.</p>
+              <div class="cta-btns">
+                <a class="btn btn-forest" href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener noreferrer" data-track="cta-fixed-notion-ctee" data-track-title="고정비 진단 · 노션 OS 크티">크티 · 12,900원 <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-ghost" href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener noreferrer" data-track="cta-fixed-notion-webudding" data-track-title="고정비 진단 · 노션 OS 위버딩">위버딩 · 8,000원 <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-btns">
+                <a class="btn btn-ghost btn-sm" href="https://kmong.com/gig/908076" target="_blank" rel="noopener noreferrer" data-track="cta-fixed-kmong-bible" data-track-title="고정비 진단 · 크몽 바이블">크몽 · 실측 바이블 13,000원 <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-ghost btn-sm" href="https://kmong.com/gig/861265" target="_blank" rel="noopener noreferrer" data-track="cta-fixed-kmong-planner" data-track-title="고정비 진단 · 크몽 노션 가계부">크몽 · 노션 가계부 9,000원 <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+              <p class="cta-fine">가격·구성은 판매처 페이지에서 확인해 주세요. 이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 절감 팁 ========== -->
+    <section class="sec sec-tint" aria-labelledby="tipTitle">
+      <div class="wrap prose">
+        <p class="kicker">SAVING TIPS</p>
+        <h2 id="tipTitle" style="margin-top:10px">진단 결과에 붙여 쓰는 절감 팁 5가지</h2>
+        <h3>1. 전기는 400kWh 경계가 가장 큽니다</h3>
+        <p>주택용(저압) 전기요금은 200kWh·400kWh에서 구간이 바뀌어요. 399kWh(83,270원) → 400kWh(83,530원)는 260원 차이지만, <strong>400kWh(83,530원) → 401kWh(90,310원)는 6,780원</strong>이 뛰어요. 기본요금이 마지막으로 밟은 구간 하나로 정해지기 때문이에요. 이번 달 고지서가 380~400kWh대라면 400을 넘기지 않게 쓰는 게 가장 확실한 절약이에요.</p>
+        <h3>2. 보일러 설정 1℃ 낮추기</h3>
+        <p>보일러 온도를 1℃ 낮추면 난방 에너지가 약 7% 줄어든다고 알려져 있어요. 가스요금 84,000원이면 약 5,880원, 64,000원이면 약 4,480원 정도예요. 외출 때는 완전히 끄기보다 외출 모드(15~17℃)를 쓰고, 창문 틈에는 문풍지·단열뽁뽁이를 붙여 보세요.</p>
+        <h3>3. 관리비 고지서는 세 줄부터</h3>
+        <p>고지서는 ① 관리비(일반관리비·청소비·경비비·승강기유지비 등) ② 개별사용료(전기·수도·가스·인터넷) ③ 장기수선충당금으로 나뉘어요. 관리비가 월세의 30%를 넘으면 내역서를 받아 항목별로 확인하고, 재계약 때 공개를 요청해 보세요. 개별사용료로 빠진 전기·가스를 계산기에 또 더하지 않도록 한 번만 잡아 주세요.</p>
+        <h3>4. 월세는 세액공제로 월 환산</h3>
+        <p>월세 50만 원(연 600만 원)이면 조건 충족 시 15% 기준 연 90만 원, 월로 나누면 <strong>약 75,000원</strong>이에요(총급여 5,500만 원 이하 17%면 월 85,000원). 관리비는 공제 대상이 아니고 계약서상 월세만 넣어야 해요. <a class="link-underline" href="rent-tax-credit.html" data-track="tool-tip-rent" data-track-title="고정비 진단 팁 → 월세 계산기">월세 세액공제 계산기</a>에서 내 조건으로 확인해 보세요.</p>
+        <h3>5. 통신비는 알뜰폰과 비교</h3>
+        <p>1인 가구 통신서비스 지출은 월평균 53,966원(2025년, 국가데이터처 가계동향조사)이에요. 지금 내는 통신비가 이보다 높다면 약정·데이터 사용량을 확인하고 같은 용량의 알뜰폰 요금제와 비교해 보세요. <a class="link-underline" href="mvno-savings.html" data-track="tool-tip-mvno" data-track-title="고정비 진단 팁 → 알뜰폰 계산기">알뜰폰 절감 계산기</a>로 연간 차이를 볼 수 있어요.</p>
+      </div>
+    </section>
+
+    <!-- ========== 기준·요금표 ========== -->
+    <section class="sec" aria-labelledby="guideTitle">
+      <div class="wrap prose">
+        <p class="kicker">HOW IT WORKS</p>
+        <h2 id="guideTitle" style="margin-top:10px">어떤 기준으로 진단하나요</h2>
+        <ul class="bullets">
+          <li><strong>월세</strong> — 국토교통부 전월세 실거래가의 서울 원룸(전용 33㎡ 이하 다세대·단독) 최근 3개월(2026년 9~11월) 월세 중앙값 <strong>480,000원</strong>(보증금 중앙값 1,000만 원). 중앙값의 1.25배(60만 원)를 넘으면 '높음'으로 표시해요.</li>
+          <li><strong>관리비</strong> — 관리비 ÷ 월세가 <strong>30%</strong>를 넘으면 내역 점검 대상이에요. 실측 143,000원 ÷ 500,000원 = 28.6%.</li>
+          <li><strong>전기</strong> — 1인 가구 월평균 전력 사용량 <strong>약 194.3kWh</strong>(2019~2024년 가계동향조사 마이크로데이터 분석 연구, 대한전기학회 논문 2026). 200kWh 이하가 1구간, 400kWh 초과가 3구간이에요.</li>
+          <li><strong>가스</strong> — 1인 가구만 따로 집계한 공식 평균은 없어요. 겨울에는 2025년 1월 수도권 주택용 도시가스 가구당 평균 <strong>약 120㎥</strong>(산업통상자원부 설명자료, 전체 가구 기준)을 참고 구간으로 써요. 봄·가을 40㎥, 여름 20㎥는 이 계산기의 참고 구간이에요.</li>
+          <li><strong>참고 절감 여지</strong> — 월세 세액공제 월 환산(15% 보수 가정, 한도 연 1,000만 원) + 전기 누진 구간 조정 + 보일러 1℃(가스요금의 7%)를 더한 값이에요.</li>
+        </ul>
+
+        <h3>주택용(저압) 전기요금표로 계산한 예시</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th class="num">사용량</th><th class="num">구간</th><th class="num">기본요금</th><th class="num">월 청구액(추정)</th><th class="num">kWh당 평균</th></tr></thead>
+            <tbody>
+              <tr><td class="num">200kWh</td><td class="num">1구간</td><td class="num">910원</td><td class="num">31,220원</td><td class="num">156.1원</td></tr>
+              <tr><td class="num">300kWh</td><td class="num">2구간</td><td class="num">1,600원</td><td class="num">57,760원</td><td class="num">192.5원</td></tr>
+              <tr><td class="num">350kWh</td><td class="num">2구간</td><td class="num">1,600원</td><td class="num">70,640원</td><td class="num">201.8원</td></tr>
+              <tr><td class="num">394kWh</td><td class="num">2구간</td><td class="num">1,600원</td><td class="num">81,980원</td><td class="num">208.1원</td></tr>
+              <tr><td class="num">400kWh</td><td class="num">2구간</td><td class="num">1,600원</td><td class="num">83,530원</td><td class="num">208.8원</td></tr>
+              <tr><td class="num">401kWh</td><td class="num">3구간</td><td class="num">7,300원</td><td class="num">90,310원</td><td class="num">225.2원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-cap">2026년 12월 한국전력공사 주택용(저압) 요금표 기준: 기본요금 910/1,600/7,300원, 전력량요금 120.0/214.6/307.3원/kWh(1,000kWh 초과분 736.2원), 기후환경요금 9.0원/kWh, 연료비조정요금 5.0원/kWh, 부가가치세 10%, 전력산업기반기금 2.7%. 실제 고지서는 수전 방식(저압·고압)·검침일·복지 할인에 따라 달라질 수 있어요.</p>
+
+        <h3>서울도시가스 주택용 가스요금 계산식</h3>
+        <p>가스는 ㎥(부피)로 재지만 요금은 MJ(열량)로 매겨요. <strong>사용열량 = ㎥ × 온압보정계수 0.9940 × 평균열량 42.681MJ/㎥</strong>, 여기에 1MJ당 22.5268원을 곱하고 기본요금 1,250원과 부가세 10%를 더해요(서울도시가스 주택용, 2026년 12월 기준). 이 계산기 역산으로 84,000원은 약 79㎥, 64,000원은 약 60㎥에 해당해요. 평균열량은 달마다 조금씩 달라요.</p>
+
+        <div class="source-box">
+          <b>기준일·출처</b> (확인일 2026-12-21) · 국토교통부 전월세 실거래가(공공데이터포털, 2026년 9~11월 서울 원룸 중앙값) · 국가데이터처 가계동향조사(2026년 2분기 1인 가구 주거·수도·광열 월 31만 7천 원, 2025년 통신서비스 월 53,966원) · 대한전기학회 논문 「주택용 누진요금下 1인 가구 전력수요」(2026, 1인 가구 월평균 194.3kWh) · 한국전력공사 주택용 전기요금표(2026년 12월) · 서울도시가스 주택용 요금표(2026년 12월) · 산업통상자원부 보도설명자료(2025.2.27., 2025년 1월 수도권 가구당 약 120㎥). 이 계산기는 참고용 도구이며 관리비 적정성 판단이나 법률·세무 상담이 아니에요.
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="sec sec-tint" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap prose">
+        <p class="kicker">FAQ</p>
+        <h2 id="faqTitle" style="margin-top:10px">자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>서울 1인 가구 평균은 어디서 가져왔나요?</summary>
+            <div class="a">전국 1인 가구 주거·수도·광열 지출 평균(2026년 2분기 월 31만 7천 원, 국가데이터처 가계동향조사)은 전세·자가 가구를 포함해 서울 월세 원룸 기준으로 쓰기 어려워요. 대신 <strong>국토교통부 전월세 실거래가의 서울 원룸 월세 중앙값 48만 원</strong>(2026년 9~11월), <strong>1인 가구 월평균 전력 약 194kWh</strong>, 한국전력·서울도시가스 공개 요금표를 기준으로 진단해요.</div>
+          </details>
+          <details>
+            <summary>전기요금 82,000원이면 몇 kWh인가요?</summary>
+            <div class="a">2026년 12월 주택용(저압) 요금표로 역산하면 <strong>약 394kWh</strong>예요. 394kWh는 81,980원, 400kWh는 83,530원, 401kWh는 90,310원으로, 400kWh를 1kWh 넘기면 기본요금이 1,600원에서 7,300원으로 바뀌어 6,780원이 뛰어요.</div>
+          </details>
+          <details>
+            <summary>관리비가 월세의 몇 퍼센트면 높은가요?</summary>
+            <div class="a">이 계산기는 관리비가 월세의 <strong>30%</strong>를 넘으면 내역을 점검해 볼 항목으로 표시해요. 실측 143,000원은 월세 500,000원의 28.6%예요. 고지서에서 관리비·개별사용료·장기수선충당금 세 줄을 나눠 확인해 보세요.</div>
+          </details>
+          <details>
+            <summary>겨울 가스비는 얼마가 보통인가요?</summary>
+            <div class="a">1인 가구만 따로 집계한 공식 평균은 없어요. 참고로 2025년 1월 수도권 주택용 도시가스 판매량을 가구 수로 나눈 값은 가구당 <strong>약 120㎥</strong>였어요(산업통상자원부 설명자료, 전체 가구 평균). 원룸은 보통 이보다 적게 나와요. 보일러 설정을 1℃ 낮추면 난방 에너지가 약 7% 줄어든다고 알려져 있어요.</div>
+          </details>
+          <details>
+            <summary>입력한 금액이 저장되거나 전송되나요?</summary>
+            <div class="a">아니요. 계산은 브라우저 안에서만 이루어지고 입력값은 서버로 보내지 않으며 어디에도 저장하지 않아요. 방문 수와 버튼 클릭만 쿠키 없는 GoatCounter로 익명 집계합니다.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 다른 계산기 ========== -->
+    <section class="sec" aria-label="다른 무료 계산기">
+      <div class="wrap">
+        <p class="kicker">MORE TOOLS</p>
+        <h2 class="sec-title" style="margin-top:10px">다음에 계산해 볼 것</h2>
+        <div class="related-grid">
+          <a class="related-card" href="rent-tax-credit.html" data-track="tool-related-rent" data-track-title="고정비 진단 → 월세 계산기">
+            <b>2027 월세 세액공제 환급액 계산기</b>
+            <span>총급여·월세·개월 수로 예상 세액공제액과 2027년 개정 결과를 비교해요.</span>
+            <span class="arrow" aria-hidden="true">계산해 보기 →</span>
+          </a>
+          <a class="related-card" href="mvno-savings.html" data-track="tool-related-mvno" data-track-title="고정비 진단 → 알뜰폰 계산기">
+            <b>알뜰폰 통신비 절감 계산기</b>
+            <span>현재 요금과 데이터 사용량으로 알뜰폰 전환 시 연간 절약액을 계산해요.</span>
+            <span class="arrow" aria-hidden="true">계산해 보기 →</span>
+          </a>
+          <a class="related-card" href="../index.html#diagnosis" data-track="tool-related-home" data-track-title="고정비 진단 → 쇼케이스 30초 진단기">
+            <b>30초 고정비 진단기 (쇼케이스)</b>
+            <span>월세·관리비·통신비·구독료 네 칸으로 절감 여지 TOP 1을 찾아요.</span>
+            <span class="arrow" aria-hidden="true">쇼케이스 가기 →</span>
+          </a>
+          <a class="related-card" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer" data-track="cta-fixed-free-checklist" data-track-title="고정비 진단 · 무료 점검표">
+            <b>무료 3분 자취 고정비 점검표 (0원)</b>
+            <span>A4 1장 PDF · 관리비·구독·환급 12항목 체크리스트.</span>
+            <span class="arrow" aria-hidden="true">크티에서 0원으로 받기 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="foot-brand">하루한칸랩 <small>HARUHANKHAN LAB</small></p>
+      <p>자취 1년차가 실제 고지서와 통장으로 검산한 생활비 도구를 만듭니다. 이 계산기의 입력값은 서버로 보내지 않고 브라우저 안에서만 계산돼요.</p>
+      <p>기준 확인일 2026-12-21 · 국토교통부·국가데이터처·한국전력공사·서울도시가스·산업통상자원부 공개 자료 기준. 요금은 바뀔 수 있으니 고지서와 최신 요금표를 확인해 주세요.</p>
+      <div class="foot-links">
+        <a href="../index.html">하루한칸랩 쇼케이스</a>
+        <a href="./">무료 계산기 3종</a>
+        <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+        <a href="mvno-savings.html">알뜰폰 절감 계산기</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="tools.js"></script>
+  <script>
+  // >>> CORE-START (계산 로직: 검산 테스트가 이 구간을 그대로 실행합니다)
+  var ELEC = { base: [910, 1600, 7300], rate: [120.0, 214.6, 307.3], superRate: 736.2, climate: 9.0, fuel: 5.0, vat: 0.10, fund: 0.027 };
+  var GAS = { rate: 22.5268, base: 1250, heat: 42.681, corr: 0.9940, vat: 0.10 };
+  var BENCH = { rentMedian: 480000, manageRatio: 0.30, elecAvg: 194.3, elecTier1: 200, elecTier2: 400, gasWinter: 120, gasMid: 40, gasSummer: 20, phoneAvg: 53966 };
+
+  function floor10(n) { return Math.floor(n / 10) * 10; }
+
+  // 주택용(저압) 전기요금 (2026년 12월 요금표). summer=true면 여름 구간 300/450kWh.
+  function electricity(kwh, summer) {
+    kwh = Math.max(0, kwh);
+    var b1 = summer ? 300 : 200, b2 = summer ? 450 : 400;
+    var t1 = Math.min(kwh, b1);
+    var t2 = Math.max(0, Math.min(kwh, b2) - b1);
+    var t3 = Math.max(0, kwh - b2);
+    var sup = 0;
+    if (kwh > 1000) { sup = kwh - 1000; t3 = Math.max(0, t3 - sup); }
+    var tier = kwh <= b1 ? 0 : (kwh <= b2 ? 1 : 2);
+    var base = ELEC.base[tier];
+    var energy = Math.floor(t1 * ELEC.rate[0] + t2 * ELEC.rate[1] + t3 * ELEC.rate[2] + sup * ELEC.superRate);
+    var climate = kwh * ELEC.climate, fuel = kwh * ELEC.fuel;
+    var subtotal = base + energy + climate + fuel;
+    var vat = Math.round(subtotal * ELEC.vat);
+    var fund = floor10(subtotal * ELEC.fund);
+    var total = floor10(subtotal + vat + fund);
+    return { kwh: kwh, tier: tier + 1, base: base, energy: energy, climate: climate, fuel: fuel, vat: vat, fund: fund, total: total, unit: kwh ? total / kwh : 0 };
+  }
+
+  // 청구액 → 사용량(kWh) 역산 (요금표상 가장 가까운 정수 kWh)
+  function electricityFromBill(bill) {
+    if (!(bill > 0)) return null;
+    var best = null;
+    for (var k = 0; k <= 1500; k++) {
+      var t = electricity(k).total;
+      var d = Math.abs(t - bill);
+      if (!best || d < best.diff) best = { kwh: k, diff: d, total: t };
+    }
+    return best;
+  }
+
+  // 서울도시가스 주택용 요금 (2026년 12월)
+  function gasBill(m3) {
+    var mj = m3 * GAS.corr * GAS.heat;
+    var use = Math.round(mj * GAS.rate);
+    var sub = use + GAS.base;
+    var vat = Math.round(sub * GAS.vat);
+    return { m3: m3, mj: mj, use: use, vat: vat, total: floor10(sub + vat) };
+  }
+
+  // 청구액 → 사용량(㎥) 역산 (0.1㎥ 단위)
+  function gasFromBill(bill) {
+    if (!(bill > 0)) return null;
+    var best = null;
+    for (var i = 0; i <= 3000; i++) {
+      var m = i / 10;
+      var g = gasBill(m);
+      var d = Math.abs(g.total - bill);
+      if (!best || d < best.diff) best = { m3: m, diff: d, total: g.total };
+    }
+    return best;
+  }
+
+  // 월세 세액공제 월 환산 (2026년 귀속, 15% 보수 가정, 한도 연 1,000만 원)
+  function rentCreditMonthly(rentMonthly) {
+    var base = Math.min(Math.max(0, rentMonthly * 12), 10000000);
+    return Math.floor(base * 0.15 / 12);
+  }
+  // <<< CORE-END
+
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var rentEl = $('rent'), manageEl = $('manage'), elecEl = $('elec'), gasEl = $('gas'), seasonEl = $('season'), kwhEl = $('kwh'), phoneEl = $('phone');
+    var verdictEl = $('verdict'), mainNum = $('mainNum'), mainSub = $('mainSub'), badgeList = $('badgeList');
+    var bRent = $('bRent'), bManage = $('bManage'), bElec = $('bElec'), bGas = $('bGas'), bPhone = $('bPhone'), bSave = $('bSave'), rowPhone = $('rowPhone');
+    var bElecKwh = $('bElecKwh'), bGasM3 = $('bGasM3');
+    var DEFAULTS = { rent: '500,000', manage: '143,000', elec: '82,000', gas: '84,000', season: 'winter', kwh: '', phone: '' };
+    var calcDone = false;
+
+    function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
+    function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+    function won(n) { return fmt(n) + '원'; }
+    function num(v, max) { var d = digits(v); if (!d) return 0; return Math.min(parseInt(d, 10), max || 999999999); }
+    function man(n) { return (n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 }); }
+    function trackCalc() {
+      if (calcDone) return;
+      calcDone = true;
+      if (window.hhTrack) window.hhTrack('calc-fixed-done', '고정비·난방비 진단 완료');
+    }
+    function addBadge(name, msg, tag, warn) {
+      var row = document.createElement('div');
+      row.className = 'badge-row ' + (warn ? 'warn' : 'ok');
+      var n = document.createElement('span'); n.className = 'b-name'; n.textContent = name;
+      var m = document.createElement('span'); m.className = 'b-msg'; m.textContent = msg;
+      var t = document.createElement('span'); t.className = 'b-tag'; t.textContent = tag;
+      row.appendChild(n); row.appendChild(m); row.appendChild(t);
+      badgeList.appendChild(row);
+    }
+
+    function compute() {
+      var rent = num(rentEl.value, 99999999);
+      var manage = num(manageEl.value, 99999999);
+      var elec = num(elecEl.value, 99999999);
+      var gas = num(gasEl.value, 99999999);
+      var kwhIn = num(kwhEl.value, 9999);
+      var phone = num(phoneEl.value, 99999999);
+      var season = seasonEl.value || 'winter';
+      var total = rent + manage + elec + gas + phone;
+
+      badgeList.innerHTML = '';
+      if (total === 0) {
+        verdictEl.textContent = '입력 대기'; verdictEl.className = 'verdict off';
+        mainNum.textContent = '—';
+        mainSub.textContent = '네 칸에 숫자를 넣으면 바로 진단해요.';
+        bRent.textContent = bManage.textContent = bElec.textContent = bGas.textContent = bSave.textContent = '—';
+        bElecKwh.textContent = ''; bGasM3.textContent = '';
+        rowPhone.hidden = true;
+        return;
+      }
+
+      var warnCount = 0;
+      var savings = 0;
+      var savingParts = [];
+
+      mainNum.textContent = fmt(total);
+      var sub = '연 ' + won(total * 12);
+      if (rent > 0) sub += ' · 월세의 ' + (total / rent).toFixed(2) + '배';
+      mainSub.textContent = sub;
+
+      bRent.textContent = won(rent);
+      bManage.textContent = won(manage) + (rent > 0 ? ' (월세의 ' + (manage / rent * 100).toFixed(1) + '%)' : '');
+      bElec.textContent = won(elec);
+      bGas.textContent = won(gas);
+      rowPhone.hidden = !(phone > 0);
+      bPhone.textContent = won(phone);
+
+      // 1) 월세
+      if (rent > 0) {
+        var rRatio = rent / BENCH.rentMedian;
+        if (rent > BENCH.rentMedian * 1.25) {
+          warnCount++;
+          addBadge('월세', '서울 원룸 중앙값 48만 원의 ' + rRatio.toFixed(2) + '배예요. 이사·재계약 때 총액(월세+관리비)으로 비교해 보세요.', '높음', true);
+        } else {
+          addBadge('월세', '서울 원룸 중앙값 48만 원의 ' + rRatio.toFixed(2) + '배예요.', '기준 이하', false);
+        }
+        var rc = rentCreditMonthly(rent);
+        if (rc > 0) {
+          savings += rc;
+          savingParts.push('월세 세액공제 월 ' + won(rc));
+          addBadge('세액공제', '조건 충족 시 월세 세액공제(15% 보수)를 월로 나누면 약 ' + won(rc) + '이에요.', '여지', false);
+        }
+      }
+
+      // 2) 관리비
+      if (manage > 0) {
+        var mRatio = rent > 0 ? manage / rent : 0;
+        if (mRatio >= BENCH.manageRatio) {
+          warnCount++;
+          addBadge('관리비', '월세의 ' + (mRatio * 100).toFixed(1) + '%로 30% 기준을 넘어요. 고지서 내역서를 받아 항목별로 확인해 보세요.', '점검', true);
+        } else {
+          addBadge('관리비', (rent > 0 ? '월세의 ' + (mRatio * 100).toFixed(1) + '%로 30% 기준 이하예요.' : '월세를 입력하면 월세 대비 비율을 계산해요.'), '양호', false);
+        }
+      }
+
+      // 3) 전기
+      var kwh = 0, kwhEst = false, billUsed = elec;
+      if (kwhIn > 0) { kwh = kwhIn; }
+      else if (elec > 0) {
+        var inv = electricityFromBill(elec);
+        if (inv) { kwh = inv.kwh; kwhEst = true; billUsed = inv.total; }
+      }
+      if (kwh > 0) {
+        var e = electricity(kwh);
+        bElecKwh.textContent = '≈ ' + fmt(kwh) + 'kWh' + (kwhEst ? ' 역산' : '');
+        if (kwh > BENCH.elecTier2) {
+          warnCount++;
+          var to400 = Math.max(0, billUsed - electricity(400).total);
+          if (to400 > 0) { savings += to400; savingParts.push('전기 ' + won(to400)); }
+          addBadge('전기', '약 ' + fmt(kwh) + 'kWh(1인 가구 평균 194kWh의 ' + (kwh / BENCH.elecAvg).toFixed(1) + '배). 400kWh를 넘어 3구간(기본요금 7,300원)이에요.' + (to400 > 0 ? ' 400kWh까지 줄이면 월 약 ' + won(to400) + ' 절약.' : ''), '3구간', true);
+        } else if (kwh > BENCH.elecAvg) {
+          var to200 = Math.max(0, billUsed - electricity(200).total);
+          if (to200 > 0) { savings += to200; savingParts.push('전기 ' + won(to200)); }
+          addBadge('전기', '약 ' + fmt(kwh) + 'kWh로 1인 가구 평균(194kWh)의 ' + (kwh / BENCH.elecAvg).toFixed(1) + '배예요. ' + (kwh > 200 ? '2구간(200~400kWh)이에요.' : '') + (to200 > 0 ? ' 200kWh 이하 1구간까지 줄이면 월 약 ' + won(to200) + ' 절약.' : ''), kwh > 200 ? '평균 초과' : '평균 이상', kwh > 300);
+        } else {
+          addBadge('전기', '약 ' + fmt(kwh) + 'kWh로 1인 가구 평균(194kWh) 이하 · 1구간(200kWh 이하)이에요.', '양호', false);
+        }
+      }
+
+      // 4) 가스
+      if (gas > 0) {
+        var gi = gasFromBill(gas);
+        var m3 = gi ? gi.m3 : 0;
+        if (m3 > 0) bGasM3.textContent = '≈ ' + m3.toFixed(1) + '㎥ 역산';
+        var gasSave = Math.round(gas * 0.07);
+        savings += gasSave; savingParts.push('보일러 1℃ ' + won(gasSave));
+        var th = season === 'winter' ? BENCH.gasWinter : (season === 'summer' ? BENCH.gasSummer : BENCH.gasMid);
+        if (m3 > th) {
+          warnCount++;
+          addBadge('가스', '약 ' + m3.toFixed(1) + '㎥' + (season === 'winter' ? '로 서울 전체 가구 1월 평균(약 120㎥)을 넘어요' : '로 참고 구간(' + th + '㎥)을 넘어요') + '. 보일러 1℃ 낮추면 약 7%(' + won(gasSave) + ') 절약 여지가 있어요.', '높음', true);
+        } else {
+          addBadge('가스', '약 ' + m3.toFixed(1) + '㎥로 참고 구간(' + th + '㎥) 이하예요. 보일러 1℃ 낮추면 약 ' + won(gasSave) + ' 절약 여지.', '참고 구간 이하', false);
+        }
+      }
+
+      // 5) 통신비 (선택)
+      if (phone > 0) {
+        var diffP = phone - BENCH.phoneAvg;
+        if (diffP > 0) {
+          warnCount++;
+          addBadge('통신비', '1인 가구 평균(월 53,966원)보다 ' + won(diffP) + ' 높아요. 알뜰폰 절감 계산기로 연간 차이를 비교해 보세요.', '평균 초과', true);
+        } else {
+          addBadge('통신비', '1인 가구 평균(월 53,966원)보다 ' + won(-diffP) + ' 낮아요.', '양호', false);
+        }
+      }
+
+      bSave.textContent = won(savings) + '/월';
+      if (savingParts.length) {
+        verdictEl.textContent = warnCount > 0 ? '점검 항목 ' + warnCount + '개' : '양호';
+        verdictEl.className = 'verdict' + (warnCount > 0 ? '' : ' off');
+      } else {
+        verdictEl.textContent = '양호'; verdictEl.className = 'verdict off';
+      }
+      trackCalc();
+    }
+
+    function bindFormat(input, maxLen) {
+      input.addEventListener('input', function () {
+        var d = digits(this.value);
+        if (d.length > (maxLen || 8)) d = d.slice(0, maxLen || 8);
+        this.value = d ? parseInt(d, 10).toLocaleString('ko-KR') : '';
+        compute();
+      });
+    }
+    [rentEl, manageEl, elecEl, gasEl, phoneEl].forEach(function (el) { bindFormat(el, 8); });
+    kwhEl.addEventListener('input', function () { var d = digits(this.value).slice(0, 4); this.value = d; compute(); });
+    seasonEl.addEventListener('change', compute);
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      ['rent', 'manage', 'elec', 'gas'].forEach(function (k) {
+        var v = t.getAttribute('data-' + k);
+        if (v) {
+          var el = (k === 'rent') ? rentEl : (k === 'manage' ? manageEl : (k === 'elec' ? elecEl : gasEl));
+          el.value = parseInt(v, 10).toLocaleString('ko-KR');
+          compute();
+        }
+      });
+    });
+
+    $('reset').addEventListener('click', function () {
+      rentEl.value = DEFAULTS.rent; manageEl.value = DEFAULTS.manage; elecEl.value = DEFAULTS.elec; gasEl.value = DEFAULTS.gas;
+      seasonEl.value = DEFAULTS.season; kwhEl.value = DEFAULTS.kwh; phoneEl.value = DEFAULTS.phone;
+      compute();
+    });
+
+    compute();
+  })();
+  </script>
+</body>
+</html>

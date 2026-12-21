@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /tools/
 
 # 네이버(Yeti)·구글·다음 모두 허용
 Sitemap: https://fa0509-kor.github.io/haruhankhan-showcase/sitemap.xml

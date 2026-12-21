@@ -364,6 +364,24 @@
     .hero-diag { margin-top: 14px; font-size: 13.5px; font-weight: 700; line-height: 1.6; }
     .hero-diag a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
     .hero-diag a:hover { color: var(--coral-deep); }
+    .hero-tools { margin-top: 10px; font-size: 13.5px; font-weight: 700; line-height: 1.6; }
+    .hero-tools a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .hero-tools a:hover { color: var(--coral-deep); }
+
+    /* ---------- 무료 계산기 3종 (v2.0, 2026-12-21) ---------- */
+    .tools-sec { padding-top: clamp(22px, 3.2vw, 38px); }
+    .tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+    .tool-link { display: flex; flex-direction: column; padding: 18px 18px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .tool-link:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 20px 40px -28px rgba(20, 40, 30, 0.4); }
+    .tool-link .tl-no { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--coral); }
+    .tool-link b { display: block; margin-top: 6px; font-size: 16px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; }
+    .tool-link p { margin-top: 6px; font-size: 13px; line-height: 1.68; color: var(--ink-2); }
+    .tool-link .tl-go { margin-top: auto; padding-top: 12px; font-size: 12.5px; font-weight: 800; color: var(--forest-deep); }
+    .tool-link:hover .tl-go { color: var(--coral-deep); }
+    .tools-all { margin-top: 14px; font-size: 13px; font-weight: 700; }
+    .tools-all a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+    .tools-all a:hover { color: var(--coral-deep); }
+    @media (max-width: 960px) { .tools-grid { grid-template-columns: minmax(0, 1fr); } }
     .diag-intro { max-width: 760px; }
     .diag-panel {
       display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -950,6 +968,7 @@
               <a class="btn btn-ghost" href="#notion-os">대표 상품 2종 보기</a>
             </div>
             <p class="hero-diag"><a href="#free">로그인 없이 웹에서 바로 — 무료 12항목 점검표 체크 <span aria-hidden="true">→</span></a></p>
+            <p class="hero-tools"><a href="tools/">숫자만 넣으면 바로 — 무료 자취 계산기 3종 (월세 세액공제·고정비·알뜰폰) <span aria-hidden="true">→</span></a></p>
             <p class="hero-season"><a href="#season-pack"><span class="hs-tag">2027 연말정산·월세 세액공제</span> 실전 점검 팩 <b>9,900원</b><span class="hs-member">멤버 4,950원</span><span aria-hidden="true">→</span></a></p>
             <p class="hero-meta"><span>A4 1장 PDF · 12항목 · 0원</span><span>모든 상품 화면은 실제 구동 스크린샷</span><span>2026년 12월 요금표 기준</span></p>
           </div>
@@ -1136,6 +1155,38 @@
         <noscript>
           <p class="diag-noscript">30초 고정비 진단기는 자바스크립트가 켜져 있어야 계산됩니다. 대신 <a class="link-underline" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">무료 3분 점검표 0원</a>으로 같은 항목을 직접 점검해 보세요.</p>
         </noscript>
+      </div>
+    </section>
+
+    <!-- ========== 2-2. 무료 계산기 3종 (v2.0, 2026-12-21) ========== -->
+    <section class="sec tools-sec" id="tools" aria-labelledby="toolsTitle">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">FREE CALCULATORS · 무료 계산기 3종</p>
+          <h2 class="sec-title" id="toolsTitle">숫자만 넣으면 답이 나오는<br>무료 계산기 3종</h2>
+          <p class="sec-desc">30초 진단기에서 한 칸 더 들어간 계산 도구예요. 로그인 없이 브라우저에서 바로 계산하고, 2027년 세법·2026년 12월 요금표 기준을 각 페이지에 적어 두었어요.</p>
+        </div>
+        <div class="tools-grid reveal d1">
+          <a class="tool-link" href="tools/rent-tax-credit.html">
+            <span class="tl-no">01 · 연말정산</span>
+            <b>2027 월세 세액공제 환급액 계산기</b>
+            <p>총급여·월세·납입 개월 수로 예상 세액공제액을 계산하고 2027년 개정(한도 1,400만 원·청년 17%)과 비교해요.</p>
+            <span class="tl-go" aria-hidden="true">계산해 보기 →</span>
+          </a>
+          <a class="tool-link" href="tools/living-cost-check.html">
+            <span class="tl-no">02 · 고정비·난방비</span>
+            <b>서울 자취 난방비·고정비 진단 계산기</b>
+            <p>월세·관리비·전기·가스를 서울 원룸 기준과 비교해 과다 항목과 절감 여지를 찾아요.</p>
+            <span class="tl-go" aria-hidden="true">진단해 보기 →</span>
+          </a>
+          <a class="tool-link" href="tools/mvno-savings.html">
+            <span class="tl-no">03 · 통신비 절감</span>
+            <b>알뜰폰 통신비 절감 계산기</b>
+            <p>현재 통신비와 데이터 사용량으로 알뜰폰 전환 시 연간 절약액을 계산해요.</p>
+            <span class="tl-go" aria-hidden="true">계산해 보기 →</span>
+          </a>
+        </div>
+        <p class="tools-all reveal"><a href="tools/">무료 계산기 3종 한눈에 보기 →</a></p>
       </div>
     </section>
 
@@ -1765,6 +1816,7 @@
         </div>
         <div>
           <p>화면 속 금액은 상품 예시입니다. 계산 결과와 요금 기준은 2026년 12월 공식 요금표·고지서를 바탕으로 한 추정치이며, 실제 청구액은 검침·계약 조건·세법 개정에 따라 달라질 수 있습니다. 상품 가격은 판매처 정책에 따라 달라질 수 있습니다.</p>
+          <p style="margin-top: 10px;"><a class="foot-top" href="tools/">무료 자취 계산기 3종</a> · <a class="foot-top" href="tools/rent-tax-credit.html">월세 세액공제 계산기</a> · <a class="foot-top" href="tools/living-cost-check.html">고정비·난방비 진단</a> · <a class="foot-top" href="tools/mvno-savings.html">알뜰폰 절감 계산기</a></p>
           <p style="margin-top: 10px;" class="copy">© 2026 하루한칸랩 · <a class="foot-top" href="#top">맨 위로 ↑</a></p>
         </div>
       </div>
@@ -2277,7 +2329,7 @@
         [/^https?:\/\/link\.gmarket\.co\.kr\//, 'affiliate-gmarket', '제휴 · G마켓 큐레이터'],
         [/^https?:\/\/ozip\.me\//, 'affiliate-ohou', '제휴 · 오늘의집 큐레이터']
       ];
-      var ANCHORS = ['diagnosis', 'picks', 'free', 'notion-os', 'bible', 'season-pack', 'compare', 'faq', 'buy'];
+      var ANCHORS = ['diagnosis', 'picks', 'tools', 'free', 'notion-os', 'bible', 'season-pack', 'compare', 'faq', 'buy'];
 
       document.addEventListener('click', function (e) {
         var node = e.target;
@@ -2297,7 +2349,11 @@
         }
         var url = node.href || '';
         if (!/^https?:/i.test(url)) return;
-        if (url.indexOf('fa0509-kor.github.io/haruhankhan-showcase') !== -1) return;
+        if (url.indexOf('fa0509-kor.github.io/haruhankhan-showcase') !== -1) {
+          var tm = url.match(/\/tools\/((?:[a-z0-9-]+)?\.?html)?/i);
+          if (tm) track('tool-open-' + ((tm[1] || '').replace(/\.html$/, '') || 'hub'), '무료 계산기 열기 · ' + ((tm[1] || '').replace(/\.html$/, '') || 'hub'));
+          return;
+        }
         for (var i = 0; i < EXTERNAL.length; i++) {
           if (EXTERNAL[i][0].test(url)) {
             var name = EXTERNAL[i][1];
