@@ -274,7 +274,7 @@
                 <li><span>전기요금 <small id="bElecKwh" style="font-weight:600;color:rgba(241,234,223,.7)"></small></span><b id="bElec">—</b></li>
                 <li><span>가스요금 <small id="bGasM3" style="font-weight:600;color:rgba(241,234,223,.7)"></small></span><b id="bGas">—</b></li>
                 <li id="rowPhone" hidden><span>통신비</span><b id="bPhone">—</b></li>
-                <li class="total"><span>참고 절감 여지 (월)</span><b id="bSave">—</b></li>
+                <li class="total"><span>최대 참고 절감 여지 (월)</span><b id="bSave">—</b></li>
               </ul>
               <p class="result-note" id="resultNote">전기요금은 2026년 12월 주택용(저압) 요금표로 계산·역산한 추정이고, 가스요금은 서울도시가스 주택용 요금표(2026년 12월)로 사용량을 역산한 추정이에요. 실제 고지서는 계량기·검침일·계절에 따라 달라질 수 있어요. 절감 여지는 공개 기준에 따른 참고용 추정입니다.</p>
             </div>
@@ -326,7 +326,7 @@
           <li><strong>관리비</strong> — 관리비 ÷ 월세가 <strong>30%</strong>를 넘으면 내역 점검 대상이에요. 실측 143,000원 ÷ 500,000원 = 28.6%.</li>
           <li><strong>전기</strong> — 1인 가구 월평균 전력 사용량 <strong>약 194.3kWh</strong>(2019~2024년 가계동향조사 마이크로데이터 분석 연구, 대한전기학회 논문 2026). 200kWh 이하가 1구간, 400kWh 초과가 3구간이에요.</li>
           <li><strong>가스</strong> — 1인 가구만 따로 집계한 공식 평균은 없어요. 겨울에는 2025년 1월 수도권 주택용 도시가스 가구당 평균 <strong>약 120㎥</strong>(산업통상자원부 설명자료, 전체 가구 기준)을 참고 구간으로 써요. 봄·가을 40㎥, 여름 20㎥는 이 계산기의 참고 구간이에요.</li>
-          <li><strong>참고 절감 여지</strong> — 월세 세액공제 월 환산(15% 보수 가정, 한도 연 1,000만 원) + 전기 누진 구간 조정 + 보일러 1℃(가스요금의 7%)를 더한 값이에요.</li>
+          <li><strong>참고 절감 여지</strong> — 월세 세액공제 월 환산(15% 보수 가정, 한도 연 1,000만 원) + 전기 누진 구간 조정(400kWh 초과면 400까지, 200~400kWh면 200까지 줄였을 때) + 보일러 1℃(가스요금의 7%)를 더한 <strong>최대 참고 여지</strong>예요.</li>
         </ul>
 
         <h3>주택용(저압) 전기요금표로 계산한 예시</h3>
@@ -611,7 +611,8 @@
         } else if (kwh > BENCH.elecAvg) {
           var to200 = Math.max(0, billUsed - electricity(200).total);
           if (to200 > 0) { savings += to200; savingParts.push('전기 ' + won(to200)); }
-          addBadge('전기', '약 ' + fmt(kwh) + 'kWh로 1인 가구 평균(194kWh)의 ' + (kwh / BENCH.elecAvg).toFixed(1) + '배예요. ' + (kwh > 200 ? '2구간(200~400kWh)이에요.' : '') + (to200 > 0 ? ' 200kWh 이하 1구간까지 줄이면 월 약 ' + won(to200) + ' 절약.' : ''), kwh > 200 ? '평균 초과' : '평균 이상', kwh > 300);
+          if (kwh > 300) warnCount++;
+          addBadge('전기', '약 ' + fmt(kwh) + 'kWh로 1인 가구 평균(194kWh)의 ' + (kwh / BENCH.elecAvg).toFixed(1) + '배예요. ' + (kwh > 200 ? '2구간(200~400kWh)이에요.' : '') + (to200 > 0 ? ' 200kWh 이하 1구간까지 줄이면 최대 월 약 ' + won(to200) + ' 절약.' : ''), kwh > 200 ? '평균 초과' : '평균 이상', kwh > 300);
         } else {
           addBadge('전기', '약 ' + fmt(kwh) + 'kWh로 1인 가구 평균(194kWh) 이하 · 1구간(200kWh 이하)이에요.', '양호', false);
         }

@@ -568,7 +568,7 @@
       markVerdict('대상 · 공제율 ' + ratePct + '%', false);
       mainNum.textContent = fmt(c26.amount);
       var sub = '월세 ' + won(c26.base) + ' × ' + ratePct + '%';
-      if (c26.capped) sub += ' · 한도 1,000만 원 적용(초과분 ' + won(rentYear - LIMIT_2026) + '원 제외)';
+      if (c26.capped) sub += ' · 한도 1,000만 원 적용(초과분 ' + won(rentYear - LIMIT_2026) + ' 제외)';
       mainSub.textContent = sub;
 
       var isYoung = (age !== null && age >= 15 && age <= 34);
