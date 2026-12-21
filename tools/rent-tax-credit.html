@@ -22,7 +22,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312503a'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="tools.css?v=20261221">
   <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
   <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
@@ -430,7 +430,7 @@
     </div>
   </footer>
 
-  <script src="tools.js"></script>
+  <script src="tools.js?v=20261221"></script>
   <script>
   // >>> CORE-START (계산 로직: 검산 테스트가 이 구간을 그대로 실행합니다)
   var LIMIT_2026 = 10000000;   // 2026년 귀속(2027년 1~2월 연말정산) 공제대상 월세 한도
@@ -575,7 +575,7 @@
       var diff = c27.amount - c26.amount;
       var altRate = Math.round(c27.rate * 100);
       var alt = '<b>2027년 1월 1일 이후 낸 월세부터 보면 ' + won(c27.amount) + '</b>' + (diff > 0 ? ' (+' + won(diff) + ')' : ' (차이 없음)') +
-        '<br>한도 1,400만 원 · 공제율 ' + altRate + '%' + (isYoung && pay > PAY_PREF ? ' (청년 17% 적용)' : '') + ' 기준';
+        '<br>한도 1,400만 원 · 공제율 ' + altRate + '%' + (isYoung && pay > PAY_PREF ? ' (청년 적용)' : '') + ' 기준';
       altBox.innerHTML = alt;
       altBox.hidden = false;
 
