@@ -22,7 +22,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312503a'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="tools.css?v=20261221">
+  <link rel="stylesheet" href="tools.css?v=20261223">
   <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
   <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
@@ -46,7 +46,7 @@
         "price": "0",
         "priceCurrency": "KRW"
       },
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-23",
       "publisher": {
         "@type": "Organization",
         "name": "하루한칸랩"
@@ -282,6 +282,13 @@
               <p class="result-note" id="resultNote">입력한 숫자와 공개된 세법 기준으로 계산한 참고용 금액이에요. 산출세액이 공제액보다 적으면 그만큼만 반영되고, 남는 금액은 환급되지 않아요. 최종 금액은 회사 연말정산과 국세청 심사로 정해져요.</p>
             </div>
 
+            <aside class="result-bridge" aria-label="다음에 해 볼 것">
+              <span class="rb-lead">이 환급액을 매달 자동으로 챙기고 싶다면</span>
+              <a href="https://kmong.com/gig/914604" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-rent-kmong" data-track-title="월세 계산기 · 크몽 자취 관리비 자동계산기 9,000원">크몽 · 자취 관리비·공과금 노션 자동계산기 <b>9,000원</b> <span aria-hidden="true">→</span></a>
+              <span class="rb-sep" aria-hidden="true">·</span>
+              <a href="../index.html#free" data-track="cta-bridge-rent-free" data-track-title="월세 계산기 · 무료 12항목 점검표">무료 12항목 점검표 <b>0원</b> <span aria-hidden="true">→</span></a>
+            </aside>
+
             <aside class="cta-card" aria-label="다음 단계">
               <p class="cta-tag">더 챙기고 싶다면</p>
               <h2>2027 연말정산·월세 세액공제<br>실전 점검 팩</h2>
@@ -430,7 +437,7 @@
     </div>
   </footer>
 
-  <script src="tools.js?v=20261221"></script>
+  <script src="tools.js?v=20261223"></script>
   <script>
   // >>> CORE-START (계산 로직: 검산 테스트가 이 구간을 그대로 실행합니다)
   var LIMIT_2026 = 10000000;   // 2026년 귀속(2027년 1~2월 연말정산) 공제대상 월세 한도
