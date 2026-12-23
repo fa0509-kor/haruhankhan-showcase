@@ -318,6 +318,7 @@ table.data tr:last-child td { border-bottom: 0; }
   .field-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .related-grid { grid-template-columns: minmax(0, 1fr); }
   .cta-btns .btn { flex: 1 1 100%; }
+  .result-bridge .rb-sep { display: none; }
   .badge-row { grid-template-columns: 62px minmax(0, 1fr); }
   .badge-row .b-tag { grid-column: 1 / -1; justify-self: start; }
   .seg { grid-template-columns: minmax(0, 1fr); }
