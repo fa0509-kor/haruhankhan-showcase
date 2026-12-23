@@ -336,6 +336,13 @@
     .buy-item .spec { margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
     .buy-item .actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 18px; }
     .buy-item .btn { width: 100%; justify-content: space-between; }
+    .freebie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 16px; padding: 20px 22px; background: var(--forest-soft); border: 1px solid rgba(18, 80, 58, 0.18); border-radius: 20px; }
+    .freebie-copy { min-width: 0; flex: 1 1 420px; }
+    .freebie .tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--forest); }
+    .freebie h3 { margin-top: 6px; font-size: 17px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
+    .freebie p { margin-top: 6px; max-width: 620px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+    .freebie-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .freebie-actions .link-underline { color: var(--forest); }
     .kmong-box { margin-top: 18px; padding: 24px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
     .kmong-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
     .kmong-head h3 { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; }
@@ -651,7 +658,7 @@
       "@type": "ItemList",
       "@id": "https://fa0509-kor.github.io/haruhankhan-showcase/#products",
       "name": "하루한칸랩 디지털 상품",
-      "numberOfItems": 6,
+      "numberOfItems": 7,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -845,6 +852,32 @@
                 "priceCurrency": "KRW",
                 "availability": "https://schema.org/InStock",
                 "url": "https://kmong.com/gig/914604",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "하루한칸랩"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Product",
+            "name": "꼬망 무료 맛보기 스티커 5종",
+            "description": "아기 오리 '꼬망' 투명 PNG 스티커 5컷(740×640) 무료 체험판. 카톡·다이어리·노션에 붙여 쓰는 0원 맛보기, 전체 24종 스티커 팩은 3,900원.",
+            "brand": {
+              "@type": "Brand",
+              "name": "하루한칸랩"
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "KRW",
+                "availability": "https://schema.org/InStock",
+                "url": "https://ctee.kr/item/store/136114",
                 "seller": {
                   "@type": "Organization",
                   "name": "하루한칸랩"
@@ -1796,6 +1829,18 @@
           </article>
         </div>
 
+        <div class="freebie reveal">
+          <div class="freebie-copy">
+            <span class="tag">FREE · 0원 맛보기</span>
+            <h3>꼬망 무료 맛보기 스티커 5종</h3>
+            <p>아기 오리 '꼬망'이 하루의 순간을 대신 말해 주는 투명 PNG 스티커 5컷(740×640)이에요. 카톡·라인 대화, 다이어리, 노션 페이지에 붙여 써 보세요. 맛보기 5컷은 0원, 전체 24종 스티커 팩은 3,900원이에요.</p>
+          </div>
+          <div class="freebie-actions">
+            <a class="btn btn-forest btn-sm" href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener noreferrer">꼬망 무료 맛보기 0원으로 받기 <span aria-hidden="true">→</span></a>
+            <a class="link-underline" href="https://ctee.kr/item/store/133160" target="_blank" rel="noopener noreferrer">전체 24종 스티커 팩 · 3,900원 보기</a>
+          </div>
+        </div>
+
         <p class="buy-note buy-member">크티 멤버십(월 3,900원)에 가입하면 유료 상품이 <b>50% 멤버특가</b>로 바뀝니다 — 노션 OS·실측 바이블 6,450원, AI 플레이북 7,450원, 연말정산 점검 팩 4,950원. <a href="https://ctee.kr/place/haruhankhan/membership" target="_blank" rel="noopener noreferrer">멤버십 보기 →</a></p>
 
         <div class="kmong-box reveal">
@@ -2351,6 +2396,8 @@
         [/^https?:\/\/ctee\.kr\/item\/store\/124966/, 'cta-free-checklist-ctee', '무료 점검표 0원 · 크티'],
         [/^https?:\/\/webudding\.com\/store\/product\/detail\/36243/, 'cta-free-checklist-webudding', '무료 점검표 0원 · 위버딩'],
         [/^https?:\/\/haruhankhan\.gumroad\.com\/l\/free-home-cost-checklist/, 'cta-free-checklist-gumroad', '무료 점검표 0원 · Gumroad'],
+        [/^https?:\/\/ctee\.kr\/item\/store\/136114/, 'cta-kkomang-minipack-ctee', '꼬망 무료 맛보기 스티커 5종 · 크티'],
+        [/^https?:\/\/ctee\.kr\/item\/store\/133160/, 'cta-kkomang-full-ctee', '꼬망 스티커 24종 · 크티'],
         [/^https?:\/\/ctee\.kr\/item\/store\/127526/, 'cta-season-pack-ctee', '2027 연말정산·월세 점검 팩 · 크티'],
         [/^https?:\/\/webudding\.com\/store\/product\/detail\/36331/, 'cta-season-pack-webudding', '2027 연말정산·월세 점검 팩 · 위버딩'],
         [/^https?:\/\/ctee\.kr\/place\/haruhankhan\/membership/, 'cta-membership-ctee', '크티 멤버십 월 3,900원'],
