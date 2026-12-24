@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 연말정산 체크카드·월세·현금영수증 간이 진단기 | 하루한칸랩</title>
+  <meta name="description" content="연 총급여와 신용카드·체크카드·현금영수증 사용액, 연간 월세를 넣으면 2027년 연말정산(2026년 귀속)의 총급여 25% 기준선 돌파 여부와 신용→체크 전환 팁, 월세 세액공제 간이 예상 환급액을 바로 계산해요. 카드 소득공제 한도 300만 원(총급여 7,000만 원 이하), 월세 한도 1,000만 원·공제율 17%·15%.">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="canonical" href="https://fa0509-kor.github.io/haruhankhan-showcase/tools/year-end-tax-check.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="하루한칸랩">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2027 연말정산 체크카드·월세·현금영수증 간이 진단기 | 하루한칸랩">
+  <meta property="og:description" content="총급여 25% 기준선 돌파 여부, 신용→체크 전환 팁, 월세 세액공제 간이 예상 환급액을 30초 만에 확인하세요.">
+  <meta property="og:url" content="https://fa0509-kor.github.io/haruhankhan-showcase/tools/year-end-tax-check.html">
+  <meta property="og:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-hero.png">
+  <meta property="og:image:alt" content="하루한칸랩 2027 연말정산 카드·월세 간이 진단기 화면">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 연말정산 체크카드·월세·현금영수증 간이 진단기 | 하루한칸랩">
+  <meta name="twitter:description" content="총급여 25% 기준선, 신용→체크 전환 팁, 월세 세액공제 간이 환급액을 바로 계산해요.">
+  <meta name="twitter:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-hero.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312503a'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="tools.css?v=20261225a">
+  <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
+  <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script type="application/ld+json" id="tax-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/year-end-tax-check.html#app",
+      "name": "2027 연말정산 체크카드·월세·현금영수증 간이 진단기",
+      "url": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/year-end-tax-check.html",
+      "description": "연 총급여, 신용카드·체크카드·현금영수증 연간 사용액, 연간 월세 총액, 무주택 세대주 여부를 입력해 2026년 귀속(2027년 1~2월 연말정산)의 총급여 25% 기준선 돌파 여부, 신용→체크 전환 팁, 월세 세액공제 간이 예상 환급액을 계산하는 무료 도구.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "dateModified": "2026-12-25",
+      "publisher": {
+        "@type": "Organization",
+        "name": "하루한칸랩"
+      },
+      "isPartOf": {
+        "@id": "https://fa0509-kor.github.io/haruhankhan-showcase/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "하루한칸랩 쇼케이스",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료 계산기 4종",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2027 연말정산 카드·월세 간이 진단기",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/year-end-tax-check.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "총급여 25% 기준선이 뭐예요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "신용카드 등 사용금액 소득공제는 한 해 카드·현금영수증 사용액 합계가 총급여의 25%(최저사용금액)를 넘어야 그 초과분부터 공제돼요. 예를 들어 총급여 3,600만 원이면 기준선은 900만 원이고, 넘는 금액에만 신용카드 15%, 체크카드·현금영수증 30%가 붙어요. 기준선을 못 넘으면 소득공제는 0원이에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "왜 신용카드보다 체크카드·현금영수증이 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공제율이 신용카드 15%, 체크카드·현금영수증 30%로 두 배 차이예요. 기준선(총급여 25%)을 채울 때는 신용카드를 쓰고, 그 뒤 생활비는 체크카드·현금영수증으로 쓰는 게 공제액이 커요. 이미 쓴 금액 중에서는 총급여 25%를 넘는 신용카드 사용분을 체크카드로 옮길수록 공제가 늘어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카드 소득공제 한도는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기본 한도는 총급여 7,000만 원 이하 300만 원, 7,000만 원 초과 250만 원이에요(2026년 귀속). 2026년 귀속부터 부양자녀가 1명이면 350만·275만 원, 2명 이상이면 400만·300만 원으로 늘어요. 전통시장·대중교통·도서·공연 등 사용분에는 별도 추가한도(연 300만 원, 7,000만 원 초과는 200만 원)가 있어요. 이 진단기는 추가공제와 자녀 한도 상향을 뺀 기본 한도만 반영했어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 세액공제는 얼마나 돌려받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 귀속(2027년 1~2월 연말정산) 기준으로 총급여 5,500만 원 이하 17%, 5,500만 원 초과~8,000만 원 이하 15%이고, 공제대상 월세는 연 1,000만 원까지예요. 최대 170만 원(17%)·150만 원(15%)이에요. 2027년 1월 1일 이후 지급한 월세부터는 한도가 1,400만 원으로 늘고 청년(만 15~34세)은 17%가 적용돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 세액공제를 받은 월세를 카드 사용액에 넣어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 세액공제를 받은 월세 금액은 신용카드 등 사용금액 소득공제에서 빼야 해요. 두 제도는 중복 적용되지 않아요. 그리고 현금영수증으로 낸 월세는 월세 세액공제 대상이 아니니, 월세는 계좌이체 등 지급 증빙이 남는 방법으로 내고 카드 사용액에는 넣지 않는 게 좋아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 결과만 믿어도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 공개된 세법·국세청 안내 기준으로 계산한 간이 추정치예요. 실제 환급액은 산출세액과 다른 세액공제·소득공제에 따라 달라지고, 월세 세액공제액이 산출세액보다 크면 산출세액까지만 반영돼요. 최종 금액은 회사 연말정산과 국세청 심사로 정해지니 국세청 연말정산 종합 안내와 홈택스 연말정산 미리보기로 꼭 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="tool-header" id="toolHeader">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="하루한칸랩 쇼케이스로 이동">하루한칸랩<small>HARUHANKHAN LAB</small></a>
+      <nav class="tool-nav" aria-label="무료 계산기">
+        <a href="./" data-track="toolnav-hub">계산기 4종</a>
+        <a href="rent-tax-credit.html" data-track="toolnav-rent">월세 세액공제</a>
+        <a href="year-end-tax-check.html" class="active" aria-current="page">연말정산 진단</a>
+        <a href="living-cost-check.html" data-track="toolnav-fixed">고정비·난방비</a>
+        <a href="mvno-savings.html" data-track="toolnav-mvno">알뜰폰</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== 히어로 ========== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="현재 위치">
+          <a href="../index.html">하루한칸랩</a><span aria-hidden="true">›</span><a href="./">무료 계산기 4종</a><span aria-hidden="true">›</span><span>연말정산 진단</span>
+        </nav>
+        <p class="kicker">무료 계산기 · 2027 연말정산</p>
+        <h1 id="heroTitle">2027 연말정산<br><em>체크카드·월세 간이 진단기</em></h1>
+        <p class="lede">연 총급여와 신용카드·체크카드·현금영수증 사용액, 한 해 낸 월세만 넣어 보세요. <strong>총급여 25% 기준선</strong>을 넘었는지, 신용카드 중 얼마를 체크카드로 옮기면 공제가 늘어나는지, <strong>월세 세액공제</strong>로 얼마를 돌려받는지 30초 만에 간이로 진단해 드려요. 결과는 참고용 추정치이고, 정확한 기준은 국세청 안내를 함께 적어 두었어요.</p>
+        <ul class="trust">
+          <li>가입 없이 바로 계산</li>
+          <li>입력한 숫자는 브라우저 밖으로 나가지 않아요</li>
+          <li>2026년 12월 공고·세법 기준</li>
+          <li>국세청 「연말정산 종합 안내」·조세특례제한법 기준</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 계산기 ========== -->
+    <section class="sec calc-sec" aria-label="연말정산 간이 진단기">
+      <div class="wrap">
+        <div class="calc-grid">
+          <form class="calc-card" id="taxForm" novalidate>
+            <div class="calc-head">
+              <h2>내 조건 넣어 보기</h2>
+              <button type="button" class="calc-reset" id="reset">예시 값으로 되돌리기</button>
+            </div>
+            <p class="calc-hint">예시 값이 채워져 있어요. 내 숫자로 바꾸면 바로 다시 계산돼요.</p>
+
+            <div class="field">
+              <p class="checks-title" id="exTitle">예시로 시작하기</p>
+              <div class="seg" role="radiogroup" aria-labelledby="exTitle">
+                <label>
+                  <input type="radio" name="example" value="worker" checked>
+                  <span>직장인<small>총급여 3,600만 · 월세 100만</small></span>
+                </label>
+                <label>
+                  <input type="radio" name="example" value="student">
+                  <span>대학생·알바<small>총급여 1,500만 · 월세 50만</small></span>
+                </label>
+              </div>
+              <p class="hint">예시를 누르면 아래 숫자가 한 번에 채워져요. 그다음 내 숫자로 바꾸면 돼요.</p>
+            </div>
+
+            <div class="field">
+              <label for="pay">연 총급여 <small>원천징수영수증의 총급여(비과세 제외)</small></label>
+              <div class="unit-input">
+                <input type="text" id="pay" name="pay" inputmode="numeric" autocomplete="off" value="3,600" aria-describedby="payHint">
+                <span class="unit">만 원</span>
+              </div>
+              <div class="chips" role="group" aria-label="총급여 예시">
+                <button type="button" class="chip-btn" data-pay="1500">1,500만</button>
+                <button type="button" class="chip-btn" data-pay="3600">3,600만</button>
+                <button type="button" class="chip-btn" data-pay="5500">5,500만</button>
+                <button type="button" class="chip-btn" data-pay="8000">8,000만</button>
+              </div>
+              <p class="hint" id="payHint">총급여의 25%가 카드 소득공제 기준선이에요. 총급여 3,600만 원이면 900만 원이 기준선이에요.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cardCredit">신용카드 연간 사용액 <small>2026년 1~12월</small></label>
+                <div class="unit-input">
+                  <input type="text" id="cardCredit" name="cardCredit" inputmode="numeric" autocomplete="off" value="1,200">
+                  <span class="unit">만 원</span>
+                </div>
+                <div class="chips" role="group" aria-label="신용카드 사용액 예시">
+                  <button type="button" class="chip-btn" data-credit="600">600만</button>
+                  <button type="button" class="chip-btn" data-credit="1200">1,200만</button>
+                  <button type="button" class="chip-btn" data-credit="1800">1,800만</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cardCheck">체크카드·현금영수증 <small>합쳐서 연간</small></label>
+                <div class="unit-input">
+                  <input type="text" id="cardCheck" name="cardCheck" inputmode="numeric" autocomplete="off" value="300">
+                  <span class="unit">만 원</span>
+                </div>
+                <div class="chips" role="group" aria-label="체크카드·현금영수증 사용액 예시">
+                  <button type="button" class="chip-btn" data-check="300">300만</button>
+                  <button type="button" class="chip-btn" data-check="600">600만</button>
+                  <button type="button" class="chip-btn" data-check="900">900만</button>
+                </div>
+              </div>
+            </div>
+            <p class="calc-hint" style="margin-top:8px">월세·관리비는 빼고 카드·현금영수증으로 결제한 생활비만 넣으세요. 월세 세액공제를 받는 월세는 카드 사용액에서 빼야 해요(중복 불가).</p>
+
+            <div class="field">
+              <label for="rent">연간 월세 총액 <small>한 달 월세 × 낸 달 수 · 관리비 제외</small></label>
+              <div class="unit-input">
+                <input type="text" id="rent" name="rent" inputmode="numeric" autocomplete="off" value="1,200" aria-describedby="rentHint">
+                <span class="unit">만 원</span>
+              </div>
+              <div class="chips" role="group" aria-label="연간 월세 예시">
+                <button type="button" class="chip-btn" data-rent="480">월 40만 (480만)</button>
+                <button type="button" class="chip-btn" data-rent="720">월 60만 (720만)</button>
+                <button type="button" class="chip-btn" data-rent="1200">월 100만 (1,200만)</button>
+                <button type="button" class="chip-btn" data-rent="1560">월 130만 (1,560만)</button>
+              </div>
+              <p class="hint" id="rentHint">2026년에 실제로 낸 월세 총액이에요. 예: 월 100만 원 × 12개월 = 1,200만 원. 관리비·공과금은 빼요.</p>
+            </div>
+
+            <div class="field">
+              <p class="checks-title" id="ownerTitle">무주택 세대주 여부 <small>12월 31일 기준</small></p>
+              <div class="seg" role="radiogroup" aria-labelledby="ownerTitle">
+                <label>
+                  <input type="radio" name="owner" id="ownerYes" value="yes" checked>
+                  <span>예<small>무주택 세대주</small></span>
+                </label>
+                <label>
+                  <input type="radio" name="owner" id="ownerNo" value="no">
+                  <span>아니요<small>주택 보유·세대원 등</small></span>
+                </label>
+              </div>
+              <p class="hint">무주택 세대주(세대주가 주택 관련 공제를 받지 않으면 세대원)여야 해요. 전입신고·전용 85㎡ 이하(또는 기준시가 4억 원 이하) 요건도 함께 확인해 주세요.</p>
+            </div>
+          </form>
+
+          <div class="result-col">
+            <div class="result-card" id="resultCard" aria-live="polite">
+              <div class="result-top">
+                <span class="result-kicker">2026년 귀속 · 2027년 1~2월 연말정산</span>
+                <span class="verdict" id="verdict">계산 대기</span>
+              </div>
+              <p class="result-label">월세 세액공제 간이 예상 환급액</p>
+              <p class="result-num"><span id="mainNum">—</span><small>원</small></p>
+              <p class="result-sub" id="mainSub">총급여와 월세를 입력하면 바로 계산돼요.</p>
+              <div class="result-alt" id="altBox" hidden></div>
+              <div class="result-alt" id="tipBox" hidden></div>
+              <ul class="breakdown" aria-label="계산 내역">
+                <li><span>총급여 25% 기준선</span><b id="bLine">—</b></li>
+                <li><span>카드·현금 사용액 합계</span><b id="bUse">—</b></li>
+                <li><span>기준선 초과 사용액</span><b id="bOver">—</b></li>
+                <li><span>카드 소득공제 예상 (한도 적용)</span><b id="bCard">—</b></li>
+                <li><span>카드 소득공제로 줄어드는 세금(추정)</span><b id="bCardTax">—</b></li>
+                <li><span>월세 세액공제 대상 월세 (한도 적용)</span><b id="bRentBase">—</b></li>
+                <li class="total"><span>월세 세액공제 예상 환급액</span><b id="bRentCredit">—</b></li>
+                <li><span>둘을 합친 절세 추정 (지방소득세 포함)</span><b id="bTotal">—</b></li>
+              </ul>
+              <div class="result-empty" id="missingBox" hidden></div>
+              <div class="result-check" id="checkBox" hidden>
+                <p class="rc-title">바로 적용할 체크리스트 3줄</p>
+                <ol id="checklist"></ol>
+              </div>
+              <p class="result-note">입력한 숫자와 국세청 「연말정산 종합 안내」·조세특례제한법 제126조의2·제95조의2 기준으로 계산한 간이 추정치예요. 산출세액이 세액공제액보다 적으면 그만큼만 반영되고, 다른 소득공제·세액공제, 전통시장·대중교통 추가공제, 자녀 한도 상향은 빠져 있어요. 최종 금액은 회사 연말정산과 국세청 심사로 정해져요.</p>
+            </div>
+
+            <aside class="result-bridge" aria-label="다음에 해 볼 것">
+              <span class="rb-lead">연말정산 전에 한 번 더 점검하고 싶다면</span>
+              <a href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-bridge-webudding" data-track-title="연말정산 진단 · 위버딩 점검 팩 10,000원">위버딩 · 실전 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a>
+              <span class="rb-sep" aria-hidden="true">·</span>
+              <a href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-bridge-free" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원">무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a>
+            </aside>
+
+            <aside class="cta-card" aria-label="다음 단계">
+              <p class="cta-tag">더 챙기고 싶다면</p>
+              <h2>2027 연말정산·월세 세액공제<br>실전 점검 팩</h2>
+              <p>A4 4쪽 PDF(30초 환급표·판정표·요건 자가진단 12항목·FAQ)와 환급 계산기 파일을 담았어요. 계산기는 무료이고, 팩은 10,000원이에요.</p>
+              <div class="cta-btns">
+                <a class="btn btn-primary" href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-webudding" data-track-title="연말정산 진단 · 점검 팩 위버딩 10,000원">위버딩 · 10,000원 <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-ghost" href="https://ctee.kr/item/store/127526" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-ctee" data-track-title="연말정산 진단 · 점검 팩 크티 9,900원">크티 · 9,900원 <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-btns">
+                <a class="btn btn-ghost btn-sm" href="https://kmong.com/gig/914604" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-kmong-914604" data-track-title="연말정산 진단 · 크몽 자취 관리비 노션 자동계산기 5,000원~ 오픈가">크몽 · 자취 관리비 노션 자동계산기 5,000원~ 오픈가 <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-ghost btn-sm" href="https://kmong.com/gig/908076" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-kmong-908076" data-track-title="연말정산 진단 · 크몽 원룸 관리비 실측 바이블 10,000원 오픈가">크몽 · 원룸 관리비 실측 바이블 10,000원 오픈가 <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+              <div class="cta-btns">
+                <a class="btn btn-ghost btn-sm" href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-free-ctee" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원 크티">크티 · 꼬망 무료 맛보기 0원 <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-ghost btn-sm" href="https://webudding.com/store/product/detail/36560/" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-free-webudding" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원 위버딩">위버딩 · 꼬망 무료 맛보기 0원 <span class="arrow" aria-hidden="true">→</span></a>
+              </div>
+              <p class="cta-fine">가격·구성은 판매처 페이지에서 확인해 주세요. ‘오픈가’는 선착순 3명 한정 가격으로, 3건 판매 후 정가로 돌아갑니다. 이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 해설 ========== -->
+    <section class="sec sec-tint" aria-labelledby="guideTitle">
+      <div class="wrap prose">
+        <p class="kicker">계산 방법</p>
+        <h2 id="guideTitle" style="margin-top:10px">카드 소득공제·월세 세액공제, 이렇게 계산해요</h2>
+        <p>연말정산에서 카드 사용액은 <strong>소득공제</strong>(과세표준을 깎아 주는 것), 월세는 <strong>세액공제</strong>(내야 할 세금에서 직접 빼 주는 것)로 서로 다르게 작동해요. 이 진단기는 두 가지를 한 화면에서 간이로 계산해요.</p>
+
+        <h3>1. 신용카드 등 사용금액 소득공제</h3>
+        <ol class="steps">
+          <li>기준선(최저사용금액) = 연 총급여 × 25%</li>
+          <li>기준선 초과 사용액 &rarr; 신용카드 15%, 체크카드·현금영수증 30%</li>
+          <li>공제액 한도 = 총급여 7,000만 원 이하 300만 원 · 7,000만 원 초과 250만 원(자녀가 있으면 한도 상향)</li>
+        </ol>
+        <p>기준선은 신용카드 사용액에서 먼저 채워요. 그래서 신용카드 사용액이 총급여 25%를 넘으면 <strong>넘는 금액에만 15%</strong>가 붙고, 체크카드·현금영수증은 <strong>기준선과 상관없이 전액 30%</strong>가 붙어요. 신용카드 사용액이 기준선보다 적으면 기준선을 채우고 남은 체크카드·현금영수증 사용액에만 30%가 붙어요.</p>
+
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>결제수단·사용처</th><th>공제율</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>신용카드</td><td>15%</td><td>이 진단기에 반영</td></tr>
+              <tr><td>체크카드·직불카드·현금영수증</td><td>30%</td><td>이 진단기에 반영</td></tr>
+              <tr><td>전통시장·대중교통</td><td>40%</td><td>별도 추가한도 · 이 진단기 제외</td></tr>
+              <tr><td>도서·공연·영화관람료·수영장·체력단련장</td><td>30%</td><td>총급여 7,000만 원 이하만 · 이 진단기 제외</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-cap">근거: 조세특례제한법 제126조의2, 국세청 「연말정산 종합 안내 — 신용카드 등 사용금액 소득공제」. 전통시장·대중교통·문화체육 사용분은 합산 연 300만 원(총급여 7,000만 원 초과는 200만 원) 추가한도가 따로 있어요.</p>
+
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>총급여 (2026년 귀속)</th><th>기본 한도</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>7,000만 원 이하</td><td>300만 원 (자녀 1명 350만 · 2명 이상 400만 원)</td></tr>
+              <tr><td>7,000만 원 초과</td><td>250만 원 (자녀 1명 275만 · 2명 이상 300만 원)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-cap">2026년 귀속부터 부양자녀 수에 따라 기본 한도가 늘어요(2025.12.23. 조세특례제한법 개정). 이 진단기는 자녀 없는 기본 한도만 반영해요.</p>
+
+        <p>카드 소득공제는 소득공제라서 아끼는 세금은 <strong>내 과세표준 구간의 세율</strong>에 따라 달라져요. 이 진단기는 근로소득공제·본인 기본공제 150만 원·4대보험 근로자 부담(총급여의 9%로 간이 반영)만 빼고 과세표준을 추정해, 카드 소득공제 전후의 산출세액 차이에 지방소득세 10%를 더해 ‘줄어드는 세금’을 계산해요. 실제 부양가족·연금저축·의료비 공제에 따라 달라질 수 있어요.</p>
+
+        <h3>2. 월세 세액공제 (2026년 귀속 · 2027년 1~2월 연말정산)</h3>
+        <ol class="steps">
+          <li>그 해 낸 월세 = 한 달 월세 × 실제 낸 개월 수 (계약서상 월세만, 관리비 제외)</li>
+          <li>공제대상 월세 = 그 해 낸 월세와 한도 연 1,000만 원 중 작은 금액</li>
+          <li>예상 세액공제액 = 공제대상 월세 × 공제율(총급여 5,500만 원 이하 17% · 5,500만~8,000만 원 15%)</li>
+        </ol>
+        <ul class="bullets">
+          <li><strong>사람</strong> — 12월 31일 기준 무주택 세대의 세대주(세대주가 이 공제나 주택 관련 소득공제를 받지 않으면 세대원)</li>
+          <li><strong>소득</strong> — 총급여 8,000만 원 이하(종합소득금액 7,000만 원 이하). 17%는 종합소득금액 4,500만 원 이하일 때예요</li>
+          <li><strong>주택</strong> — 전용 85㎡ 이하 또는 기준시가 4억 원 이하(주거용 오피스텔·고시원 포함, 기숙사 제외)</li>
+          <li><strong>계약·주소</strong> — 임대차계약서 주소로 전입신고와 실제 거주, 계좌이체 등 지급 증빙</li>
+        </ul>
+        <p>2027년 1월 1일 이후 지급하는 월세부터는 한도가 연 1,400만 원으로 늘고 청년(만 15~34세)은 총급여 구간과 무관하게 17%가 적용돼요(2029년 말까지). 두 해를 견줘 보려면 <a class="link-underline" href="rent-tax-credit.html" data-track="tool-tip-rent" data-track-title="연말정산 진단 → 월세 세액공제 계산기">월세 세액공제 환급액 계산기</a>를 쓰세요.</p>
+
+        <h3>예시로 보면</h3>
+        <p>총급여 3,600만 원 · 신용카드 1,200만 원 · 체크·현금영수증 300만 원 · 연간 월세 1,200만 원이라면, 기준선은 900만 원이라 <strong>신용카드 초과분 300만 원 × 15%(45만 원) + 체크·현금 300만 원 × 30%(90만 원) = 카드 소득공제 135만 원</strong>이에요. 여기에 <strong>월세 1,000만 원 × 17% = 170만 원</strong>(월세 세액공제)이 더해져 이론상 합계 약 209만 원이에요. 이때 신용카드 사용액 중 300만 원을 체크카드로 옮기면 카드 소득공제가 45만 원 더 늘어요.</p>
+        <p>총급여 1,500만 원인 대학생·알바라면 기준선은 375만 원이에요. 신용카드 200만 원·체크·현금 500만 원이면 기준선을 넘는 325만 원 × 30% = <strong>카드 소득공제 97만 5,000원</strong>, 월세 600만 원이면 <strong>600만 원 × 17% = 102만 원</strong>이 계산돼요. 다만 이 경우 예상 산출세액이 약 22만 원이라, 월세 세액공제는 산출세액 범위 안에서만 실제로 반영돼요.</p>
+
+        <h3>자주 헷갈리는 점</h3>
+        <ul class="bullets">
+          <li>월세 세액공제를 받은 월세는 신용카드 등 사용금액 소득공제에서 빼야 해요(중복 불가).</li>
+          <li>현금영수증으로 낸 월세는 월세 세액공제 대상이 아니에요. 월세는 계좌이체 등 증빙이 남는 방법으로 내고, 카드 사용액에는 넣지 마세요.</li>
+          <li>관리비·공과금은 월세 세액공제 공제 대상이 아니에요.</li>
+          <li>학교 수업료·학원비 등 교육비 세액공제 대상은 2026년 2월 27일 이후 지출분부터 신용카드 등 사용금액 소득공제 대상에서 빠졌어요.</li>
+          <li>산출세액이 세액공제액보다 적으면 공제액 전부를 돌려받지 못해요.</li>
+        </ul>
+
+        <div class="source-box">
+          <b>기준일·출처</b> (확인일 2026-12-25) · 국세청 「연말정산 종합 안내 — 신용카드 등 사용금액 소득공제」 (<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794&amp;mi=2304" target="_blank" rel="noopener noreferrer">nts.go.kr</a>) · 국세청 「연말정산 종합 안내 — 월세액 세액공제」 (<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&amp;mi=2304" target="_blank" rel="noopener noreferrer">nts.go.kr</a>, 2025.12.31. 기준) · 조세특례제한법 제126조의2·제95조의2 · 국세청 보도참고자료(2026.12.16., 2026년 귀속 신용카드 한도 자녀 수 상향·교육비 제외) · 2026년 세법개정안(2026.12.2. 국회 본회의 의결, 2027년 지급분 월세 한도 1,400만 원·청년 17%). 이 계산기는 세무 상담이 아닌 참고용 도구이며, 정확한 기준과 최신 공고는 국세청 안내를 확인해 주세요.
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="sec" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap prose">
+        <p class="kicker">FAQ</p>
+        <h2 id="faqTitle" style="margin-top:10px">자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>총급여 25% 기준선이 뭐예요?</summary>
+            <div class="a">신용카드 등 사용금액 소득공제는 한 해 카드·현금영수증 사용액 합계가 <strong>총급여의 25%</strong>(최저사용금액)를 넘어야 그 초과분부터 공제돼요. 예를 들어 총급여 3,600만 원이면 기준선은 900만 원이고, 넘는 금액에만 신용카드 15%, 체크카드·현금영수증 30%가 붙어요. 기준선을 못 넘으면 소득공제는 0원이에요.</div>
+          </details>
+          <details>
+            <summary>왜 신용카드보다 체크카드·현금영수증이 유리한가요?</summary>
+            <div class="a">공제율이 신용카드 15%, 체크카드·현금영수증 30%로 두 배 차이예요. 기준선(총급여 25%)을 채울 때는 신용카드를 쓰고, 그 뒤 생활비는 체크카드·현금영수증으로 쓰는 게 공제액이 커요. 이미 쓴 금액 중에서는 총급여 25%를 넘는 신용카드 사용분을 체크카드로 옮길수록 공제가 늘어요.</div>
+          </details>
+          <details>
+            <summary>카드 소득공제 한도는 얼마인가요?</summary>
+            <div class="a">기본 한도는 <strong>총급여 7,000만 원 이하 300만 원, 7,000만 원 초과 250만 원</strong>이에요(2026년 귀속). 2026년 귀속부터 부양자녀가 1명이면 350만·275만 원, 2명 이상이면 400만·300만 원으로 늘어요. 전통시장·대중교통·도서·공연 등 사용분에는 별도 추가한도(연 300만 원, 7,000만 원 초과는 200만 원)가 있어요. 이 진단기는 추가공제와 자녀 한도 상향을 뺀 기본 한도만 반영했어요.</div>
+          </details>
+          <details>
+            <summary>월세 세액공제는 얼마나 돌려받나요?</summary>
+            <div class="a">2026년 귀속(2027년 1~2월 연말정산) 기준으로 총급여 5,500만 원 이하 <strong>17%</strong>, 5,500만 원 초과~8,000만 원 이하 <strong>15%</strong>이고, 공제대상 월세는 연 1,000만 원까지예요. 최대 170만 원(17%)·150만 원(15%)이에요. 2027년 1월 1일 이후 지급한 월세부터는 한도가 1,400만 원으로 늘고 청년(만 15~34세)은 17%가 적용돼요.</div>
+          </details>
+          <details>
+            <summary>월세 세액공제를 받은 월세를 카드 사용액에 넣어도 되나요?</summary>
+            <div class="a">아니요. 세액공제를 받은 월세 금액은 신용카드 등 사용금액 소득공제에서 빼야 해요. 두 제도는 중복 적용되지 않아요. 그리고 현금영수증으로 낸 월세는 월세 세액공제 대상이 아니니, 월세는 계좌이체 등 지급 증빙이 남는 방법으로 내고 카드 사용액에는 넣지 않는 게 좋아요.</div>
+          </details>
+          <details>
+            <summary>이 결과만 믿어도 되나요?</summary>
+            <div class="a">아니요. 공개된 세법·국세청 안내 기준으로 계산한 <strong>간이 추정치</strong>예요. 실제 환급액은 산출세액과 다른 세액공제·소득공제에 따라 달라지고, 월세 세액공제액이 산출세액보다 크면 산출세액까지만 반영돼요. 최종 금액은 회사 연말정산과 국세청 심사로 정해지니 국세청 「연말정산 종합 안내」와 홈택스 연말정산 미리보기로 꼭 확인하세요.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 다른 계산기 ========== -->
+    <section class="sec sec-tint" aria-label="다른 무료 계산기">
+      <div class="wrap">
+        <p class="kicker">다른 계산기</p>
+        <h2 class="sec-title" style="margin-top:10px">다음에 계산해 볼 것</h2>
+        <div class="related-grid">
+          <a class="related-card" href="rent-tax-credit.html" data-track="tool-related-rent" data-track-title="연말정산 진단 → 월세 세액공제 계산기">
+            <b>2027 월세 세액공제 환급액 계산기</b>
+            <span>총급여·월세·낸 개월 수로 예상 환급액을 계산하고, 2027년 개정(한도 1,400만 원·청년 17%)과 견줘 봐요.</span>
+            <span class="arrow" aria-hidden="true">환급액 계산하기 →</span>
+          </a>
+          <a class="related-card" href="living-cost-check.html" data-track="tool-related-fixed" data-track-title="연말정산 진단 → 고정비 진단">
+            <b>서울 자취 난방비·고정비 진단 계산기</b>
+            <span>월세·관리비·전기·가스를 서울 원룸 기준과 견줘 어디가 센지 찾아요.</span>
+            <span class="arrow" aria-hidden="true">고지서 비교하기 →</span>
+          </a>
+          <a class="related-card" href="mvno-savings.html" data-track="tool-related-mvno" data-track-title="연말정산 진단 → 알뜰폰 절감">
+            <b>알뜰폰 통신비 절감 계산기</b>
+            <span>지금 요금과 데이터 사용량으로 알뜰폰으로 바꿨을 때의 연간 절약액을 계산해요.</span>
+            <span class="arrow" aria-hidden="true">절약액 계산하기 →</span>
+          </a>
+          <a class="related-card" href="../index.html" data-track="tool-related-home" data-track-title="연말정산 진단 → 쇼케이스 홈">
+            <b>하루한칸랩 쇼케이스 — 30초 고정비 진단기</b>
+            <span>월세·관리비·통신비·구독료 네 칸으로 절감 여지 TOP 1을 찾아보세요.</span>
+            <span class="arrow" aria-hidden="true">쇼케이스 가기 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="foot-brand">하루한칸랩 <small>HARUHANKHAN LAB</small></p>
+      <p>자취 1년차가 실제 고지서와 통장으로 검산한 생활비 도구를 만들어요. 이 계산기의 입력값은 서버로 보내지 않고 브라우저 안에서만 계산돼요.</p>
+      <p>기준 확인일 2026-12-25 · 국세청·조세특례제한법·국토교통부·한국전력공사·서울도시가스 공개 자료 기준. 요금·세법은 바뀔 수 있으니 신청·신고 전 최신 공고를 확인해 주세요.</p>
+      <div class="foot-links">
+        <a href="../index.html">하루한칸랩 쇼케이스</a>
+        <a href="./">무료 계산기 4종</a>
+        <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+        <a href="living-cost-check.html">고정비·난방비 진단</a>
+        <a href="mvno-savings.html">알뜰폰 절감 계산기</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="tools.js?v=20261225a"></script>
+  <script>
+  // >>> CORE-START (계산 로직: 검산 테스트가 이 구간을 그대로 실행합니다)
+  var CARD_THRESHOLD = 0.25;          // 최저사용금액 = 총급여의 25%
+  var CARD_RATE = 0.15;               // 신용카드 15%
+  var CHECK_RATE = 0.30;              // 체크카드·현금영수증 30%
+  var CARD_LIMIT_LOW = 3000000;       // 총급여 7,000만 원 이하 기본 한도
+  var CARD_LIMIT_HIGH = 2500000;      // 총급여 7,000만 원 초과 기본 한도
+  var RENT_CAP = 10000000;            // 월세 세액공제 공제대상 월세 한도(2026년 귀속)
+  var RENT_PAY_CAP = 80000000;        // 월세 세액공제 총급여 상한
+  var RENT_PAY_PREF = 55000000;       // 월세 세액공제 17% 구간 상한
+  var BASIC_DEDUCTION = 1500000;      // 본인 기본공제
+  var WAGE_INSURANCE = 0.09;          // 4대보험 근로자 부담 간이 반영(총급여의 9%)
+
+  function cardLimit(totalPay) {
+    return totalPay <= 70000000 ? CARD_LIMIT_LOW : CARD_LIMIT_HIGH;
+  }
+
+  // 근로소득공제(소득세법 제47조)
+  function laborIncomeDeduction(pay) {
+    if (!(pay > 0)) return 0;
+    if (pay <= 5000000) return pay * 0.7;
+    if (pay <= 15000000) return 3500000 + (pay - 5000000) * 0.4;
+    if (pay <= 45000000) return 7500000 + (pay - 15000000) * 0.15;
+    if (pay <= 100000000) return 12000000 + (pay - 45000000) * 0.05;
+    return 14750000 + (pay - 100000000) * 0.02;
+  }
+
+  // 신용카드 등 사용금액 소득공제 (조세특례제한법 제126조의2 · 자녀 없는 기본 한도)
+  function cardDeduction(totalPay, credit, check) {
+    var line = Math.floor(totalPay * CARD_THRESHOLD);
+    var total = credit + check;
+    var over = Math.max(0, total - line);
+    var creditBase = 0, checkBase = 0;
+    if (over > 0) {
+      if (credit >= line) { creditBase = credit - line; checkBase = check; }
+      else { creditBase = 0; checkBase = total - line; }
+    }
+    var raw = Math.floor(creditBase * CARD_RATE) + Math.floor(checkBase * CHECK_RATE);
+    var limit = cardLimit(totalPay);
+    return { line: line, total: total, over: over, creditBase: creditBase, checkBase: checkBase, raw: raw, limit: limit, deduction: Math.min(raw, limit), capped: raw > limit };
+  }
+
+  // 신용카드 → 체크카드·현금영수증 전환 팁: 기준선 이하로 신용카드를 줄이지 않는 선에서 최대 전환
+  function switchTip(totalPay, credit, check) {
+    var line = Math.floor(totalPay * CARD_THRESHOLD);
+    var maxSwitch = Math.max(0, credit - line);
+    var before = cardDeduction(totalPay, credit, check);
+    if (maxSwitch <= 0) return { maxSwitch: 0, gain: 0, rawGain: 0, afterDeduction: before.deduction };
+    var after = cardDeduction(totalPay, credit - maxSwitch, check + maxSwitch);
+    return { maxSwitch: maxSwitch, gain: after.deduction - before.deduction, rawGain: after.raw - before.raw, afterDeduction: after.deduction };
+  }
+
+  // 월세 세액공제 (2026년 귀속 · 한도 1,000만 원)
+  function rentCredit(totalPay, rentYear, isOwner) {
+    if (!isOwner || !(totalPay > 0) || totalPay > RENT_PAY_CAP) return { base: 0, rate: 0, amount: 0, capped: false, eligible: false };
+    var rate = totalPay <= RENT_PAY_PREF ? 0.17 : 0.15;
+    var base = Math.min(Math.max(0, rentYear), RENT_CAP);
+    return { base: base, rate: rate, amount: Math.floor(base * rate), capped: rentYear > RENT_CAP, eligible: true };
+  }
+
+  // 간이 과세표준 추정(근로소득공제 − 본인 기본공제 − 4대보험 9%)
+  function taxableIncome(totalPay) {
+    if (!(totalPay > 0)) return 0;
+    return Math.max(0, Math.floor(totalPay - laborIncomeDeduction(totalPay) - BASIC_DEDUCTION - totalPay * WAGE_INSURANCE));
+  }
+
+  // 소득세 기본세율(2026년)
+  function incomeTax(taxable) {
+    if (!(taxable > 0)) return 0;
+    var t = taxable;
+    if (t <= 14000000) return Math.floor(t * 0.06);
+    if (t <= 50000000) return Math.floor(840000 + (t - 14000000) * 0.15);
+    if (t <= 88000000) return Math.floor(6240000 + (t - 50000000) * 0.24);
+    if (t <= 150000000) return Math.floor(15360000 + (t - 88000000) * 0.35);
+    if (t <= 300000000) return Math.floor(37060000 + (t - 150000000) * 0.38);
+    if (t <= 500000000) return Math.floor(94060000 + (t - 300000000) * 0.40);
+    if (t <= 1000000000) return Math.floor(174060000 + (t - 500000000) * 0.42);
+    return Math.floor(384060000 + (t - 1000000000) * 0.45);
+  }
+
+  // 소득공제 1원이 줄여 주는 세금(소득세 + 지방소득세 10%)
+  function taxSavedByDeduction(totalPay, deduction) {
+    if (!(totalPay > 0) || !(deduction > 0)) return 0;
+    var before = taxableIncome(totalPay);
+    var after = Math.max(0, before - deduction);
+    return Math.floor((incomeTax(before) - incomeTax(after)) * 1.1);
+  }
+
+  // 입력(원 단위): pay 총급여, credit 신용카드, check 체크·현금영수증, rent 연간 월세, owner 무주택 세대주 여부
+  function analyze(input) {
+    var pay = input.pay || 0, credit = input.credit || 0, check = input.check || 0, rent = input.rent || 0, owner = !!input.owner;
+    var card = cardDeduction(pay, credit, check);
+    var tip = switchTip(pay, credit, check);
+    var rentC = rentCredit(pay, rent, owner);
+    var cardTax = taxSavedByDeduction(pay, card.deduction);
+    var taxable = taxableIncome(pay);
+    var estimatedTax = incomeTax(Math.max(0, taxable - card.deduction));
+    var rentWithLocal = Math.floor(rentC.amount * 1.1);
+    return {
+      card: card, tip: tip, rent: rentC, cardTax: cardTax,
+      rentWithLocal: rentWithLocal, total: cardTax + rentWithLocal,
+      estimatedTax: estimatedTax,
+      rentExceedsTax: rentC.amount > 0 && rentC.amount > estimatedTax
+    };
+  }
+  // <<< CORE-END
+
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var payEl = $('pay'), creditEl = $('cardCredit'), checkEl = $('cardCheck'), rentEl = $('rent');
+    var ownerYes = $('ownerYes'), ownerNo = $('ownerNo');
+    var verdictEl = $('verdict'), mainNum = $('mainNum'), mainSub = $('mainSub');
+    var altBox = $('altBox'), tipBox = $('tipBox');
+    var bLine = $('bLine'), bUse = $('bUse'), bOver = $('bOver'), bCard = $('bCard'), bCardTax = $('bCardTax'), bRentBase = $('bRentBase'), bRentCredit = $('bRentCredit'), bTotal = $('bTotal');
+    var missingBox = $('missingBox'), checkBox = $('checkBox'), checklist = $('checklist');
+    var EXAMPLES = {
+      worker: { pay: '3,600', credit: '1,200', check: '300', rent: '1,200', owner: 'yes' },
+      student: { pay: '1,500', credit: '200', check: '500', rent: '600', owner: 'yes' }
+    };
+    var DEFAULTS = EXAMPLES.worker;
+    var calcDone = false;
+
+    function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
+    function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+    function won(n) { return fmt(n) + '원'; }
+    function num(v, max) { var d = digits(v); if (!d) return 0; return Math.min(parseInt(d, 10), max || 999999999); }
+    function comma(v) { var d = digits(v); return d ? parseInt(d, 10).toLocaleString('ko-KR') : ''; }
+    function setChips(kind, val) {
+      var chips = document.querySelectorAll('[data-' + kind + ']');
+      for (var i = 0; i < chips.length; i++) {
+        chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-' + kind) === String(val) ? 'true' : 'false');
+      }
+    }
+    function exampleRadios() { return document.querySelectorAll('input[name="example"]'); }
+    function clearExample() {
+      var rs = exampleRadios();
+      for (var i = 0; i < rs.length; i++) rs[i].checked = false;
+    }
+    function applyExample(name) {
+      var ex = EXAMPLES[name] || EXAMPLES.worker;
+      payEl.value = ex.pay; creditEl.value = ex.credit; checkEl.value = ex.check; rentEl.value = ex.rent;
+      ownerYes.checked = ex.owner === 'yes'; ownerNo.checked = ex.owner !== 'yes';
+      compute();
+    }
+    function markVerdict(text, off) {
+      verdictEl.textContent = text;
+      verdictEl.classList.toggle('off', !!off);
+    }
+    function trackCalc() {
+      if (calcDone) return;
+      calcDone = true;
+      if (window.hhTrack) window.hhTrack('calc-tax-done', '연말정산 간이 진단 계산 완료');
+    }
+
+    function altText(totalPay, res) {
+      var c = res.card;
+      if (c.over <= 0) {
+        var remain = c.line - c.total;
+        return '<b>총급여 25% 기준선 ' + won(c.line) + '까지 ' + won(remain) + ' 남았어요.</b> 기준선을 넘지 못하면 카드 소득공제는 0원이에요.';
+      }
+      var s = '<b>총급여 25% 기준선 ' + won(c.line) + '을 ' + won(c.over) + ' 넘었어요.</b><br>';
+      if (c.creditBase > 0) s += '신용카드 기준선 초과 ' + won(c.creditBase) + ' × 15%';
+      else s += '신용카드 사용액이 기준선 이하(0% 구간)';
+      s += ' + 체크·현금 ' + won(c.checkBase) + ' × 30% → 카드 소득공제 ' + won(c.raw);
+      if (c.capped) s += ' (한도 ' + won(c.limit) + ' 적용 · 초과분 ' + won(c.raw - c.limit) + ' 제외)';
+      else s += ' (한도 ' + won(c.limit) + ' 이내 · 남은 한도 ' + won(c.limit - c.deduction) + ')';
+      return s;
+    }
+
+    function tipText(totalPay, credit, res) {
+      var c = res.card, t = res.tip;
+      if (totalPay <= 0) return '';
+      if (c.over <= 0) {
+        var remain = c.line - c.total;
+        return '<b>신용→체크 전환 팁</b> · 기준선(' + won(c.line) + ')까지 ' + won(remain) + ' 남았어요. 기준선을 못 넘으면 소득공제가 0원이라, 쓸 계획이 있는 지출은 체크카드·현금영수증으로 채워 기준선부터 넘기는 게 먼저예요.';
+      }
+      if (t.maxSwitch > 0 && t.rawGain > 0) {
+        if (t.gain > 0) {
+          return '<b>신용→체크 전환 팁</b> · 신용카드 사용액 중 ' + won(t.maxSwitch) + '을 체크카드·현금영수증으로 옮기면 소득공제가 ' + won(t.gain) + ' 늘어 ' + won(t.afterDeduction) + '이 돼요. (신용 15% → 체크·현금 30%)';
+        }
+        return '<b>신용→체크 전환 팁</b> · 한도(' + won(c.limit) + ')를 이미 채워서 지금은 옮겨도 공제가 늘지 않아요. 내년에는 기준선을 넘는 생활비부터 체크카드·현금영수증으로 쓰세요.';
+      }
+      return '<b>신용→체크 전환 팁</b> · 신용카드 사용액(' + won(credit) + ')이 이미 기준선(' + won(c.line) + ') 이하라, 체크·현금 사용액 중 기준선을 넘는 ' + won(c.checkBase) + '에 30%가 붙어요. 지금 비율이 가장 유리해요.';
+    }
+
+    function checklistItems(totalPay, rentYear, owner, res) {
+      var c = res.card, t = res.tip, rentC = res.rent;
+      var items = [];
+      // 1) 카드
+      if (totalPay <= 0) {
+        items.push('원천징수영수증에서 <b>연 총급여</b>를 확인해 넣고, 카드·현금영수증 앱의 연간 사용액과 견줘 보세요.');
+      } else if (c.over <= 0) {
+        items.push('총급여 25% 기준선까지 <b>' + won(c.line - c.total) + '</b> 남았어요. 쓸 계획이 있는 지출은 체크카드·현금영수증으로 채워 기준선을 넘기면, 넘는 순간부터 30% 공제가 붙어요.');
+      } else if (t.maxSwitch > 0 && t.rawGain > 0 && t.gain > 0) {
+        items.push('신용카드 사용액 중 <b>' + won(t.maxSwitch) + '</b>을 체크카드·현금영수증으로 바꾸면 카드 소득공제가 <b>' + won(t.gain) + '</b> 늘어요. 연말 전에 자주 쓰는 가맹점의 결제수단을 바꿔 보세요.');
+      } else if (c.capped) {
+        items.push('카드 소득공제는 이미 한도(' + won(c.limit) + ')를 꽉 채웠어요. 남은 연말 지출은 결제수단을 바꿔도 공제가 더 늘지 않으니 할부·포인트 혜택을 비교해 보세요.');
+      } else if (t.maxSwitch > 0 && t.rawGain > 0) {
+        items.push('이미 한도(' + won(c.limit) + ')에 가까워 전환으로 늘어나는 공제가 적어요. 남은 연말은 체크카드·현금영수증 위주로 써서 한도까지 채워 보세요.');
+      } else {
+        items.push('신용카드 사용액이 이미 기준선 이하예요. 체크·현금 사용액 중 기준선을 넘는 <b>' + won(c.checkBase) + '</b>에 30%가 붙으니 지금 비율이 가장 유리해요.');
+      }
+      // 2) 월세
+      if (!(rentYear > 0)) {
+        items.push('월세를 냈다면 <b>연간 월세 총액</b>(한 달 월세 × 낸 달 수, 관리비 제외)을 넣어 월세 세액공제도 함께 확인하세요.');
+      } else if (!owner) {
+        items.push('월세 세액공제는 <b>12월 31일 기준 무주택 세대주</b>(세대주가 주택 공제를 받지 않으면 세대원)가 받아요. 주민등록표등본과 임대차계약서 주소가 같은지 확인하세요.');
+      } else if (totalPay > 80000000) {
+        items.push('총급여가 8,000만 원을 넘어 월세 세액공제 대상이 아니에요. 카드 소득공제(한도 ' + won(c.limit) + ')는 그대로 받을 수 있어요.');
+      } else {
+        items.push('월세 세액공제 서류 — <b>주민등록표등본·임대차계약서 사본·계좌이체 영수증</b>을 챙겨 1~2월 회사 연말정산에 제출하세요. 공제대상 월세는 연 1,000만 원까지예요.');
+      }
+      // 3) 공통
+      if (res.rentExceedsTax) {
+        items.push('예상 산출세액(약 ' + won(res.estimatedTax) + ')이 월세 세액공제액(' + won(rentC.amount) + ')보다 작아요. 세액공제는 산출세액을 넘는 부분이 환급되지 않고 근로소득세액공제 등 다른 세액공제까지 빼면 실제 반영은 더 줄어요 — 국세청 손택스·홈택스 「연말정산 미리보기」로 확인하세요.');
+      } else {
+        items.push('국세청 손택스 「연말정산 미리보기」로 11월까지 반영된 공제를 확인하고, <b>월세 세액공제를 받은 월세는 카드 사용액에서 빼세요</b>(중복 불가).');
+      }
+      return items;
+    }
+
+    function setBreakdown(values) {
+      bLine.textContent = values.line; bUse.textContent = values.use; bOver.textContent = values.over;
+      bCard.textContent = values.card; bCardTax.textContent = values.cardTax;
+      bRentBase.textContent = values.rentBase; bRentCredit.textContent = values.rentCredit; bTotal.textContent = values.total;
+    }
+
+    function compute() {
+      var payMan = num(payEl.value, 100000);
+      var creditMan = num(creditEl.value, 100000);
+      var checkMan = num(checkEl.value, 100000);
+      var rentMan = num(rentEl.value, 100000);
+      var owner = ownerYes.checked;
+      var pay = payMan * 10000, credit = creditMan * 10000, check = checkMan * 10000, rentYear = rentMan * 10000;
+      setChips('pay', payMan); setChips('credit', creditMan); setChips('check', checkMan); setChips('rent', rentMan);
+
+      if (!pay && !credit && !check && !rentYear) {
+        markVerdict('입력 필요', true);
+        mainNum.textContent = '—';
+        mainSub.textContent = '연 총급여와 카드·월세를 입력하면 바로 계산돼요.';
+        altBox.hidden = true; tipBox.hidden = true; missingBox.hidden = true; checkBox.hidden = true;
+        setBreakdown({ line: '—', use: '—', over: '—', card: '—', cardTax: '—', rentBase: '—', rentCredit: '—', total: '—' });
+        return;
+      }
+
+      var res = analyze({ pay: pay, credit: credit, check: check, rent: rentYear, owner: owner });
+      var c = res.card;
+      var rentC = res.rent;
+
+      // 판정 배지: 총급여 25% 기준선 돌파 여부
+      if (!pay) markVerdict('총급여 입력 필요', true);
+      else if (c.over > 0) markVerdict('기준선 +' + won(c.over), false);
+      else markVerdict('기준선까지 ' + won(c.line - c.total), true);
+
+      // 메인 숫자: 월세 세액공제 간이 예상 환급액
+      var reasons = [];
+      if (!owner) reasons.push('무주택 세대주 요건 미충족(12월 31일 기준 세대주, 또는 세대주가 주택 공제를 받지 않는 세대원)');
+      if (pay > RENT_PAY_CAP) reasons.push('총급여 8,000만 원 초과 — 월세 세액공제 대상 아님');
+      if (reasons.length) {
+        missingBox.hidden = false;
+        missingBox.innerHTML = '<b>월세 세액공제를 못 받는 이유</b><br>' + reasons.join('<br>');
+      } else {
+        missingBox.hidden = true;
+      }
+
+      if (rentC.amount > 0) {
+        var ratePct = Math.round(rentC.rate * 100);
+        mainNum.textContent = fmt(rentC.amount);
+        var sub = '공제대상 월세 ' + won(rentC.base) + ' × ' + ratePct + '%';
+        if (rentC.capped) sub += ' · 한도 1,000만 원 적용(초과분 ' + won(rentYear - RENT_CAP) + ' 제외)';
+        if (res.cardTax > 0) sub += ' · 카드 소득공제 절감 ' + won(res.cardTax) + '까지 합치면 ' + won(res.total);
+        mainSub.textContent = sub;
+      } else if (!rentYear) {
+        mainNum.textContent = '0';
+        mainSub.textContent = '월세를 입력하면 월세 세액공제 간이 예상 환급액이 나와요. 지금은 카드 소득공제' + (res.cardTax > 0 ? ' 절감 ' + won(res.cardTax) + '만 ' : '는 ') + '계산돼요.';
+      } else if (!owner) {
+        mainNum.textContent = '0';
+        mainSub.textContent = '무주택 세대주가 아니어서 월세 세액공제는 0원이에요. 세대주가 주택 관련 공제를 받지 않으면 세대원도 가능해요.';
+      } else if (pay > RENT_PAY_CAP) {
+        mainNum.textContent = '0';
+        mainSub.textContent = '총급여가 8,000만 원을 넘어 월세 세액공제 대상이 아니에요. 카드 소득공제는 한도 ' + won(c.limit) + '으로 따로 계산돼요.';
+      } else {
+        mainNum.textContent = '0';
+        mainSub.textContent = '총급여를 입력하면 월세 세액공제 간이 예상 환급액이 나와요.';
+      }
+
+      if (pay > 0) {
+        altBox.innerHTML = altText(pay, res);
+        altBox.hidden = false;
+        tipBox.innerHTML = tipText(pay, credit, res);
+        tipBox.hidden = false;
+      } else {
+        altBox.hidden = true; tipBox.hidden = true;
+      }
+
+      setBreakdown({
+        line: pay > 0 ? won(c.line) : '—',
+        use: won(c.total),
+        over: pay > 0 ? won(c.over) : '—',
+        card: pay > 0 ? won(c.deduction) + (c.capped ? ' (한도)' : '') : '—',
+        cardTax: pay > 0 ? won(res.cardTax) : '—',
+        rentBase: rentC.eligible ? won(rentC.base) + (rentC.capped ? ' (한도)' : '') : '—',
+        rentCredit: rentC.eligible ? won(rentC.amount) : '—',
+        total: pay > 0 ? won(res.total) : '—'
+      });
+
+      var items = checklistItems(pay, rentYear, owner, res);
+      checklist.innerHTML = '';
+      for (var i = 0; i < items.length; i++) {
+        var li = document.createElement('li');
+        li.innerHTML = items[i];
+        checklist.appendChild(li);
+      }
+      checkBox.hidden = false;
+      trackCalc();
+    }
+
+    function bindFormat(input, maxLen) {
+      input.addEventListener('input', function () {
+        var d = digits(this.value);
+        if (d.length > (maxLen || 7)) d = d.slice(0, maxLen || 7);
+        this.value = d ? parseInt(d, 10).toLocaleString('ko-KR') : '';
+        clearExample();
+        compute();
+      });
+    }
+    bindFormat(payEl, 6);
+    bindFormat(creditEl, 6);
+    bindFormat(checkEl, 6);
+    bindFormat(rentEl, 6);
+
+    ownerYes.addEventListener('change', function () { clearExample(); compute(); });
+    ownerNo.addEventListener('change', function () { clearExample(); compute(); });
+
+    var exRadios = exampleRadios();
+    for (var i = 0; i < exRadios.length; i++) {
+      exRadios[i].addEventListener('change', function () { if (this.checked) applyExample(this.value); });
+    }
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var pv = t.getAttribute('data-pay');
+      var cv = t.getAttribute('data-credit');
+      var kv = t.getAttribute('data-check');
+      var rv = t.getAttribute('data-rent');
+      if (pv) { payEl.value = parseInt(pv, 10).toLocaleString('ko-KR'); clearExample(); compute(); }
+      if (cv) { creditEl.value = parseInt(cv, 10).toLocaleString('ko-KR'); clearExample(); compute(); }
+      if (kv) { checkEl.value = parseInt(kv, 10).toLocaleString('ko-KR'); clearExample(); compute(); }
+      if (rv) { rentEl.value = parseInt(rv, 10).toLocaleString('ko-KR'); clearExample(); compute(); }
+    });
+
+    $('reset').addEventListener('click', function () {
+      var rs = exampleRadios();
+      for (var r = 0; r < rs.length; r++) rs[r].checked = (rs[r].value === 'worker');
+      applyExample('worker');
+    });
+
+    compute();
+  })();
+  </script>
+</body>
+</html>

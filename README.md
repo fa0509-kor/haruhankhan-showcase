@@ -10,15 +10,16 @@
 ```
 haruhankhan-showcase/
 ├── index.html        # 쇼케이스 본문 (단일 HTML, 인라인 CSS·JS + JSON-LD 구조화 데이터)
-├── tools/            # 무료 계산기 3종 (v2.0, 2026-12-21)
-│   ├── index.html               # 허브: 무료 계산기 3종 소개
+├── tools/            # 무료 계산기 4종 (v2.0, 2026-12-21 → v1.9.6, 2026-12-25)
+│   ├── index.html               # 허브: 무료 계산기 4종 소개
 │   ├── rent-tax-credit.html     # 2027 월세 세액공제 환급액 계산기
+│   ├── year-end-tax-check.html  # 2027 연말정산 체크카드·월세·현금영수증 간이 진단기 (v1.9.6)
 │   ├── living-cost-check.html   # 서울 자취 난방비·고정비 진단 계산기
 │   ├── mvno-savings.html        # 알뜰폰 통신비 절감 계산기
 │   ├── tools.css / tools.js     # 공통 스타일·GoatCounter 이벤트 도우미
-│   └── README(별도 없음)         # 설명은 아래 v2.0 항목
+│   └── README(별도 없음)         # 설명은 아래 v2.0·v1.9.6 항목
 ├── assets/           # 상품 이미지·스크린샷 16장 + manifest.json (상대 경로 참조)
-├── sitemap.xml       # 검색엔진 사이트맵 (v1.3 → v2.0에서 tools 4 URL 추가)
+├── sitemap.xml       # 검색엔진 사이트맵 (v1.3 → v2.0 tools 4 URL → v1.9.6 tools 5 URL)
 ├── robots.txt        # 크롤러 허용 + 사이트맵 위치 (v1.3 → v2.0에서 /tools/ Allow 추가)
 ├── .nojekyll         # Jekyll 빌드 비활성화
 └── README.md
@@ -62,3 +63,4 @@ haruhankhan-showcase/
 - **v1.9.3 (2026-12-23): 스레드→계산기→크몽 전환 다리** — ① `tools/rent-tax-credit.html`·`living-cost-check.html`·`mvno-savings.html`의 결과 카드 바로 아래에 `result-bridge` 한 줄 전환 박스를 추가: 결과를 본 직후 "이 내역을 매달 자동으로 관리하고 싶다면" → 크몽 `#914604` 「자취 관리비 공과금 노션 템플릿 자동계산기」(9,000원~) · 무료 12항목 점검표(`../index.html#free`, 0원). ② 메인 `index.html` 히어로·메타를 스레드 새 표시 이름 「하루한칸 | 자취 생활비·절약·노션 플래너」와 유입 키워드(난방비·관리비·고정비·월세)에 맞춰 정리: `<title>`·meta·OG·JSON-LD `WebSite` 설명, 히어로 kicker/lede, 히어로 CTA(대표 상품 버튼 → `무료 계산기 3종 보기` `tools/`), 헤더 nav에 `무료 계산기`(#tools) 추가, `#tools` 섹션 설명, 모바일 하단 고정 CTA(`무료 계산기 3종` · `30초 무료 진단`). ③ `tools.css`·`tools.js` 캐시 쿼리 `?v=20261223b`, tools 4쪽 JSON-LD `dateModified`·`sitemap.xml` `lastmod` 2026-12-23. ④ 모바일(≤720px)에서 전환 박스 구분점(`.rb-sep`) 숨김, `961~1100px` 헤더 nav 간격·글자 크기 축소(9개 항목 수용). ⑤ 전환 이벤트 `cta-bridge-{rent,fixed,mvno}-{kmong,free}` 추가. 당근카페 링크는 어디에도 넣지 않음.
 - **v1.9.4 (2026-12-23): 크티 0원 맛보기 미니팩 연결 + 색인 점검** — ① `#buy` 구매처의 구매 카드 아래에 0원 맛보기 카드(`.freebie`) 「꼬망 무료 맛보기 스티커 5종」(크티 `136114`, 0원 · 투명 PNG 5컷 740×640)을 추가하고, 전체 24종 스티커 팩(크티 `133160`, 3,900원)으로 가는 링크를 병기했습니다. ② JSON-LD `ItemList`에 크티 `136114`(Offer 0원·InStock)를 position 7로 추가(`numberOfItems` 6→7). ③ GoatCounter 전환 이벤트 `cta-kkomang-minipack-ctee`·`cta-kkomang-full-ctee` 추가. ④ `sitemap.xml` `lastmod` 2026-12-23 유지(전 URL 2026-12-23), `robots.txt`·canonical·OG·`meta robots`·`X-Robots-Tag` 점검 결과 차단 요인 없음. ⑤ 구글 서치콘솔·네이버 서치어드바이저 소유확인 메타 태그는 아직 없음(미등록 상태 — 등록 시 head에 verification 메타를 넣고 sitemap을 제출하면 됨).
 - **v1.9.5 (2026-12-24): 위버딩 0원 맛보기 링크 추가 + 크몽 오픈가 반영** — ① `#buy` 0원 맛보기 카드(.freebie)에 위버딩 `30390` 「꼬망 무료 맛보기 스티커 5종」(0원, https://webudding.com/store/product/detail/36560/ · 12-24 13:34 승인·판매중) 버튼을 추가해 크티 `136114`와 2곳에서 받을 수 있게 했습니다. ② JSON-LD `ItemList` position 7(꼬망 맛보기)에 위버딩 Offer(0원·InStock)를 추가하고, position 6 크몽 `914604`의 이름·설명·가격을 실제 공개 페이지 기준(선착순 3명 오픈가 5,000원부터, 3건 판매 후 9,000원)으로 고쳤습니다. ③ 크몽 공개 상품 박스의 `914604`(5,000원~ 오픈가)·`908076`(10,000원 오픈가) 가격과 `914604` 상품명을 실제 공개 페이지와 맞추고, ‘오픈가 = 선착순 3명 한정·3건 판매 후 정가 복귀’ 안내 문장을 추가했습니다. ④ tools 계산기 3종 결과의 크몽 전환 박스 가격도 `9,000원`→`5,000원~`, 고정비 진단의 바이블 링크 `13,000원`→`10,000원`으로 맞추고 `dateModified`·`sitemap.xml` `lastmod`를 2026-12-24로 갱신했습니다. ⑤ GoatCounter 전환 이벤트 `cta-kkomang-minipack-webudding` 추가.
+- **v1.9.6 (2026-12-25): 4번째 무료 계산기 `tools/year-end-tax-check.html` — 2027 연말정산 체크카드·월세·현금영수증 간이 진단기** — ① 새 페이지: 입력은 연 총급여(직장인·대학생·알바 예시 2종 원클릭), 신용카드 연간 사용액, 체크카드·현금영수증 연간 사용액, 연간 월세 총액, 무주택 세대주 여부. 출력은 ㉠ 총급여 25% 기준선 돌파 여부+신용→체크 전환 팁, ㉡ 월세 세액공제 간이 예상 환급액(‘간이 추정치’ 명시), ㉢ 바로 적용할 체크리스트 3줄. 계산 로직은 `>>> CORE-START ~ CORE-END`의 `cardDeduction`·`switchTip`·`rentCredit`·`taxSavedByDeduction`·`analyze`. ② 기준·출처(확인일 2026-12-25): 국세청 「연말정산 종합 안내 — 신용카드 등 사용금액 소득공제」(`cntntsId=7794`)·「월세액 세액공제」(`cntntsId=239025`, 2025.12.31 기준), 조세특례제한법 제126조의2·제95조의2, 국세청 보도참고자료(2026.12.16., 2026년 귀속 자녀 수별 기본 한도 350만/275만·400만/300만, 교육비 세액공제 대상 카드공제 제외). 카드 소득공제는 기준선 총급여 25%·신용 15%·체크·현금영수증 30%·기본 한도 300만 원(총급여 7,000만 원 이하)/250만 원(초과)만 반영하고 추가공제·자녀 한도는 안내 문구로 고지. 세금 절감은 근로소득공제·본인 기본공제 150만 원·4대보험 9% 간이 추정 과세표준으로 산출세액 차이+지방소득세 10%를 계산하고, 산출세액이 월세 세액공제액보다 작으면 체크리스트에서 경고. ③ 전환 박스(`cta-tax-tool-*` 이벤트): 위버딩 `30223` 「2027 연말정산·월세 세액공제 실전 점검 팩」(공개 URL `webudding.com/store/product/detail/36331/`, 10,000원) · 크티 `127526`(9,900원) · 크몽 `914604`(5,000원~ 오픈가) · 크몽 `908076`(10,000원 오픈가) · 무료 맛보기 0원(크티 `136114`, 위버딩 `30390` = `detail/36560/`). 결과 아래 `result-bridge` 1줄(`cta-tax-tool-bridge-webudding`·`cta-tax-tool-bridge-free`), 계산 완료 이벤트 `calc-tax-done`. ④ 허브·메인·다른 계산기 갱신: `tools/index.html` 4번째 카드·`ItemList` position 4(`numberOfItems: 4`)·내비 `연말정산 진단`·문구 “무료 계산기 4종”(`.tool-cards` 2열), 기존 계산기 3쪽 내비·관련 카드·푸터·JSON-LD Breadcrumb, 메인 `index.html` `#tools` 카드 4장(2열 그리드)·히어로 버튼·푸터·모바일 하단 CTA. `tools.css`에 `.result-check` 추가·캐시 쿼리 `?v=20261225a`, tools 5쪽 JSON-LD `dateModified`·`sitemap.xml` 6 URL `lastmod` 2026-12-25. ⑤ 검증: 로컬 Playwright(데스크톱 1440·모바일 390) 렌더링·계산 14케이스·빈 입력·예시 전환·무주택 아님 상태·링크/이벤트/JSON-LD 확인, 라이브 배포 후 HTTP 200 확인. 스크린샷 `attachments/2026-12-25/showcase-v196-yearend-tax-tool-2026-12-25.png`.
