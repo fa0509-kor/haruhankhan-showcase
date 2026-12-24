@@ -1,4 +1,4 @@
-/* 하루한칸랩 무료 계산기 4종 공통 스타일 (2026-12-21 → 2026-12-25)
+/* 하루한칸랩 무료 계산기 7종 공통 스타일 (2026-12-21 → 2026-12-25)
    - 쇼케이스(index.html)의 색·타이포 토큰을 그대로 사용합니다. */
 :root {
   --paper: #f7f4ed;
@@ -142,6 +142,10 @@ select.field-select, .field select {
 .seg input:checked + span { background: var(--forest); color: #fff; box-shadow: 0 10px 20px -14px rgba(18, 80, 58, 0.8); }
 .seg input:checked + span small { color: rgba(255, 255, 255, 0.78); }
 .seg input:focus-visible + span { outline: 2px solid var(--coral); outline-offset: 2px; }
+/* 선택지 3개 (v1.9.8, 2026-12-25 · 알바 원천징수 구분) */
+.seg.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seg.cols-3 span { font-size: 12.5px; }
+.seg.cols-3 span small { font-size: 10.5px; }
 
 .checks { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line-2); }
 .checks-title { font-size: 13px; font-weight: 800; color: var(--forest-deep); }
@@ -194,6 +198,15 @@ select.field-select, .field select {
 .result-note { margin-top: 14px; font-size: 12px; line-height: 1.65; color: rgba(241, 234, 223, 0.68); }
 .result-empty { margin-top: 12px; padding: 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); font-size: 13px; line-height: 1.7; color: rgba(241, 234, 223, 0.86); }
 .result-empty[hidden] { display: none; }
+/* 2026 vs 2027 실수령 비교 2칸 (v1.9.8, 2026-12-25) */
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.compare > div { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 11.5px; line-height: 1.5; }
+.compare > div span { display: block; color: rgba(241, 234, 223, 0.72); font-weight: 700; }
+.compare > div b { display: block; margin-top: 2px; color: #fff; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.compare > div small { display: block; margin-top: 1px; color: rgba(241, 234, 223, 0.72); font-weight: 600; font-size: 11px; }
+.compare > div.now { border-color: rgba(226, 163, 90, 0.55); background: rgba(226, 163, 90, 0.16); }
+.compare > div.now b { color: var(--gold); }
+.compare > div.now small { color: var(--gold); font-weight: 800; }
 /* 결과 카드 안 체크리스트 3줄 (v1.9.6, 2026-12-25) */
 .result-check { margin-top: 14px; padding: 13px 15px; border-radius: 14px; background: rgba(226, 163, 90, 0.14); border: 1px solid rgba(226, 163, 90, 0.42); }
 .result-check .rc-title { font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold); }
@@ -330,6 +343,13 @@ table.data tr:last-child td { border-bottom: 0; }
   .badge-row { grid-template-columns: 62px minmax(0, 1fr); }
   .badge-row .b-tag { grid-column: 1 / -1; justify-self: start; }
   .seg { grid-template-columns: minmax(0, 1fr); }
+  .seg.cols-3 { grid-template-columns: minmax(0, 1fr); }
+  .compare { grid-template-columns: minmax(0, 1fr); }
+}
+/* 헤더 내비 8개 항목(알바 2.2% 추가, v1.9.8) — 721~960px에서 브랜드 부제·간격을 줄여 한 줄에 맞춰요 */
+@media (min-width: 721px) and (max-width: 960px) {
+  .brand small { display: none; }
+  .tool-nav { gap: 11px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
