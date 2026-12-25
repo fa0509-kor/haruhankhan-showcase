@@ -40,6 +40,9 @@
     .pick-link { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 10px; max-width: 100%; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: #20180c; font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; text-align: center; text-decoration: none; transition: transform .15s ease, background .15s ease; }
     .pick-link:hover { transform: translateY(-1px); background: #edb36f; }
     .pick-link b { font-weight: 800; }
+    /* v1.9.14 (2026-12-26): CTA 3→1 — 리틀리 직판 1개만 큰 주 버튼으로 (7/7 완결) */
+    .pick-lead { font-size: 14px; }
+    .pick-link { display: flex; width: 100%; box-sizing: border-box; min-height: 56px; padding: 16px 20px; border-radius: 16px; font-size: 16px; box-shadow: 0 14px 28px -16px rgba(226, 163, 90, 0.8); }
     @media (prefers-reduced-motion: reduce) {
       .pick-link, .pick-link:hover { transition: none; transform: none; }
     }
@@ -326,7 +329,7 @@
               <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
                 <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
                 <p class="pick-lead">5월 신고 전에, 월세 세액공제·카드 소득공제까지 자가진단 12항목으로 점검하세요.</p>
-                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-tax22-pack" data-track-title="알바 원천징수 계산기 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener noreferrer" data-track="cta-littly-tax22-pack" data-track-title="알바 원천징수 계산기 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 2027 연말정산·월세 점검 팩 <b>10,000원 <span aria-hidden="true">→</span></b></a>
               </div>
               <div class="share-row">
                 <button type="button" class="share-btn" id="shareCopy" disabled>
@@ -337,25 +340,23 @@
               </div>
             </div>
 
-            <aside class="result-bridge" aria-label="다음에 해 볼 것">
-              <span class="rb-lead">5월 신고 전에 절세 점검까지 해 두고 싶다면</span>
-              <a href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener noreferrer" data-track="cta-tax22-bridge-webudding" data-track-title="알바 원천징수 계산기 · 위버딩 2027 연말정산·월세 점검 팩 10,000원">위버딩 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a>
-              <span class="rb-sep" aria-hidden="true">·</span>
-              <a href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener noreferrer" data-track="cta-littly-tax22-pack" data-track-title="알바 원천징수 계산기 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a>
-              <span class="rb-sep" aria-hidden="true">·</span>
-              <a href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener noreferrer" data-track="cta-tax22-bridge-free" data-track-title="알바 원천징수 계산기 · 꼬망 무료 맛보기 0원">무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a>
-            </aside>
-
-            <aside class="cta-card" aria-label="다음 단계">
-              <p class="cta-tag">이어서 계산하면</p>
-              <h2>2027년에 덜 뗀 세금,<br>5월에 얼마나 더 낼지</h2>
-              <p>2.2%로 미리 덜 뗀 만큼 2028년 5월 신고에서 낼 세금이 늘 수 있어요. 카드 소득공제·월세 세액공제와 최저임금 월급까지 이어서 확인해 보세요.</p>
-              <div class="cta-btns">
-                <a class="btn btn-forest" href="year-end-tax-check.html" data-track="cta-tax22-to-tax" data-track-title="알바 계산기 → 2027 연말정산 간이 진단기">2027 연말정산 카드·월세 간이 진단기 <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="btn btn-ghost btn-sm" href="min-wage-2027.html" data-track="cta-tax22-to-minwage" data-track-title="알바 계산기 → 2027 최저임금 계산기">2027 최저임금 월급 계산기 <span class="arrow" aria-hidden="true">→</span></a>
+            <!-- v1.9.14 (2026-12-26): CTA 3→1 7/7 완결 — 다른 마켓·다음 계산기는 접힌 「다른 곳에서 보기」로 -->
+            <details class="more-links" aria-label="다른 곳에서 보기">
+              <summary>다른 곳에서 보기 (위버딩·크티·무료·계산기)</summary>
+              <div class="ml-body">
+                <p class="ml-lead">2027 연말정산·월세 점검 팩과 꼬망 무료 맛보기를 다른 마켓에서도 살 수 있어요.</p>
+                <ul class="ml-list">
+                  <li><a href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener noreferrer" data-track="cta-tax22-bridge-webudding" data-track-title="알바 원천징수 계산기 · 위버딩 2027 연말정산·월세 점검 팩 10,000원">위버딩 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener noreferrer" data-track="cta-tax22-bridge-free" data-track-title="알바 원천징수 계산기 · 꼬망 무료 맛보기 0원">크티 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
+                </ul>
+                <p class="ml-lead" style="margin-top:12px;">이어서 계산해 보기 (무료)</p>
+                <ul class="ml-list">
+                  <li><a href="year-end-tax-check.html" data-track="cta-tax22-to-tax" data-track-title="알바 계산기 → 2027 연말정산 간이 진단기">2027 연말정산 카드·월세 간이 진단기 <b>무료</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="min-wage-2027.html" data-track="cta-tax22-to-minwage" data-track-title="알바 계산기 → 2027 최저임금 계산기">2027 최저임금 월급 계산기 <b>무료</b> <span aria-hidden="true">→</span></a></li>
+                </ul>
+                <p class="cta-fine">이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
               </div>
-              <p class="cta-fine">이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
-            </aside>
+            </details>
           </div>
         </div>
       </div>

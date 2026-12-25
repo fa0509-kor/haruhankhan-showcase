@@ -40,6 +40,9 @@
     .pick-link { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 10px; max-width: 100%; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: #20180c; font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; text-align: center; text-decoration: none; transition: transform .15s ease, background .15s ease; }
     .pick-link:hover { transform: translateY(-1px); background: #edb36f; }
     .pick-link b { font-weight: 800; }
+    /* v1.9.14 (2026-12-26): CTA 3→1 — 리틀리 직판 1개만 큰 주 버튼으로 (7/7 완결) */
+    .pick-lead { font-size: 14px; }
+    .pick-link { display: flex; width: 100%; box-sizing: border-box; min-height: 56px; padding: 16px 20px; border-radius: 16px; font-size: 16px; box-shadow: 0 14px 28px -16px rgba(226, 163, 90, 0.8); }
     @media (prefers-reduced-motion: reduce) {
       .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
     }
@@ -332,7 +335,7 @@
               <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
                 <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
                 <p class="pick-lead">카드 소득공제·월세 세액공제, 제출 전 자가진단 12항목으로 빠진 공제 없이 점검하세요.</p>
-                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-tax-pack" data-track-title="연말정산 진단 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener noreferrer" data-track="cta-littly-tax-tool-pack" data-track-title="연말정산 진단 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 2027 연말정산·월세 점검 팩 <b>10,000원 <span aria-hidden="true">→</span></b></a>
               </div>
               <div class="share-row">
                 <button type="button" class="share-btn" id="shareCopy" disabled>
@@ -343,33 +346,22 @@
               </div>
             </div>
 
-            <aside class="result-bridge" aria-label="다음에 해 볼 것">
-              <span class="rb-lead">연말정산 전에 한 번 더 점검하고 싶다면</span>
-              <a href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-bridge-webudding" data-track-title="연말정산 진단 · 위버딩 점검 팩 10,000원">위버딩 · 실전 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a>
-              <span class="rb-sep" aria-hidden="true">·</span>
-              <a href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener noreferrer" data-track="cta-littly-tax-tool-pack" data-track-title="연말정산 진단 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a>
-              <span class="rb-sep" aria-hidden="true">·</span>
-              <a href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-bridge-free" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원">무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a>
-            </aside>
-
-            <aside class="cta-card" aria-label="다음 단계">
-              <p class="cta-tag">더 챙기고 싶다면</p>
-              <h2>2027 연말정산·월세 세액공제<br>실전 점검 팩</h2>
-              <p>A4 4쪽 PDF(30초 환급표·판정표·요건 자가진단 12항목·FAQ)와 환급 계산기 파일을 담았어요. 계산기는 무료이고, 팩은 판매처에 따라 9,900~10,000원이에요.</p>
-              <div class="cta-btns">
-                <a class="btn btn-primary" href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-webudding" data-track-title="연말정산 진단 · 점검 팩 위버딩 10,000원">위버딩 · 10,000원 <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="btn btn-ghost" href="https://ctee.kr/item/store/127526" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-ctee" data-track-title="연말정산 진단 · 점검 팩 크티 9,900원">크티 · 9,900원 <span class="arrow" aria-hidden="true">→</span></a>
+            <!-- v1.9.14 (2026-12-26): CTA 3→1 7/7 완결 — 다른 마켓·다음 계산기는 접힌 「다른 곳에서 보기」로 -->
+            <details class="more-links" aria-label="다른 곳에서 보기">
+              <summary>다른 곳에서 보기 (크몽·위버딩·크티·무료)</summary>
+              <div class="ml-body">
+                <p class="ml-lead">2027 연말정산·월세 점검 팩을 크티·위버딩에서도, 자취 관리비 자동계산기·실측 바이블·꼬망 무료 맛보기를 크몽·크티·위버딩에서도 살 수 있어요.</p>
+                <ul class="ml-list">
+                  <li><a href="https://ctee.kr/item/store/127526" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-ctee" data-track-title="연말정산 진단 · 점검 팩 크티 9,900원">크티 · 2027 연말정산·월세 점검 팩 <b>9,900원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-webudding" data-track-title="연말정산 진단 · 점검 팩 위버딩 10,000원">위버딩 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/914604" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-kmong-914604" data-track-title="연말정산 진단 · 크몽 자취 관리비 노션 자동계산기 5,000원~ 오픈가">크몽 · 자취 관리비 노션 자동계산기 <b>5,000원~ 오픈가</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/908076" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-kmong-908076" data-track-title="연말정산 진단 · 크몽 원룸 관리비 실측 바이블 10,000원 오픈가">크몽 · 원룸 관리비 실측 바이블 <b>10,000원 오픈가</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-free-ctee" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원 크티">크티 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://webudding.com/store/product/detail/36560/" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-free-webudding" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원 위버딩">위버딩 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
+                </ul>
+                <p class="cta-fine">가격·구성은 판매처 페이지에서 확인해 주세요. ‘오픈가’는 선착순 3명 한정 가격으로, 3건 판매 후 정가로 돌아갑니다. 이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
               </div>
-              <div class="cta-btns">
-                <a class="btn btn-ghost btn-sm" href="https://kmong.com/gig/914604" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-kmong-914604" data-track-title="연말정산 진단 · 크몽 자취 관리비 노션 자동계산기 5,000원~ 오픈가">크몽 · 자취 관리비 노션 자동계산기 5,000원~ 오픈가 <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="btn btn-ghost btn-sm" href="https://kmong.com/gig/908076" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-kmong-908076" data-track-title="연말정산 진단 · 크몽 원룸 관리비 실측 바이블 10,000원 오픈가">크몽 · 원룸 관리비 실측 바이블 10,000원 오픈가 <span class="arrow" aria-hidden="true">→</span></a>
-              </div>
-              <div class="cta-btns">
-                <a class="btn btn-ghost btn-sm" href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-free-ctee" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원 크티">크티 · 꼬망 무료 맛보기 0원 <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="btn btn-ghost btn-sm" href="https://webudding.com/store/product/detail/36560/" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-free-webudding" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원 위버딩">위버딩 · 꼬망 무료 맛보기 0원 <span class="arrow" aria-hidden="true">→</span></a>
-              </div>
-              <p class="cta-fine">가격·구성은 판매처 페이지에서 확인해 주세요. ‘오픈가’는 선착순 3명 한정 가격으로, 3건 판매 후 정가로 돌아갑니다. 이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
-            </aside>
+            </details>
           </div>
         </div>
       </div>

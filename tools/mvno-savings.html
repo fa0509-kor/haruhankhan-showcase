@@ -40,6 +40,9 @@
     .pick-link { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 10px; max-width: 100%; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: #20180c; font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; text-align: center; text-decoration: none; transition: transform .15s ease, background .15s ease; }
     .pick-link:hover { transform: translateY(-1px); background: #edb36f; }
     .pick-link b { font-weight: 800; }
+    /* v1.9.14 (2026-12-26): CTA 3→1 — 리틀리 직판 1개만 큰 주 버튼으로 (7/7 완결) */
+    .pick-lead { font-size: 14px; }
+    .pick-link { display: flex; width: 100%; box-sizing: border-box; min-height: 56px; padding: 16px 20px; border-radius: 16px; font-size: 16px; box-shadow: 0 14px 28px -16px rgba(226, 163, 90, 0.8); }
     @media (prefers-reduced-motion: reduce) {
       .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
     }
@@ -285,7 +288,7 @@
               <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
                 <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
                 <p class="pick-lead">아낀 통신비까지 고정비 전체를 노션 한곳에서 매달 자동으로 관리하세요.</p>
-                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-mvno-os" data-track-title="알뜰폰 계산기 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가</b> <span aria-hidden="true">→</span></a>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener noreferrer" data-track="cta-littly-mvno-notion" data-track-title="알뜰폰 계산기 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가 <span aria-hidden="true">→</span></b></a>
               </div>
               <div class="share-row">
                 <button type="button" class="share-btn" id="shareCopy" disabled>
@@ -296,28 +299,24 @@
               </div>
             </div>
 
-            <aside class="result-bridge" aria-label="다음에 해 볼 것">
-              <span class="rb-lead">아낀 내역을 매달 자동으로 관리하고 싶다면</span>
-              <a href="https://kmong.com/gig/914604" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-mvno-kmong" data-track-title="알뜰폰 계산기 · 크몽 자취 관리비 자동계산기 5,000원~">크몽 · 자취 관리비·공과금 노션 자동계산기 <b>5,000원~</b> <span aria-hidden="true">→</span></a>
-              <span class="rb-sep" aria-hidden="true">·</span>
-              <a href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener noreferrer" data-track="cta-littly-mvno-notion" data-track-title="알뜰폰 계산기 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가</b> <span aria-hidden="true">→</span></a>
-              <span class="rb-sep" aria-hidden="true">·</span>
-              <a href="../index.html#free" data-track="cta-bridge-mvno-free" data-track-title="알뜰폰 계산기 · 무료 12항목 점검표">무료 12항목 점검표 <b>0원</b> <span aria-hidden="true">→</span></a>
-            </aside>
-
-            <aside class="cta-card" aria-label="다음 단계">
-              <p class="cta-tag">통신비를 줄였다면</p>
-              <h2>통신비를 줄였다면,<br>나머지 고정비도 같이 보세요</h2>
-              <p>월세·관리비·전기·가스를 서울 원룸 기준과 견주면 더 줄일 곳이 보여요.</p>
-              <div class="cta-btns">
-                <a class="btn btn-forest" href="living-cost-check.html" data-track="tool-mvno-to-fixed" data-track-title="알뜰폰 계산기 → 고정비 진단">고정비·난방비 진단 계산기 <span class="arrow" aria-hidden="true">→</span></a>
+            <!-- v1.9.14 (2026-12-26): CTA 3→1 7/7 완결 — 다른 마켓·다음 계산기는 접힌 「다른 곳에서 보기」로 -->
+            <details class="more-links" aria-label="다른 곳에서 보기">
+              <summary>다른 곳에서 보기 (크몽·위버딩·크티·무료)</summary>
+              <div class="ml-body">
+                <p class="ml-lead">노션 자취 살림 OS·자동계산기·무료 12항목 점검표를 다른 마켓에서도 살 수 있고, 아낀 통신비는 다른 무료 계산기로 이어서 점검할 수 있어요.</p>
+                <ul class="ml-list">
+                  <li><a href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener noreferrer" data-track="cta-mvno-notion-ctee" data-track-title="알뜰폰 계산기 · 노션 OS 크티">크티 · 노션 자취 살림 OS <b>12,900원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener noreferrer" data-track="cta-mvno-notion-webudding" data-track-title="알뜰폰 계산기 · 노션 OS 위버딩">위버딩 · 노션 자취 살림 OS <b>8,000원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/914604" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-mvno-kmong" data-track-title="알뜰폰 계산기 · 크몽 자취 관리비 자동계산기 5,000원~">크몽 · 자취 관리비·공과금 노션 자동계산기 <b>5,000원~</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="../index.html#free" data-track="cta-bridge-mvno-free" data-track-title="알뜰폰 계산기 · 무료 12항목 점검표">무료 12항목 점검표 <b>0원</b> <span aria-hidden="true">→</span></a></li>
+                </ul>
+                <p class="ml-lead" style="margin-top:12px;">이어서 계산해 보기 (무료)</p>
+                <ul class="ml-list">
+                  <li><a href="living-cost-check.html" data-track="tool-mvno-to-fixed" data-track-title="알뜰폰 계산기 → 고정비 진단">고정비·난방비 진단 계산기 <b>무료</b> <span aria-hidden="true">→</span></a></li>
+                </ul>
+                <p class="cta-fine">이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
               </div>
-              <div class="cta-btns">
-                <a class="btn btn-ghost btn-sm" href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener noreferrer" data-track="cta-mvno-notion-ctee" data-track-title="알뜰폰 계산기 · 노션 OS 크티">노션 자취 살림 OS · 크티 12,900원 <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="btn btn-ghost btn-sm" href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener noreferrer" data-track="cta-mvno-notion-webudding" data-track-title="알뜰폰 계산기 · 노션 OS 위버딩">위버딩 8,000원 <span class="arrow" aria-hidden="true">→</span></a>
-              </div>
-              <p class="cta-fine">이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
-            </aside>
+            </details>
           </div>
         </div>
       </div>
