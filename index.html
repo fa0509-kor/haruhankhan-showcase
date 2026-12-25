@@ -1128,6 +1128,14 @@
   ]
 }
   </script>
+  <!-- v1.9.13 (2026-12-25): ?src= 출처 추적 — canonical이 지우는 쿼리 대신 GoatCounter path에 src만 남깁니다 -->
+  <script>
+    window.goatcounter = window.goatcounter || {};
+    window.goatcounter.path = function () {
+      var src = new URLSearchParams(location.search).get('src');
+      return location.pathname + (src ? '?src=' + encodeURIComponent(src.slice(0, 24)) : '');
+    };
+  </script>
   <!-- 방문 계측: GoatCounter (무료·개인용, 쿠키 없음, 2026-12-20) — 대시보드 https://haruhankhan.goatcounter.com/ -->
   <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>

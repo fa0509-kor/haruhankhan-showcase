@@ -239,6 +239,21 @@ select.field-select, .field select {
 .result-bridge a b { font-weight: 800; color: var(--coral-deep); }
 .result-bridge .rb-sep { color: rgba(18, 80, 58, 0.35); }
 
+/* ---------- 접힌 다른 곳에서 보기 (v1.9.13, 2026-12-25) ---------- */
+.more-links { border-radius: 16px; background: var(--forest-soft); border: 1px solid rgba(18, 80, 58, 0.16); font-size: 13px; line-height: 1.6; color: var(--forest-deep); }
+.more-links > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 12px 16px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; list-style: none; }
+.more-links > summary::-webkit-details-marker { display: none; }
+.more-links > summary::after { content: "+"; flex: none; font-size: 18px; line-height: 1; color: var(--forest-deep); }
+.more-links[open] > summary::after { content: "−"; }
+.more-links .ml-body { padding: 12px 16px 14px; border-top: 1px dashed rgba(18, 80, 58, 0.22); }
+.more-links .ml-lead { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.more-links .ml-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.more-links .ml-list li { display: flex; min-width: 0; }
+.more-links .ml-list a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; max-width: 100%; min-height: 40px; padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 800; color: var(--forest-deep); text-decoration: none; }
+.more-links .ml-list a:hover { border-color: var(--line-2); color: var(--coral-deep); }
+.more-links .ml-list a b { font-weight: 800; color: var(--coral-deep); }
+.more-links .cta-fine { margin-top: 10px; }
+
 /* ---------- CTA 카드 ---------- */
 .cta-card { padding: clamp(18px, 2.2vw, 24px); background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 18px 40px -30px rgba(20, 40, 30, 0.35); }
 .cta-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--coral); }
@@ -340,6 +355,7 @@ table.data tr:last-child td { border-bottom: 0; }
   .related-grid { grid-template-columns: minmax(0, 1fr); }
   .cta-btns .btn { flex: 1 1 100%; }
   .result-bridge .rb-sep { display: none; }
+  .more-links .ml-list a { width: 100%; box-sizing: border-box; }
   .badge-row { grid-template-columns: 62px minmax(0, 1fr); }
   .badge-row .b-tag { grid-column: 1 / -1; justify-self: start; }
   .seg { grid-template-columns: minmax(0, 1fr); }
