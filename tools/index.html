@@ -69,6 +69,12 @@
     @media (prefers-reduced-motion: reduce) {
       .qf-btn, .qf-btn:hover { transition: none; transform: none; }
     }
+    /* v1.9.15 (2026-12-26, P5): 정직한 신뢰 블록 — 무료 계산기로 먼저 검증하고 리틀리 직판 조건을 투명하게 */
+    .hh-trustnote { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 14px 30px -28px rgba(20, 40, 30, 0.45); }
+    .hh-trustnote p { margin: 0; font-size: 13px; line-height: 1.72; color: var(--ink-2); }
+    .hh-trustnote b { color: var(--ink); font-weight: 800; }
+    .hh-trustnote a { color: var(--forest-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 560px) { .hh-trustnote { padding: 13px 14px; } .hh-trustnote p { font-size: 12.5px; } }
   </style>
   <!-- v1.9.13 (2026-12-25): ?src= 출처 추적 — canonical이 지우는 쿼리 대신 GoatCounter path에 src만 남깁니다 -->
   <script>
@@ -263,6 +269,14 @@
             "@type": "Answer",
             "text": "네. 국세청 안내, 조세특례제한법, 한국전력공사·서울도시가스 요금표, 국토교통부 전월세 실거래가, 국가데이터처 가계동향조사, 소득세법 개정(법률 제22151호) 같은 공개 자료를 2026년 12월 21~25일 기준으로 반영한 참고용 추정이에요. 세법과 요금표는 바뀔 수 있으니 신청·신고 전에 최신 공고를 꼭 확인해 주세요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "계산기는 무료인데, 유료 자료는 뭘 더 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산기는 말 그대로 무료이고, 결과 아래 링크는 같은 기준으로 만든 유료 점검 팩·템플릿·전자책·플레이북·스티커로 가는 길이에요. 유료 자료는 리틀리 직판에서 결제하면 ZIP 파일로 받고, 하루한칸랩은 사업자등록 없이 올해 20건까지만 팔아요. 결제 전에 계산기 7종을 먼저 써 보고 구매 전에 확인할 것에서 근거와 조건을 확인하세요."
+          }
         }
       ]
     }
@@ -304,6 +318,10 @@
           <li>국세청·한전·서울도시가스 공개 자료 기준</li>
           <li>휴대폰에서도 그대로 열려요</li>
         </ul>
+        <!-- v1.9.15 (2026-12-26, P5): 정직한 신뢰 블록 -->
+        <aside class="hh-trustnote" aria-label="하루한칸랩 신뢰 안내">
+          <p><b>왜 계산기를 다 무료로 열어 두나요?</b> 결제 전에 먼저 써 보고 판단하세요. 계산기 7종은 로그인 없이 바로 돌아가고, 입력한 숫자는 브라우저 밖으로 나가지 않아요. 같은 기준으로 만든 유료 자료는 <a href="../index.html#buy">리틀리 직판 5종</a>에서 결제하면 ZIP 파일로 받아요. 하루한칸랩은 사업자등록 없이 리틀리 개인 판매자로 올해 20건까지만 팔고, 후기가 쌓이기 전에는 검산 근거와 무료 계산기로 먼저 보여 드려요.</p>
+        </aside>
       </div>
     </section>
 
@@ -452,6 +470,10 @@
           <details>
             <summary>계산 결과가 실제 세금·고지서와 다를 수 있나요?</summary>
             <div class="a">네. 국세청 안내, 조세특례제한법, 한국전력공사·서울도시가스 요금표, 국토교통부 전월세 실거래가, 국가데이터처 가계동향조사 같은 공개 자료를 2026년 12월 21~25일 기준으로 반영한 참고용 추정이에요. 세법과 요금표는 바뀔 수 있으니 신청·신고 전에 최신 공고를 꼭 확인해 주세요.</div>
+          </details>
+          <details>
+            <summary>계산기는 무료인데, 유료 자료는 뭘 더 주나요?</summary>
+            <div class="a">계산기는 말 그대로 무료이고, 결과 아래 링크는 같은 기준으로 만든 유료 점검 팩·템플릿·전자책·플레이북·스티커로 가는 길이에요. 유료 자료는 리틀리 직판에서 결제하면 ZIP 파일로 받고, 하루한칸랩은 사업자등록 없이 올해 20건까지만 팔아요. 결제 전에 계산기 7종을 먼저 써 보고 <a href="../index.html#trust">구매 전에 확인할 것</a>에서 근거와 조건을 확인하세요.</div>
           </details>
         </div>
       </div>
