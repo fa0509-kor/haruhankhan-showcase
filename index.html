@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="AAOjPY2EtM7Xn001FWomoBDLjjWbuyhwf9_O9CwCBSg" />
   <title>하루한칸랩 — 자취 생활비·절약·노션 플래너 | 무료 난방비·관리비·고정비·월세 계산기</title>
-  <meta name="description" content="자취 생활비·절약·노션 플래너 하루한칸랩. 난방비·관리비·고정비·월세를 무료 자취 계산기 7종(월세 세액공제·연말정산 진단·고정비·알뜰폰·2027 최저임금·4대보험·알바 2.2% 원천징수)과 30초 고정비 진단기로 바로 계산하고, 무료 3분 점검표 12항목·노션 자취 살림 OS·2027 연말정산·월세 세액공제 실전 점검 팩(9,900원·멤버 4,950원)으로 이어가세요.">
+  <meta name="description" content="자취 생활비·절약·노션 플래너 하루한칸랩. 난방비·관리비·고정비·월세를 무료 자취 계산기 7종과 30초 고정비 진단기로 바로 계산하고, 무료 3분 점검표 12항목·노션 자취 살림 OS·2027 연말정산·월세 세액공제 점검 팩으로 이어가세요.">
   <meta name="theme-color" content="#f7f4ed">
   <link rel="canonical" href="https://fa0509-kor.github.io/haruhankhan-showcase/">
   <meta property="og:type" content="website">
@@ -19,9 +19,8 @@
   <meta name="twitter:title" content="하루한칸랩 — 자취 생활비·절약·노션 플래너 | 자취 고정비는 새는 곳이 정해져 있습니다">
   <meta name="twitter:description" content="난방비·관리비·월세·고정비, 무료 자취 계산기 7종과 30초 고정비 진단기·3분 점검표 12항목부터 2027 연말정산·월세 점검 팩, 노션 자취 살림 OS, 실측 바이블까지.">
   <meta name="twitter:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-hero.png">
+  <link rel="preload" as="image" href="assets/notion-os-hero.webp" type="image/webp" fetchpriority="high">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312503a'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
       --paper: #f7f4ed;
@@ -632,10 +631,10 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
-      .btn, .market, .hv-badge, .gal-btn, .kmong-item, .diag-bar i, .diag-reset, .pick-link, .pick-link .arrow { transition: none; }
+      .btn, .market, .hv-badge, .gal-btn, .kmong-item, .diag-bar i, .diag-reset, .pick-link, .pick-link .arrow, .sticky-cta, .sticky-cta.show { transition: none; }
     }
 
-    /* ---------- 모바일 하단 고정 CTA (v1.3) ---------- */
+    /* ---------- 모바일 하단 고정 CTA (v1.3 → v1.9.17: .hero를 벗어난 뒤에만 표시) ---------- */
     .sticky-cta { display: none; }
     @media (max-width: 720px) {
       body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
@@ -654,7 +653,13 @@
         box-shadow: 0 -10px 26px -20px rgba(20, 40, 30, 0.55);
         -webkit-backdrop-filter: blur(10px);
         backdrop-filter: blur(10px);
+        /* v1.9.17 (P19): 첫 화면(히어로)에서는 숨겨 히어로 보조 CTA 「무료 계산기 7종 보기」를 가리지 않습니다.
+           .hero가 화면을 벗어나면 스크립트가 .show를 붙입니다. */
+        transform: translateY(115%);
+        visibility: hidden;
+        transition: transform .22s ease, visibility 0s linear .22s;
       }
+      .sticky-cta.show { transform: none; visibility: visible; transition: transform .22s ease; }
       .sticky-cta .btn {
         width: 100%;
         min-height: 46px;
@@ -1265,10 +1270,10 @@
           <div class="hero-visual" aria-label="하루한칸랩 대표 상품 실제 화면 미리보기">
             <div class="hv-main">
               <div class="hv-bar" aria-hidden="true"><i></i><i></i><i></i><span>notion-os-hero</span></div>
-              <img src="assets/notion-os-hero.png" width="1200" height="1680" alt="노션 OS 지출 장부 + 예산 경고 화면" fetchpriority="high" decoding="async">
+              <picture><source type="image/webp" srcset="assets/notion-os-hero.webp"><img src="assets/notion-os-hero.png" width="1200" height="1680" alt="노션 OS 지출 장부 + 예산 경고 화면" fetchpriority="high" decoding="async"></picture>
             </div>
             <figure class="hv-float">
-              <img src="assets/fixedcost-calc-hero.png" width="1280" height="1210" alt="자취 생활비 자동계산기 — 월세 세액공제 vs 현금영수증 판정 화면" fetchpriority="high" decoding="async">
+              <picture><source type="image/webp" srcset="assets/fixedcost-calc-hero.webp"><img src="assets/fixedcost-calc-hero.png" width="1280" height="1210" alt="자취 생활비 자동계산기 — 월세 세액공제 vs 현금영수증 판정 화면" loading="lazy" decoding="async"></picture>
             </figure>
             <a class="hv-badge" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer">
               <b>무료 점검표</b>
@@ -1584,9 +1589,9 @@
           <figure class="free-visual">
             <div class="free-shot">
               <div class="free-frame">
-                <img src="assets/free-checklist-web.png" width="1280" height="1410" alt="무료 점검표 웹 버전 — 체크박스 12항목" loading="lazy" decoding="async">
+                <picture><source type="image/webp" srcset="assets/free-checklist-web.webp"><img src="assets/free-checklist-web.png" width="1280" height="1410" alt="무료 점검표 웹 버전 — 체크박스 12항목" loading="lazy" decoding="async"></picture>
               </div>
-              <img class="free-cover" src="assets/free-checklist-cover.png" width="1489" height="2105" alt="무료 점검표 PDF A4 전체 페이지" loading="lazy" decoding="async">
+              <picture><source type="image/webp" srcset="assets/free-checklist-cover.webp"><img class="free-cover" src="assets/free-checklist-cover.png" width="1489" height="2105" alt="무료 점검표 PDF A4 전체 페이지" loading="lazy" decoding="async"></picture>
               <span class="free-badge">A4 1장 · 인쇄용 PDF</span>
             </div>
             <figcaption class="free-frame-cap">무료 점검표 웹 버전 — 체크박스 12항목</figcaption>
@@ -1665,23 +1670,23 @@
           </div>
           <div class="gallery" tabindex="0" role="region" aria-label="노션 OS 실제 구동 화면 갤러리 — 좌우로 넘겨 보세요">
             <figure class="shot">
-              <div class="shot-frame"><img src="assets/notion-os-hero.png" width="1200" height="1680" alt="노션 OS 지출 장부 + 예산 경고 화면" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/notion-os-hero.webp"><img src="assets/notion-os-hero.png" width="1200" height="1680" alt="노션 OS 지출 장부 + 예산 경고 화면" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>지출 장부 + 예산 경고</b> 남은 예산과 오늘 쓸 수 있는 금액이 한눈에</figcaption>
             </figure>
             <figure class="shot">
-              <div class="shot-frame"><img src="assets/notion-os-utilities.png" width="1200" height="1680" alt="노션 OS 공과금 12개월·단가 추적 화면" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/notion-os-utilities.webp"><img src="assets/notion-os-utilities.png" width="1200" height="1680" alt="노션 OS 공과금 12개월·단가 추적 화면" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>공과금 12개월 · 단가 추적</b> 요금 인상과 사용량 증가를 구분</figcaption>
             </figure>
             <figure class="shot">
-              <div class="shot-frame"><img src="assets/notion-os-setup.png" width="1200" height="1680" alt="노션 OS 5분 세팅 안내 (단계별 표)" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/notion-os-setup.webp"><img src="assets/notion-os-setup.png" width="1200" height="1680" alt="노션 OS 5분 세팅 안내 (단계별 표)" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>5분 세팅 가이드</b> 복제부터 고지서 입력까지 7단계</figcaption>
             </figure>
             <figure class="shot">
-              <div class="shot-frame"><img src="assets/notion-os-guide-cover.png" width="1200" height="1680" alt="노션 OS 구매자 사용가이드 표지" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/notion-os-guide-cover.webp"><img src="assets/notion-os-guide-cover.png" width="1200" height="1680" alt="노션 OS 구매자 사용가이드 표지" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>구매자 사용가이드</b> PDF 7쪽 표지</figcaption>
             </figure>
             <figure class="shot wide">
-              <div class="shot-frame"><img src="assets/notion-os-calculator.png" width="1280" height="1055" alt="노션 OS 부록 자취 살림 자동계산기 v1.0 실제 구동 화면" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/notion-os-calculator.webp"><img src="assets/notion-os-calculator.png" width="1280" height="1055" alt="노션 OS 부록 자취 살림 자동계산기 v1.0 실제 구동 화면" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>부록 자동계산기 v1.0</b> 6개 탭, 브라우저에서 바로 구동</figcaption>
             </figure>
           </div>
@@ -1760,27 +1765,27 @@
           </div>
           <div class="gallery" tabindex="0" role="region" aria-label="실측 바이블과 자동계산기 실제 구동 화면 갤러리 — 좌우로 넘겨 보세요">
             <figure class="shot">
-              <div class="shot-frame"><img src="assets/fixedcost-bible-cover.png" width="1242" height="1756" alt="자취 고정비 방어 실측 바이블 2027 전자책 표지" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/fixedcost-bible-cover.webp"><img src="assets/fixedcost-bible-cover.png" width="1242" height="1756" alt="자취 고정비 방어 실측 바이블 2027 전자책 표지" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>전자책 표지</b> 48쪽 · 계산기 4종 포함</figcaption>
             </figure>
             <figure class="shot">
-              <div class="shot-frame"><img src="assets/fixedcost-bible-sample.png" width="1242" height="1756" alt="전자책 본문 1장 원룸 월세·관리비 숨은 비용 (6쪽)" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/fixedcost-bible-sample.webp"><img src="assets/fixedcost-bible-sample.png" width="1242" height="1756" alt="전자책 본문 1장 원룸 월세·관리비 숨은 비용 (6쪽)" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>본문 6쪽</b> 원룸 월세·관리비, 숨은 비용부터 해부</figcaption>
             </figure>
             <figure class="shot wide">
-              <div class="shot-frame"><img src="assets/fixedcost-calc-hero.png" width="1280" height="1210" alt="자취 생활비 자동계산기 — 월세 세액공제 vs 현금영수증 판정" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/fixedcost-calc-hero.webp"><img src="assets/fixedcost-calc-hero.png" width="1280" height="1210" alt="자취 생활비 자동계산기 — 월세 세액공제 vs 현금영수증 판정" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>계산기 ①</b> 월세 세액공제 vs 현금영수증, 무엇이 유리한지</figcaption>
             </figure>
             <figure class="shot wide">
-              <div class="shot-frame"><img src="assets/fixedcost-calc-heating.png" width="1280" height="1334" alt="자동계산기 — 난방·전기 누진제 시뮬레이터" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/fixedcost-calc-heating.webp"><img src="assets/fixedcost-calc-heating.png" width="1280" height="1334" alt="자동계산기 — 난방·전기 누진제 시뮬레이터" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>계산기 ②</b> 난방·전기 누진 시뮬레이터</figcaption>
             </figure>
             <figure class="shot wide">
-              <div class="shot-frame"><img src="assets/fixedcost-calc-cost.png" width="1280" height="1396" alt="자동계산기 — 실질 주거비(숨은 관리비 포함)" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/fixedcost-calc-cost.webp"><img src="assets/fixedcost-calc-cost.png" width="1280" height="1396" alt="자동계산기 — 실질 주거비(숨은 관리비 포함)" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>계산기 ③</b> 실질 주거비, 숨은 관리비까지 포함</figcaption>
             </figure>
             <figure class="shot phone">
-              <div class="shot-frame"><img src="assets/fixedcost-calc-mobile.png" width="780" height="2744" alt="자동계산기 모바일 화면 (390px 뷰포트 실제 구동)" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/fixedcost-calc-mobile.webp"><img src="assets/fixedcost-calc-mobile.png" width="780" height="2744" alt="자동계산기 모바일 화면 (390px 뷰포트 실제 구동)" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>모바일 실구동</b> 390px 화면에서도 그대로 동작</figcaption>
             </figure>
           </div>
@@ -1863,27 +1868,27 @@
           </div>
           <div class="gallery" tabindex="0" role="region" aria-label="2027 연말정산·월세 세액공제 실전 점검 팩 미리보기 — 좌우로 넘겨 보세요">
             <figure class="shot">
-              <div class="shot-frame"><img src="assets/season-pack-2027-p1.png" width="869" height="1228" alt="점검 팩 1쪽 — 30초 예상 환급표와 월세 세액공제 요건" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/season-pack-2027-p1.webp"><img src="assets/season-pack-2027-p1.png" width="869" height="1228" alt="점검 팩 1쪽 — 30초 예상 환급표와 월세 세액공제 요건" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>1쪽</b> 30초 예상 환급표 (2027년 2월·2028년 2월)</figcaption>
             </figure>
             <figure class="shot">
-              <div class="shot-frame"><img src="assets/season-pack-2027-p2.png" width="869" height="1228" alt="점검 팩 2쪽 — 월세 세액공제 vs 현금영수증 소득공제 판정표" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/season-pack-2027-p2.webp"><img src="assets/season-pack-2027-p2.png" width="869" height="1228" alt="점검 팩 2쪽 — 월세 세액공제 vs 현금영수증 소득공제 판정표" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>2쪽</b> 판정표 — 세액공제 vs 현금영수증</figcaption>
             </figure>
             <figure class="shot">
-              <div class="shot-frame"><img src="assets/season-pack-2027-p3.png" width="869" height="1228" alt="점검 팩 3쪽 — 제출 전 자가진단 12항목과 자주 묻는 질문 3개" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/season-pack-2027-p3.webp"><img src="assets/season-pack-2027-p3.png" width="869" height="1228" alt="점검 팩 3쪽 — 제출 전 자가진단 12항목과 자주 묻는 질문 3개" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>3쪽</b> 제출 전 자가진단 12항목 · 자주 묻는 질문 3개</figcaption>
             </figure>
             <figure class="shot">
-              <div class="shot-frame"><img src="assets/season-pack-2027-p4.png" width="869" height="1228" alt="점검 팩 4쪽 — 2027년 지급분부터 달라지는 것과 자주 하는 실수 TOP 6" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/season-pack-2027-p4.webp"><img src="assets/season-pack-2027-p4.png" width="869" height="1228" alt="점검 팩 4쪽 — 2027년 지급분부터 달라지는 것과 자주 하는 실수 TOP 6" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>4쪽</b> 2027 개정 대비표 · 자주 하는 실수 TOP 6</figcaption>
             </figure>
             <figure class="shot wide">
-              <div class="shot-frame"><img src="assets/season-pack-2027-calc.png" width="1375" height="1235" alt="월세 세액공제 환급 계산기 실제 구동 화면 — 총급여 3,600만 원·월세 100만 원 예시로 2027년 2월 1,700,000원, 2028년 2월 2,040,000원 계산 결과" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/season-pack-2027-calc.webp"><img src="assets/season-pack-2027-calc.png" width="1375" height="1235" alt="월세 세액공제 환급 계산기 실제 구동 화면 — 총급여 3,600만 원·월세 100만 원 예시로 2027년 2월 1,700,000원, 2028년 2월 2,040,000원 계산 결과" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>환급 계산기 실구동</b> 총급여 3,600만 원·월세 100만 원 예시 — 두 해 차이 +340,000원</figcaption>
             </figure>
             <figure class="shot wide">
-              <div class="shot-frame"><img src="assets/season-pack-2027-thumb.png" width="1600" height="1200" alt="2027 연말정산·월세 세액공제 실전 점검 팩 썸네일 — 월세 세액공제 1,000만 → 1,400만 원" loading="lazy" decoding="async"></div>
+              <div class="shot-frame"><picture><source type="image/webp" srcset="assets/season-pack-2027-thumb.webp"><img src="assets/season-pack-2027-thumb.png" width="1600" height="1200" alt="2027 연말정산·월세 세액공제 실전 점검 팩 썸네일 — 월세 세액공제 1,000만 → 1,400만 원" loading="lazy" decoding="async"></picture></div>
               <figcaption><b>표지</b> 월세 세액공제 1,000만 → 1,400만 원</figcaption>
             </figure>
           </div>
@@ -2737,6 +2742,25 @@
     <a class="btn btn-ghost" href="tools/">무료 계산기 7종</a>
     <a class="btn btn-primary" href="#diagnosis">30초 무료 진단</a>
   </nav>
+
+  <!-- v1.9.17 (P19): 모바일 하단 고정 CTA는 .hero가 화면을 벗어난 뒤에만 보입니다. -->
+  <script>
+    (function () {
+      var bar = document.querySelector('.sticky-cta');
+      var hero = document.querySelector('.hero');
+      if (!bar || !hero) return;
+      function set(show) { bar.classList.toggle('show', !!show); }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          set(!entries[0].isIntersecting);
+        }, { threshold: 0 }).observe(hero);
+      } else {
+        var onScroll = function () { set(hero.getBoundingClientRect().bottom <= 0); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+    })();
+  </script>
 
   <!-- ========== 방문 계측 CTA 이벤트 (v1.7, 2026-12-20) ========== -->
   <!-- 페이지뷰는 head의 GoatCounter 스크립트가 보내고, 여기서는 주요 CTA 클릭·진단 완료를 이벤트로만 보냅니다. -->

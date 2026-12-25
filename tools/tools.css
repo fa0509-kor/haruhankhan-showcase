@@ -1,4 +1,4 @@
-/* 하루한칸랩 무료 계산기 7종 공통 스타일 (2026-12-21 → 2026-12-25)
+/* 하루한칸랩 무료 계산기 7종 공통 스타일 (2026-12-21 → 2026-12-26, v1.9.17 모바일 첫 화면 축약)
    - 쇼케이스(index.html)의 색·타이포 토큰을 그대로 사용합니다. */
 :root {
   --paper: #f7f4ed;
@@ -350,7 +350,21 @@ table.data tr:last-child td { border-bottom: 0; }
   .brand small { display: none; }
   .tool-nav { gap: 12px; font-size: 12px; overflow-x: auto; max-width: 62vw; scrollbar-width: none; }
   .tool-nav::-webkit-scrollbar { display: none; }
-  .hero { padding-top: 22px; }
+  /* v1.9.17 (2026-12-26, P19): 390×664 첫 화면에 첫 입력칸이 들어오도록 상단 여백·리드 줄 수를 축약합니다.
+     문구·링크·입력값은 그대로 두고, 모바일에서만 히어로 여백·리드를 2줄로 줄이고 신뢰 칩(.trust)은 숨깁니다(데스크톱 표시 유지). */
+  .hero { padding-top: 10px; padding-bottom: 14px; }
+  .hero .crumbs { font-size: 11.5px; }
+  .hero .kicker { margin-top: 8px; font-size: 10.5px; letter-spacing: 0.12em; }
+  .hero h1 { margin-top: 6px; font-size: clamp(26px, 7.4vw, 36px); }
+  .hero .lede { margin-top: 8px; font-size: 13.5px; line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .hero .trust { display: none; }
+  .calc-sec { padding-top: 10px; }
+  .calc-card { padding: 14px 16px 16px; }
+  .calc-head h2 { font-size: 16px; }
+  .calc-hint { margin-top: 4px; font-size: 12px; line-height: 1.5; }
+  .field { margin-top: 10px; }
+  .field .hint { margin-top: 4px; line-height: 1.5; }
+  .seg span { min-height: 44px; }
   .field-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .related-grid { grid-template-columns: minmax(0, 1fr); }
   .cta-btns .btn { flex: 1 1 100%; }
