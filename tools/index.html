@@ -46,6 +46,29 @@
       .key2027 { padding: 18px 16px; }
       .key2027-grid { grid-template-columns: minmax(0, 1fr); }
     }
+
+    /* v1.9.11 (2026-12-25): 내 상황별 빠른 찾기 필터 — 허브 전용 */
+    .qf-sec { padding-top: 6px; padding-bottom: 4px; }
+    .quickfind { padding: 16px 18px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 18px 40px -32px rgba(20, 40, 30, 0.4); }
+    .qf-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+    .qf-title { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .qf-count { font-size: 12px; font-weight: 800; color: var(--forest-deep); }
+    .qf-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .qf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 9px 16px; border: 1.5px solid var(--line-2); border-radius: 999px; background: #fff; color: var(--ink-2); font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease, transform .15s ease; }
+    .qf-btn:hover { border-color: var(--forest); color: var(--forest-deep); transform: translateY(-1px); }
+    .qf-btn[aria-pressed="true"] { border-color: var(--forest); background: var(--forest); color: #fff; box-shadow: 0 10px 20px -14px rgba(18, 80, 58, 0.8); }
+    .qf-btn .qf-n { font-size: 11.5px; font-weight: 800; opacity: 0.72; font-variant-numeric: tabular-nums; }
+    .qf-btn[aria-pressed="true"] .qf-n { opacity: 0.86; }
+    .tool-card[hidden] { display: none; }
+    .tool-cards { scroll-margin-top: 84px; }
+    @media (max-width: 560px) {
+      .quickfind { padding: 14px 14px 16px; }
+      .qf-btns { gap: 7px; }
+      .qf-btn { flex: 1 1 calc(50% - 4px); padding: 9px 10px; font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .qf-btn, .qf-btn:hover { transition: none; transform: none; }
+    }
   </style>
   <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
   <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
@@ -276,6 +299,24 @@
       </div>
     </section>
 
+    <!-- ========== v1.9.11: 내 상황별 빠른 찾기 (필터) ========== -->
+    <section class="sec qf-sec" aria-labelledby="qfTitle">
+      <div class="wrap">
+        <div class="quickfind" id="quickfind">
+          <div class="qf-head">
+            <h2 class="qf-title" id="qfTitle">내 상황별 빠른 찾기</h2>
+            <p class="qf-count" id="qfCount" aria-live="polite">7개 계산기</p>
+          </div>
+          <div class="qf-btns" role="group" aria-label="상황별 계산기 필터">
+            <button type="button" class="qf-btn" data-cat="all" aria-pressed="true">전체 <span class="qf-n">7</span></button>
+            <button type="button" class="qf-btn" data-cat="student" aria-pressed="false">🎓 학생·알바 <span class="qf-n">3</span></button>
+            <button type="button" class="qf-btn" data-cat="home" aria-pressed="false">🏠 자취·월세 <span class="qf-n">3</span></button>
+            <button type="button" class="qf-btn" data-cat="tax" aria-pressed="false">💼 연말정산 <span class="qf-n">2</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== v1.9.9: 2027 개정 핵심 한눈에 ========== -->
     <section class="sec" style="padding-top: 6px; padding-bottom: 10px;" aria-labelledby="key2027Title">
       <div class="wrap">
@@ -317,50 +358,50 @@
 
     <section class="sec" style="padding-top: 8px;" aria-label="무료 계산기 7종">
       <div class="wrap">
-        <div class="tool-cards">
-          <a class="tool-card" href="rent-tax-credit.html" data-track="tool-hub-rent" data-track-title="허브 → 월세 세액공제 계산기">
+        <div class="tool-cards" id="toolCards">
+          <a class="tool-card" href="rent-tax-credit.html" data-cats="home tax" data-track="tool-hub-rent" data-track-title="허브 → 월세 세액공제 계산기">
             <span class="tool-no">01 · 연말정산</span>
             <h2>2027 월세 세액공제<br>환급액 계산기</h2>
             <p>총급여와 월세, 낸 개월 수만 넣으면 2026년 귀속 예상 환급액이 바로 나와요. 2027년 개정(한도 1,400만 원·청년 17%)으로 얼마가 바뀌는지도 같이 보여 드려요.</p>
             <div class="tool-meta"><span>17% / 15%</span><span>한도 1,000만·1,400만 원</span></div>
             <span class="tool-go">환급액 계산하기 <span aria-hidden="true">→</span></span>
           </a>
-          <a class="tool-card" href="living-cost-check.html" data-track="tool-hub-fixed" data-track-title="허브 → 고정비·난방비 진단">
+          <a class="tool-card" href="living-cost-check.html" data-cats="home" data-track="tool-hub-fixed" data-track-title="허브 → 고정비·난방비 진단">
             <span class="tool-no">02 · 고정비·난방비</span>
             <h2>서울 자취 난방비·<br>고정비 진단 계산기</h2>
             <p>이번 달 월세·관리비·전기·가스 고지서 숫자를 그대로 옮겨 적어 보세요. 서울 원룸 월세 중앙값(48만 원), 관리비 30%, 1인 가구 평균 전력(194kWh), 전기 누진 400kWh 경계와 견줘 어디가 센지 알려 드려요.</p>
             <div class="tool-meta"><span>전기 누진 400kWh</span><span>가스 1℃ 절감</span></div>
             <span class="tool-go">고지서 비교하기 <span aria-hidden="true">→</span></span>
           </a>
-          <a class="tool-card" href="mvno-savings.html" data-track="tool-hub-mvno" data-track-title="허브 → 알뜰폰 절감 계산기">
+          <a class="tool-card" href="mvno-savings.html" data-cats="home" data-track="tool-hub-mvno" data-track-title="허브 → 알뜰폰 절감 계산기">
             <span class="tool-no">03 · 통신비 절감</span>
             <h2>알뜰폰 통신비<br>절감 계산기</h2>
             <p>지금 내는 한 달 통신비와 데이터 사용량을 넣으면, 알뜰폰으로 바꿨을 때 월·연간·2년에 얼마가 남는지 계산해 드려요. 1인 가구 평균 통신비(월 53,966원)보다 높은지도 같이 보여 드려요.</p>
             <div class="tool-meta"><span>데이터 구간별 참고 요금</span><span>위약금 반영</span></div>
             <span class="tool-go">절약액 계산하기 <span aria-hidden="true">→</span></span>
           </a>
-          <a class="tool-card" href="year-end-tax-check.html" data-track="tool-hub-tax" data-track-title="허브 → 연말정산 간이 진단기">
+          <a class="tool-card" href="year-end-tax-check.html" data-cats="tax" data-track="tool-hub-tax" data-track-title="허브 → 연말정산 간이 진단기">
             <span class="tool-no">04 · 연말정산</span>
             <h2>2027 연말정산<br>체크카드·월세 간이 진단기</h2>
             <p>연 총급여, 신용카드·체크카드·현금영수증 사용액, 연간 월세를 넣으면 총급여 25% 기준선 돌파 여부와 신용→체크 전환 팁, 월세 세액공제 간이 환급액을 한 화면에서 보여 드려요.</p>
             <div class="tool-meta"><span>총급여 25% 기준선</span><span>카드 한도 300만 원</span></div>
             <span class="tool-go">간이 진단하기 <span aria-hidden="true">→</span></span>
           </a>
-          <a class="tool-card" href="min-wage-2027.html" data-track="tool-hub-minwage" data-track-title="허브 → 최저임금 계산기">
+          <a class="tool-card" href="min-wage-2027.html" data-cats="student" data-track="tool-hub-minwage" data-track-title="허브 → 최저임금 계산기">
             <span class="tool-no">05 · 2027 최저임금</span>
             <h2>2027 최저임금<br>월급·주휴수당 계산기</h2>
             <p>2027년 최저시급 10,700원으로 주휴수당과 월 세전 급여, 2026년(10,320원) 대비 증가액, 4대보험·3.3% 공제 후 실수령 추정치를 계산해요.</p>
             <div class="tool-meta"><span>시급 10,700원</span><span>월 2,236,300원(209h)</span></div>
             <span class="tool-go">월급 계산하기 <span aria-hidden="true">→</span></span>
           </a>
-          <a class="tool-card" href="four-insurance-2027.html" data-track="tool-hub-ins" data-track-title="허브 → 4대보험 계산기">
+          <a class="tool-card" href="four-insurance-2027.html" data-cats="student" data-track="tool-hub-ins" data-track-title="허브 → 4대보험 계산기">
             <span class="tool-no">06 · 4대보험</span>
             <h2>2027 4대보험·<br>국민연금 인상 계산기</h2>
             <p>월 세전 급여를 넣으면 국민연금 5.0%·건강보험·장기요양·고용보험 근로자 부담액, 2026년 대비 월 추가 부담액, 예상 실수령액을 계산해요.</p>
             <div class="tool-meta"><span>국민연금 10.0%</span><span>장기요양 13.90%(공포 전)</span></div>
             <span class="tool-go">보험료 계산하기 <span aria-hidden="true">→</span></span>
           </a>
-          <a class="tool-card" href="part-time-tax-2027.html" data-track="tool-hub-tax22" data-track-title="허브 → 알바 원천징수·5월 환급 계산기">
+          <a class="tool-card" href="part-time-tax-2027.html" data-cats="student" data-track="tool-hub-tax22" data-track-title="허브 → 알바 원천징수·5월 환급 계산기">
             <span class="tool-no">07 · 알바 원천징수</span>
             <h2>2027 알바 2.2%·3.3%<br>원천징수·5월 환급 계산기</h2>
             <p>월·연 알바·프리랜서 수입을 넣으면 이미 떼인 원천징수 세액, 2026 vs 2027 실수령 차이(+1.1%p), 단순경비율 업종별 5월 종합소득세 간이 예상 환급 범위와 체크리스트 3줄을 보여 드려요.</p>
@@ -428,5 +469,54 @@
   </footer>
 
   <script src="tools.js?v=20261225b"></script>
+  <script>
+  /* v1.9.11 (2026-12-25): 내 상황별 빠른 찾기 — 상황별로 계산기 카드를 골라 보여 줍니다. 입력값 없음, 브라우저 안에서만 동작. */
+  (function () {
+    var box = document.getElementById('quickfind');
+    if (!box) return;
+    var btns = box.querySelectorAll('.qf-btn');
+    var cards = document.querySelectorAll('#toolCards .tool-card');
+    var countEl = document.getElementById('qfCount');
+    var grid = document.getElementById('toolCards');
+    var labels = { all: '전체', student: '학생·알바', home: '자취·월세', tax: '연말정산' };
+    var current = 'all';
+
+    function countFor(cat) {
+      var n = 0;
+      for (var i = 0; i < cards.length; i++) {
+        if (cat === 'all' || (' ' + cards[i].getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') !== -1) n++;
+      }
+      return n;
+    }
+
+    function apply(cat, scroll) {
+      current = cat;
+      for (var i = 0; i < cards.length; i++) {
+        var hide = cat !== 'all' && (' ' + cards[i].getAttribute('data-cats') + ' ').indexOf(' ' + cat + ' ') === -1;
+        cards[i].hidden = hide;
+      }
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-cat') === cat ? 'true' : 'false');
+        var n = btns[j].querySelector('.qf-n');
+        if (n) n.textContent = countFor(btns[j].getAttribute('data-cat'));
+      }
+      if (countEl) countEl.textContent = cat === 'all' ? '7개 계산기' : labels[cat] + ' ' + countFor(cat) + '개';
+      if (scroll && grid) {
+        try { grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { grid.scrollIntoView(); }
+      }
+    }
+
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].addEventListener('click', function () {
+        var cat = this.getAttribute('data-cat');
+        var changed = cat !== current;
+        apply(cat, true);
+        if (changed && window.hhTrack) window.hhTrack('hub-filter-' + cat, '허브 필터 · ' + labels[cat]);
+      });
+    }
+
+    apply('all', false);
+  })();
+  </script>
 </body>
 </html>

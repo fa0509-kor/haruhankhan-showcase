@@ -23,6 +23,20 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="tools.css?v=20261225b">
+  <style>
+    /* v1.9.11 (2026-12-25): 내 결과 한 줄 복사 */
+    .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
+    .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 10px 18px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: var(--gold); color: #20180c; font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; transition: transform .15s ease, background .15s ease, opacity .15s ease; }
+    .share-btn:hover { transform: translateY(-1px); background: #edb36f; }
+    .share-btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+    .share-btn svg { width: 15px; height: 15px; flex: none; }
+    .share-hint { font-size: 11.5px; line-height: 1.5; color: rgba(241, 234, 223, 0.68); }
+    .share-toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 90; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 999px; background: #173f31; color: #fff; border: 1px solid rgba(226, 163, 90, 0.7); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5); font-size: 13.5px; font-weight: 800; text-align: center; }
+    .share-toast[hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .share-btn, .share-btn:hover { transition: none; transform: none; }
+    }
+  </style>
   <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
   <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
@@ -291,6 +305,13 @@
                 <ol id="checklist"></ol>
               </div>
               <p class="result-note">간이 추정치예요. 단순경비율(2025년 귀속 고시)과 본인 기본공제 150만 원, 표준세액공제 7만 원만 반영했고, 근로소득 같은 다른 소득·부양가족·국민연금·노란우산·연금계좌 공제·장부 경비는 빠져 있어요. 실제 환급액은 2027년 5월 종합소득세 신고와 국세청 심사로 정해져요.</p>
+              <div class="share-row">
+                <button type="button" class="share-btn" id="shareCopy" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+                  내 결과 한 줄 복사
+                </button>
+                <span class="share-hint">결과 요약과 이 계산기 주소를 함께 복사해요</span>
+              </div>
             </div>
 
             <aside class="result-bridge" aria-label="다음에 해 볼 것">
@@ -476,6 +497,8 @@
     </div>
   </footer>
 
+  <div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden>복사됐어요</div>
+
   <script src="tools.js?v=20261225b"></script>
   <script>
   // >>> CORE-START (계산 로직: 검산 테스트가 이 구간을 그대로 실행합니다)
@@ -575,6 +598,43 @@
     var incomeUnit = $('incomeUnit'), incomeHint = $('incomeHint'), monthChips = $('monthChips'), yearChips = $('yearChips'), jobHint = $('jobHint');
     var DEFAULTS = { basis: 'month', income: '250', wh: 'y2026', job: '940909' };
     var calcDone = false;
+    var shareCopy = $('shareCopy'), shareToast = $('shareToast');
+    var shareLine = '';
+    var toastTimer = null;
+    var SHARE_URL = 'https://fa0509-kor.github.io/haruhankhan-showcase/tools/part-time-tax-2027.html';
+
+    function showShareToast(msg) {
+      if (!shareToast) return;
+      shareToast.textContent = msg;
+      shareToast.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { shareToast.hidden = true; }, 2200);
+    }
+
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    function copyLine(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
 
     function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
     function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
@@ -623,6 +683,8 @@
       lblWithhold.textContent = '① 이미 떼인 원천징수 (3.3%)';
       lblImmediate.textContent = '② 2027년부터 즉시 더 받는 금액 (+1.1%p)';
       lblRefund.textContent = '③ 2027년 5월 간이 예상 환급액';
+      shareLine = '';
+      if (shareCopy) shareCopy.disabled = true;
     }
 
     function rangeHtml(res) {
@@ -771,7 +833,27 @@
         checklist.appendChild(li);
       }
       checkBox.hidden = false;
+
+      var incomeTxt = month ? '월 ' + fmt(man) + '만 원' : '연 ' + fmt(man) + '만 원';
+      var whTxt = whType === 'y2026' ? '2026년 지급 3.3%' : (whType === 'y2027' ? '2027년 지급 2.2%' : '2027년 지급 예외 업종 3.3%');
+      var resultTxt = res.refundBase >= 0 ? '간이 예상 환급 ' + won(res.refundBase) : '간이 예상 추납 ' + won(-res.refundBase);
+      shareLine = '알바 원천징수·5월 환급 계산기 · ' + incomeTxt + ' · ' + whTxt + ' → ' + payMonth + ' ' + resultTxt + ' ' + SHARE_URL;
+      if (shareCopy) shareCopy.disabled = false;
       trackCalc();
+    }
+
+    if (shareCopy) {
+      shareCopy.addEventListener('click', function () {
+        if (!shareLine) return;
+        copyLine(shareLine).then(function (ok) {
+          if (ok) {
+            showShareToast('복사됐어요');
+            if (window.hhTrack) window.hhTrack('share-copy-tax22', '알바 원천징수 계산기 · 내 결과 한 줄 복사');
+          } else {
+            showShareToast('복사가 안 됐어요. 브라우저에서 복사를 허용해 주세요.');
+          }
+        });
+      });
     }
 
     function setChips(man) {
