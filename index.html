@@ -676,6 +676,23 @@
       .hhtrust-grid { grid-template-columns: minmax(0, 1fr); }
       .hhtrust-card { padding: 17px 16px 16px; }
     }
+    /* v1.9.16 (2026-12-26, P13): 추천 세트 카드 — 자취 관리비 2종 세트(노션 템플릿 + 48쪽 실측 바이블) */
+    .bundle-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 16px; padding: 22px 22px 20px; background: linear-gradient(135deg, #fff6e4 0%, #fff3dd 58%, #ffe9c6 100%); border: 1px solid rgba(226, 163, 90, 0.72); border-radius: 20px; }
+    .bundle-copy { min-width: 0; flex: 1 1 420px; }
+    .bundle-card .tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--coral); }
+    .bundle-card h3 { margin-top: 6px; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
+    .bundle-card .bundle-desc { margin-top: 6px; max-width: 620px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+    .bundle-card .bundle-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+    .bundle-card .bundle-price s { color: var(--ink-3); }
+    .bundle-card .bundle-price b { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: var(--forest-deep); }
+    .bundle-card .bundle-save { padding: 2px 8px; border-radius: 999px; background: var(--forest-deep); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; }
+    .bundle-card .bundle-fine { margin-top: 6px; font-size: 11.5px; line-height: 1.55; color: var(--ink-3); }
+    .bundle-card .bundle-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; flex: 0 1 280px; }
+    .bundle-card .btn { width: 100%; justify-content: space-between; }
+    @media (max-width: 720px) {
+      .bundle-card { padding: 18px 16px 16px; }
+      .bundle-card .bundle-actions { flex: 1 1 100%; }
+    }
   </style>
   <!-- 구조화 데이터: 검색엔진(구글·네이버·다음) 상품·FAQ 리치 결과용 -->
   <meta property="og:image:width" content="1280">
@@ -699,7 +716,7 @@
       "@type": "ItemList",
       "@id": "https://fa0509-kor.github.io/haruhankhan-showcase/#products",
       "name": "하루한칸랩 디지털 상품",
-      "numberOfItems": 9,
+      "numberOfItems": 10,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -1033,6 +1050,32 @@
               }
             ]
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Product",
+            "name": "자취 관리비 2종 세트 (노션 템플릿 + 48쪽 실측 바이블)",
+            "description": "자취 관리비 절약 노션 템플릿(표 23개·수식 20개·자동계산기 6탭)과 원룸 관리비 실측 바이블 48쪽+계산기 4종을 묶은 2종 세트. 정가 22,000원에서 41% 할인한 12,900원.",
+            "brand": {
+              "@type": "Brand",
+              "name": "하루한칸랩"
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "price": "12900",
+                "priceCurrency": "KRW",
+                "availability": "https://schema.org/InStock",
+                "url": "https://litt.ly/haruhankhanlab/sale/SRYuKmF",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "하루한칸랩"
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -1085,7 +1128,7 @@
           "name": "크티·위버딩·크몽·리틀리 중 어디서 사야 하나요? 가격이 달라요.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "같은 디지털 상품을 판매처별로 판매하고 있어서 마켓 정책에 따라 표시 가격이 다릅니다(예: 노션 OS 크티 12,900원, 위버딩 8,000원, 리틀리 5,000원 오픈가). 리틀리에서는 5종을 직판으로 팔고 있어요 — 간편결제로 결제하면 그 자리에서 즉시 다운로드됩니다. 결제한 마켓의 구매 내역에서 바로 받을 수 있으니 평소 쓰는 마켓을 고르시면 됩니다."
+            "text": "같은 디지털 상품을 판매처별로 판매하고 있어서 마켓 정책에 따라 표시 가격이 다릅니다(예: 노션 OS 크티 12,900원, 위버딩 8,000원, 리틀리 5,000원 오픈가). 리틀리에서는 2종 세트(12,900원)를 포함한 6종을 직판으로 팔고 있어요 — 간편결제로 결제하면 그 자리에서 즉시 다운로드됩니다. 결제한 마켓의 구매 내역에서 바로 받을 수 있으니 평소 쓰는 마켓을 고르시면 됩니다."
           }
         },
         {
@@ -1961,7 +2004,7 @@
             </details>
             <details>
               <summary>크티·위버딩·크몽·리틀리 중 어디서 사야 하나요? 가격이 달라요.</summary>
-              <div class="a">같은 디지털 상품을 판매처별로 판매하고 있어서 마켓 정책에 따라 표시 가격이 다릅니다(예: 노션 OS 크티 12,900원, 위버딩 8,000원, 리틀리 5,000원 오픈가). 리틀리에서는 5종을 직판으로 팔고 있어요 — 간편결제로 결제하면 그 자리에서 즉시 다운로드됩니다. 결제한 마켓의 구매 내역에서 바로 받을 수 있으니 평소 쓰는 마켓을 고르시면 됩니다.</div>
+              <div class="a">같은 디지털 상품을 판매처별로 판매하고 있어서 마켓 정책에 따라 표시 가격이 다릅니다(예: 노션 OS 크티 12,900원, 위버딩 8,000원, 리틀리 5,000원 오픈가). 리틀리에서는 2종 세트(12,900원)를 포함한 6종을 직판으로 팔고 있어요 — 간편결제로 결제하면 그 자리에서 즉시 다운로드됩니다. 결제한 마켓의 구매 내역에서 바로 받을 수 있으니 평소 쓰는 마켓을 고르시면 됩니다.</div>
             </details>
             <details>
               <summary>무료 점검표와 유료 상품은 뭐가 다른가요?</summary>
@@ -2033,7 +2076,7 @@
           <p class="kicker">WHERE TO GET</p>
           <h2 class="sec-title" id="buyTitle">어디서 받을 수 있나요?</h2>
           <p class="sec-desc">상품별 판매처입니다. 버튼을 누르면 각 마켓의 상품 페이지로 이동합니다.</p>
-          <p class="littly-note reveal"><b>리틀리 직판</b>을 열었어요 — 각 카드의 <b>리틀리 직판</b> 버튼은 간편결제로 결제하고 그 자리에서 즉시 다운로드하는 링크예요. ② 노션 템플릿과 ③ 원룸 관리비 전자책은 선착순 3건 오픈가(각 5,000원·10,000원)로 판매 중이고, ①④⑤는 정가예요. <a class="link-underline" href="https://litt.ly/haruhankhanlab" target="_blank" rel="noopener noreferrer">리틀리 샵 5종 전체 보기 →</a></p>
+          <p class="littly-note reveal"><b>리틀리 직판 6종</b>을 열었어요 — 각 카드의 <b>리틀리 직판</b> 버튼은 간편결제로 결제하고 그 자리에서 즉시 다운로드하는 링크예요. ② 노션 템플릿과 ③ 원룸 관리비 전자책은 선착순 3건 오픈가(각 5,000원·10,000원)로 판매 중이고, ①④⑤는 정가예요. ②+③을 묶은 <b>2종 세트</b>는 정가 22,000원에서 41% 할인한 <b>12,900원</b>이에요. <a class="link-underline" href="https://litt.ly/haruhankhanlab" target="_blank" rel="noopener noreferrer">리틀리 샵 6종 전체 보기 →</a></p>
         </div>
 
         <div class="season-bar reveal">
@@ -2095,6 +2138,20 @@
             </div>
           </article>
         </div>
+
+        <!-- v1.9.16 (2026-12-26, P13): 추천 세트 카드 — 자취 관리비 2종 세트(노션 템플릿 + 48쪽 실측 바이블) -->
+        <article class="bundle-card reveal" aria-labelledby="bundleTitle">
+          <div class="bundle-copy">
+            <span class="tag">RECOMMENDED SET · 추천 세트</span>
+            <h3 id="bundleTitle">자취 관리비 2종 세트</h3>
+            <p class="bundle-desc">자취 관리비 절약 노션 템플릿(표 23개·수식 20개·자동계산기 6탭)과 48쪽 실측 바이블 + 계산기 4종을 한 묶음으로. 매달 관리하는 도구와 요금 구조를 풀어 쓴 책을 같이 받아요.</p>
+            <p class="bundle-price"><s>정가 22,000원</s><span class="bundle-arrow" aria-hidden="true">→</span><b>12,900원</b><span class="bundle-save">41% 할인 · 9,100원 절약</span></p>
+            <p class="bundle-fine">지금 오픈가로 ②③을 따로 사면 15,000원이에요. 세트는 12,900원 그대로예요.</p>
+          </div>
+          <div class="bundle-actions">
+            <a class="btn btn-littly" href="https://litt.ly/haruhankhanlab/sale/SRYuKmF" target="_blank" rel="noopener noreferrer" data-track="cta-littly-bundle-livingcost" data-track-title="리틀리 직판 · 자취 관리비 2종 세트 12,900원 (정가 22,000원 → 41% 할인)"><span class="btn-2line">리틀리 직판 · 12,900원<small>정가 22,000원 → 41% 할인</small></span> <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </article>
 
         <div class="freebie reveal">
           <div class="freebie-copy">
@@ -2709,7 +2766,8 @@
         [/^https?:\/\/litt\.ly\/haruhankhanlab\/sale\/GlPhfnY/, 'cta-littly-bible', '원룸 관리비 전자책 48쪽 · 리틀리 직판'],
         [/^https?:\/\/litt\.ly\/haruhankhanlab\/sale\/4hhNADK/, 'cta-littly-ai-playbook', 'AI 자동화·수익화 플레이북 · 리틀리 직판'],
         [/^https?:\/\/litt\.ly\/haruhankhanlab\/sale\/LozWOgq/, 'cta-littly-kkomang-24', '꼬망 자취 스티커팩 24종 · 리틀리 직판'],
-        [/^https?:\/\/litt\.ly\/haruhankhanlab\/?(?:\?.*)?$/, 'cta-littly-shop', '리틀리 샵 5종 전체'],
+        [/^https?:\/\/litt\.ly\/haruhankhanlab\/sale\/SRYuKmF/, 'cta-littly-bundle-livingcost', '자취 관리비 2종 세트 12,900원 · 리틀리 직판 (41% 할인)'],
+        [/^https?:\/\/litt\.ly\/haruhankhanlab\/?(?:\?.*)?$/, 'cta-littly-shop', '리틀리 샵 6종 전체'],
         [/^https?:\/\/litt\.ly\/haruhankhanlab/, 'cta-littly-other', '리틀리 직판 상품'],
         [/^https?:\/\/ctee\.kr\/item\/store\/127526/, 'cta-season-pack-ctee', '2027 연말정산·월세 점검 팩 · 크티'],
         [/^https?:\/\/webudding\.com\/store\/product\/detail\/36331/, 'cta-season-pack-webudding', '2027 연말정산·월세 점검 팩 · 위버딩'],
