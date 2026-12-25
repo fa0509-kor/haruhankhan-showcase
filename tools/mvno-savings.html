@@ -23,6 +23,27 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="tools.css?v=20261225b">
+  <style>
+    /* v1.9.11 (2026-12-25): 내 결과 한 줄 복사 */
+    .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
+    .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 10px 18px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: var(--gold); color: #20180c; font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; transition: transform .15s ease, background .15s ease, opacity .15s ease; }
+    .share-btn:hover { transform: translateY(-1px); background: #edb36f; }
+    .share-btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+    .share-btn svg { width: 15px; height: 15px; flex: none; }
+    .share-hint { font-size: 11.5px; line-height: 1.5; color: rgba(241, 234, 223, 0.68); }
+    .share-toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 90; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 999px; background: #173f31; color: #fff; border: 1px solid rgba(226, 163, 90, 0.7); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5); font-size: 13.5px; font-weight: 800; text-align: center; }
+    .share-toast[hidden] { display: none; }
+    /* v1.9.12 (2026-12-25): 상황별 1:1 맞춤 리틀리 전환 박스 */
+    .pick-box { margin-top: 14px; padding: 14px 16px 15px; border-radius: 16px; background: rgba(226, 163, 90, 0.14); border: 1px solid rgba(226, 163, 90, 0.46); }
+    .pick-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold); }
+    .pick-lead { margin-top: 5px; font-size: 13.5px; font-weight: 700; line-height: 1.6; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
+    .pick-link { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 10px; max-width: 100%; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: #20180c; font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; text-align: center; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+    .pick-link:hover { transform: translateY(-1px); background: #edb36f; }
+    .pick-link b { font-weight: 800; }
+    @media (prefers-reduced-motion: reduce) {
+      .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
+    }
+  </style>
   <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
   <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
@@ -253,6 +274,18 @@
                 <li><span>1인 가구 평균(월 53,966원) 대비</span><b id="bAvg">—</b></li>
               </ul>
               <p class="result-note" id="resultNote">알뜰폰 예상 요금은 2026년 12월 공개된 요금제를 훑어 낮은 편으로 잡은 참고값이에요(할인 끝난 뒤 요금 기준). 공식 평균이 아니고, 실제 요금제의 기본료·할인 기간·유심비·약정에 따라 달라져요. 가입 직전에 통신사 공식 화면에서 최종 청구액을 확인해 주세요.</p>
+              <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
+                <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
+                <p class="pick-lead">아낀 통신비까지 고정비 전체를 노션 한곳에서 매달 자동으로 관리하세요.</p>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-mvno-os" data-track-title="알뜰폰 계산기 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가</b> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="share-row">
+                <button type="button" class="share-btn" id="shareCopy" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+                  내 결과 한 줄 복사
+                </button>
+                <span class="share-hint">결과 요약과 이 계산기 주소를 함께 복사해요</span>
+              </div>
             </div>
 
             <aside class="result-bridge" aria-label="다음에 해 볼 것">
@@ -412,6 +445,8 @@
     </div>
   </footer>
 
+  <div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden>복사됐어요</div>
+
   <script src="tools.js?v=20261225b"></script>
   <script>
   // >>> CORE-START (계산 로직: 검산 테스트가 이 구간을 그대로 실행합니다)
@@ -447,6 +482,44 @@
     var DEFAULTS = { current: '65,000', data: '15', target: '11,000', penalty: '' };
     var targetEdited = false;
     var calcDone = false;
+
+    var shareCopy = $('shareCopy'), shareToast = $('shareToast');
+    var shareLine = '';
+    var toastTimer = null;
+    var SHARE_URL = 'https://fa0509-kor.github.io/haruhankhan-showcase/tools/mvno-savings.html';
+
+    function showShareToast(msg) {
+      if (!shareToast) return;
+      shareToast.textContent = msg;
+      shareToast.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { shareToast.hidden = true; }, 2200);
+    }
+
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    function copyLine(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
 
     function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
     function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
@@ -490,6 +563,8 @@
         mainSub.textContent = '현재 통신비와 데이터 사용량을 입력하면 바로 계산돼요.';
         altBox.hidden = true;
         bCur.textContent = bTarget.textContent = bMonth.textContent = bYear.textContent = bTwo.textContent = bAvg.textContent = '—';
+        shareLine = '';
+        if (shareCopy) shareCopy.disabled = true;
         return;
       }
 
@@ -518,7 +593,27 @@
         mainSub.textContent = '알뜰폰 예상 월 요금(' + won(tgt) + ')이 지금 통신비(' + won(cur) + ')보다 낮지 않아요. 더 저렴한 요금제를 직접 넣어 다시 계산할 수 있어요.';
         altBox.hidden = true;
       }
+      if (r.month > 0) {
+        shareLine = '알뜰폰 절감 계산기 · 지금 월 ' + won(cur) + (gb > 0 ? ' · 데이터 ' + gb + 'GB' : '') + ' · 알뜰폰 월 ' + won(tgt) + ' → 월 ' + won(r.month) + ' · 연 ' + won(r.year) + ' 절약 ' + SHARE_URL;
+      } else {
+        shareLine = '알뜰폰 절감 계산기 · 지금 월 ' + won(cur) + ' · 알뜰폰 월 ' + won(tgt) + ' → 절약 여지 작음 ' + SHARE_URL;
+      }
+      if (shareCopy) shareCopy.disabled = false;
       trackCalc();
+    }
+
+    if (shareCopy) {
+      shareCopy.addEventListener('click', function () {
+        if (!shareLine) return;
+        copyLine(shareLine).then(function (ok) {
+          if (ok) {
+            showShareToast('복사됐어요');
+            if (window.hhTrack) window.hhTrack('share-copy-mvno', '알뜰폰 절감 계산기 · 내 결과 한 줄 복사');
+          } else {
+            showShareToast('복사가 안 됐어요. 브라우저에서 복사를 허용해 주세요.');
+          }
+        });
+      });
     }
 
     function bindFormat(input, maxLen) {

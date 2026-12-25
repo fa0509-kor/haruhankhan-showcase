@@ -23,6 +23,27 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="tools.css?v=20261225b">
+  <style>
+    /* v1.9.11 (2026-12-25): 내 결과 한 줄 복사 */
+    .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
+    .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 10px 18px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: var(--gold); color: #20180c; font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; transition: transform .15s ease, background .15s ease, opacity .15s ease; }
+    .share-btn:hover { transform: translateY(-1px); background: #edb36f; }
+    .share-btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+    .share-btn svg { width: 15px; height: 15px; flex: none; }
+    .share-hint { font-size: 11.5px; line-height: 1.5; color: rgba(241, 234, 223, 0.68); }
+    .share-toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 90; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 999px; background: #173f31; color: #fff; border: 1px solid rgba(226, 163, 90, 0.7); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5); font-size: 13.5px; font-weight: 800; text-align: center; }
+    .share-toast[hidden] { display: none; }
+    /* v1.9.12 (2026-12-25): 상황별 1:1 맞춤 리틀리 전환 박스 */
+    .pick-box { margin-top: 14px; padding: 14px 16px 15px; border-radius: 16px; background: rgba(226, 163, 90, 0.14); border: 1px solid rgba(226, 163, 90, 0.46); }
+    .pick-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold); }
+    .pick-lead { margin-top: 5px; font-size: 13.5px; font-weight: 700; line-height: 1.6; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
+    .pick-link { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 10px; max-width: 100%; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: #20180c; font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; text-align: center; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+    .pick-link:hover { transform: translateY(-1px); background: #edb36f; }
+    .pick-link b { font-weight: 800; }
+    @media (prefers-reduced-motion: reduce) {
+      .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
+    }
+  </style>
   <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
   <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
@@ -284,6 +305,18 @@
               </ul>
               <div class="result-empty" id="missingBox" hidden></div>
               <p class="result-note" id="resultNote">입력한 숫자와 공개된 세법 기준으로 계산한 참고용 금액이에요. 산출세액이 공제액보다 적으면 그만큼만 반영되고, 남는 금액은 환급되지 않아요. 최종 금액은 회사 연말정산과 국세청 심사로 정해져요.</p>
+              <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
+                <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
+                <p class="pick-lead">내 환급액, 30초 환급표와 자가진단 12항목으로 빠진 공제 없이 한 번 더 점검하세요.</p>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-rent-pack" data-track-title="월세 계산기 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="share-row">
+                <button type="button" class="share-btn" id="shareCopy" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+                  내 결과 한 줄 복사
+                </button>
+                <span class="share-hint">결과 요약과 이 계산기 주소를 함께 복사해요</span>
+              </div>
             </div>
 
             <aside class="result-bridge" aria-label="다음에 해 볼 것">
@@ -298,7 +331,7 @@
             <aside class="cta-card" aria-label="다음 단계">
               <p class="cta-tag">더 챙기고 싶다면</p>
               <h2>2027 연말정산·월세 세액공제<br>실전 점검 팩</h2>
-              <p>A4 4쪽 PDF(30초 환급표·판정표·자가진단 12항목·FAQ)와 환급 계산기 파일을 담았어요. 계산기는 무료이고, 팩은 9,900원이에요.</p>
+              <p>A4 4쪽 PDF(30초 환급표·판정표·자가진단 12항목·FAQ)와 환급 계산기 파일을 담았어요. 계산기는 무료이고, 팩은 판매처에 따라 9,900~10,000원이에요.</p>
               <div class="cta-btns">
                 <a class="btn btn-primary" href="https://ctee.kr/item/store/127526" target="_blank" rel="noopener noreferrer" data-track="cta-rent-ctee" data-track-title="월세 계산기 · 점검 팩 크티">크티 · 9,900원 <span class="arrow" aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost" href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener noreferrer" data-track="cta-rent-webudding" data-track-title="월세 계산기 · 점검 팩 위버딩">위버딩 · 10,000원 <span class="arrow" aria-hidden="true">→</span></a>
@@ -450,6 +483,8 @@
     </div>
   </footer>
 
+  <div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden>복사됐어요</div>
+
   <script src="tools.js?v=20261225b"></script>
   <script>
   // >>> CORE-START (계산 로직: 검산 테스트가 이 구간을 그대로 실행합니다)
@@ -488,6 +523,44 @@
     var missingBox = $('missingBox'), noteEl = $('resultNote');
     var DEFAULTS = { pay: '3,600', rent: '100', months: '12', other: 'none', age: '' };
     var calcDone = false;
+
+    var shareCopy = $('shareCopy'), shareToast = $('shareToast');
+    var shareLine = '';
+    var toastTimer = null;
+    var SHARE_URL = 'https://fa0509-kor.github.io/haruhankhan-showcase/tools/rent-tax-credit.html';
+
+    function showShareToast(msg) {
+      if (!shareToast) return;
+      shareToast.textContent = msg;
+      shareToast.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { shareToast.hidden = true; }, 2200);
+    }
+
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    function copyLine(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
 
     function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
     function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
@@ -538,6 +611,8 @@
         mainSub.textContent = '총급여와 월세를 입력하면 바로 계산돼요.';
         altBox.hidden = true; missingBox.hidden = true;
         bRent.textContent = bBase.textContent = bRate.textContent = bCredit.textContent = bLocal.textContent = '—';
+        shareLine = '';
+        if (shareCopy) shareCopy.disabled = true;
         return;
       }
 
@@ -549,6 +624,8 @@
         missingBox.hidden = true;
         bRent.textContent = won(rentYear);
         bBase.textContent = '—'; bRate.textContent = '대상 아님'; bCredit.textContent = won(0); bLocal.textContent = won(0);
+        shareLine = '2027 월세 세액공제 계산기 · 총급여 ' + fmt(payMan) + '만 원 → 대상 아님 (총급여 8,000만 원 초과) ' + SHARE_URL;
+        if (shareCopy) shareCopy.disabled = false;
         trackCalc();
         return;
       }
@@ -559,6 +636,8 @@
         altBox.hidden = true; missingBox.hidden = true;
         bRent.textContent = won(rentYear);
         bBase.textContent = '—'; bRate.textContent = '대상 아님'; bCredit.textContent = won(0); bLocal.textContent = won(0);
+        shareLine = '2027 월세 세액공제 계산기 · 총급여 ' + fmt(payMan) + '만 원 → 대상 아님 (종합소득금액 7,000만 원 초과) ' + SHARE_URL;
+        if (shareCopy) shareCopy.disabled = false;
         trackCalc();
         return;
       }
@@ -568,6 +647,8 @@
         mainSub.textContent = '한 달 월세를 입력하면 예상 세액공제액이 나와요.';
         altBox.hidden = true; missingBox.hidden = true;
         bRent.textContent = '—'; bBase.textContent = '—'; bRate.textContent = '—'; bCredit.textContent = '—'; bLocal.textContent = '—';
+        shareLine = '';
+        if (shareCopy) shareCopy.disabled = true;
         return;
       }
       if (missing.length) {
@@ -579,6 +660,8 @@
         missingBox.innerHTML = '<b>빠진 요건</b><br>' + missing.join('<br>');
         bRent.textContent = won(rentYear);
         bBase.textContent = '—'; bRate.textContent = '요건 미충족'; bCredit.textContent = won(0); bLocal.textContent = won(0);
+        shareLine = '2027 월세 세액공제 계산기 · 총급여 ' + fmt(payMan) + '만 원 · 월세 ' + fmt(rentMan) + '만 원 × ' + months + '개월 → 요건 미충족 (예상 공제 0원) ' + SHARE_URL;
+        if (shareCopy) shareCopy.disabled = false;
         trackCalc();
         return;
       }
@@ -604,7 +687,23 @@
       bRate.textContent = ratePct + '%' + (pay <= PAY_PREF && other !== 'over4500' ? ' · 총급여 5,500만 이하' : (isYoung && c26.rate === 0.17 ? ' · 청년' : ' · 총급여 5,500만 초과'));
       bCredit.textContent = won(c26.amount);
       bLocal.textContent = '약 ' + won(Math.floor(c26.amount * 1.1));
+      shareLine = '2027 월세 세액공제 계산기 · 총급여 ' + fmt(payMan) + '만 원 · 월세 ' + fmt(rentMan) + '만 원 × ' + months + '개월 → 2026년 귀속 예상 환급 ' + won(c26.amount) + ' (공제율 ' + ratePct + '%) ' + SHARE_URL;
+      if (shareCopy) shareCopy.disabled = false;
       trackCalc();
+    }
+
+    if (shareCopy) {
+      shareCopy.addEventListener('click', function () {
+        if (!shareLine) return;
+        copyLine(shareLine).then(function (ok) {
+          if (ok) {
+            showShareToast('복사됐어요');
+            if (window.hhTrack) window.hhTrack('share-copy-rent', '월세 세액공제 계산기 · 내 결과 한 줄 복사');
+          } else {
+            showShareToast('복사가 안 됐어요. 브라우저에서 복사를 허용해 주세요.');
+          }
+        });
+      });
     }
 
     function bindFormat(input, maxLen) {

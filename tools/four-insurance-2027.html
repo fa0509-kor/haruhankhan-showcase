@@ -23,6 +23,27 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="tools.css?v=20261225b">
+  <style>
+    /* v1.9.11 (2026-12-25): 내 결과 한 줄 복사 */
+    .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
+    .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 10px 18px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: var(--gold); color: #20180c; font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; transition: transform .15s ease, background .15s ease, opacity .15s ease; }
+    .share-btn:hover { transform: translateY(-1px); background: #edb36f; }
+    .share-btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+    .share-btn svg { width: 15px; height: 15px; flex: none; }
+    .share-hint { font-size: 11.5px; line-height: 1.5; color: rgba(241, 234, 223, 0.68); }
+    .share-toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 90; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 999px; background: #173f31; color: #fff; border: 1px solid rgba(226, 163, 90, 0.7); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5); font-size: 13.5px; font-weight: 800; text-align: center; }
+    .share-toast[hidden] { display: none; }
+    /* v1.9.12 (2026-12-25): 상황별 1:1 맞춤 리틀리 전환 박스 */
+    .pick-box { margin-top: 14px; padding: 14px 16px 15px; border-radius: 16px; background: rgba(226, 163, 90, 0.14); border: 1px solid rgba(226, 163, 90, 0.46); }
+    .pick-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold); }
+    .pick-lead { margin-top: 5px; font-size: 13.5px; font-weight: 700; line-height: 1.6; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
+    .pick-link { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 10px; max-width: 100%; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: #20180c; font-size: 13.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; text-align: center; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+    .pick-link:hover { transform: translateY(-1px); background: #edb36f; }
+    .pick-link b { font-weight: 800; }
+    @media (prefers-reduced-motion: reduce) {
+      .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
+    }
+  </style>
   <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
   <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
@@ -211,6 +232,18 @@
                 <li class="total"><span>예상 실수령액 (세전 − 4대보험)</span><b id="bNet">—</b></li>
               </ul>
               <p class="result-note" id="resultNote">추정치 안내 · 세전 급여에서 4대보험 근로자 부담만 뺀 금액이에요. 근로소득세·지방소득세는 급여와 부양가족 수에 따라 간이세액표로 따로 떼므로 실수령액은 이보다 적을 수 있어요. 국민연금은 기준소득월액 상한이 있고, 월 60시간 미만 단기 근로자는 국민연금·건강보험 적용이 빠질 수 있어요. 장기요양보험료율 13.90%는 국무회의 의결 기준으로 아직 공포 전이에요.</p>
+              <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
+                <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
+                <p class="pick-lead">4대보험 떼고 받은 월급, 연말정산 세액공제로 더 챙길 수 있는지 자가진단 12항목으로 점검하세요.</p>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-ins-pack" data-track-title="4대보험 계산기 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="share-row">
+                <button type="button" class="share-btn" id="shareCopy" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+                  내 결과 한 줄 복사
+                </button>
+                <span class="share-hint">결과 요약과 이 계산기 주소를 함께 복사해요</span>
+              </div>
             </div>
 
             <aside class="result-bridge" aria-label="다음에 해 볼 것">
@@ -370,6 +403,8 @@
     </div>
   </footer>
 
+  <div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden>복사됐어요</div>
+
   <script src="tools.js?v=20261225b"></script>
   <script>
   // >>> CORE-START (계산 로직: 검산 테스트가 이 구간을 그대로 실행합니다)
@@ -411,6 +446,44 @@
     var DEFAULT = '3,000,000';
     var calcDone = false;
 
+    var shareCopy = $('shareCopy'), shareToast = $('shareToast');
+    var shareLine = '';
+    var toastTimer = null;
+    var SHARE_URL = 'https://fa0509-kor.github.io/haruhankhan-showcase/tools/four-insurance-2027.html';
+
+    function showShareToast(msg) {
+      if (!shareToast) return;
+      shareToast.textContent = msg;
+      shareToast.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { shareToast.hidden = true; }, 2200);
+    }
+
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    function copyLine(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
     function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
     function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
     function won(n) { return fmt(n) + '원'; }
@@ -434,6 +507,8 @@
       bPension.textContent = bHealth.textContent = bLtc.textContent = bEmploy.textContent = bTotal.textContent = bTotal2026.textContent = bDiff.textContent = bAnnualDiff.textContent = bNet.textContent = '—';
       lblTotal.textContent = '4대보험 근로자 부담 합계';
       lblTotal2026.textContent = '2026년 부담액';
+      shareLine = '';
+      if (shareCopy) shareCopy.disabled = true;
     }
 
     function compute() {
@@ -474,7 +549,23 @@
       bDiff.textContent = '+' + won(r.diff);
       bAnnualDiff.textContent = '+' + won(r.annualDiff);
       bNet.textContent = won(y7.net);
+      shareLine = '2027 4대보험 계산기 · 월 세전 ' + won(salary) + ' → 4대보험 ' + won(y7.total) + ' · 실수령 추정 ' + won(y7.net) + ' · 2026년 대비 월 +' + won(r.diff) + ' ' + SHARE_URL;
+      if (shareCopy) shareCopy.disabled = false;
       trackCalc();
+    }
+
+    if (shareCopy) {
+      shareCopy.addEventListener('click', function () {
+        if (!shareLine) return;
+        copyLine(shareLine).then(function (ok) {
+          if (ok) {
+            showShareToast('복사됐어요');
+            if (window.hhTrack) window.hhTrack('share-copy-ins2027', '2027 4대보험 계산기 · 내 결과 한 줄 복사');
+          } else {
+            showShareToast('복사가 안 됐어요. 브라우저에서 복사를 허용해 주세요.');
+          }
+        });
+      });
     }
 
     salaryEl.addEventListener('input', function () {
