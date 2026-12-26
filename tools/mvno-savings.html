@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>알뜰폰 통신비 절감 계산기 — 연간 절약액·데이터 사용량별 요금 | 하루한칸랩</title>
   <meta name="description" content="현재 월 통신비와 한 달 데이터 사용량을 넣으면 알뜰폰으로 바꿨을 때의 월·연간·2년 절약액을 계산해요. 2026년 12월 공개 요금제를 바탕으로 낮은 편의 참고값을 잡고, 1인 가구 평균 통신서비스 지출(53,966원)과 견줘 보여 드려요.">
   <meta name="theme-color" content="#f7f4ed">
@@ -47,11 +48,16 @@
       .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
     }
   </style>
-  <!-- v1.9.13 (2026-12-25): ?src= 출처 추적 — canonical이 지우는 쿼리 대신 GoatCounter path에 src만 남깁니다 -->
+  <!-- v1.9.23 (2026-12-26): 출처 추적 — ?src= 최우선, 없으면 인스타·스레드가 자동으로 붙이는 utm_source(ig·instagram→ig, threads→th)를 매핑해 GoatCounter path에 남깁니다 -->
   <script>
     window.goatcounter = window.goatcounter || {};
     window.goatcounter.path = function () {
-      var src = new URLSearchParams(location.search).get('src');
+      var q = new URLSearchParams(location.search);
+      var src = q.get('src');
+      if (!src) {
+        var u = (q.get('utm_source') || '').toLowerCase();
+        src = (u === 'ig' || u === 'instagram') ? 'ig' : (u === 'threads' ? 'th' : '');
+      }
       return location.pathname + (src ? '?src=' + encodeURIComponent(src.slice(0, 24)) : '');
     };
   </script>
@@ -289,7 +295,7 @@
               <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
                 <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
                 <p class="pick-lead">아낀 통신비까지 고정비 전체를 노션 한곳에서 매달 자동으로 관리하세요.</p>
-                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener noreferrer" data-track="cta-littly-mvno-notion" data-track-title="알뜰폰 계산기 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가 <span aria-hidden="true">→</span></b></a>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener" data-track="cta-littly-mvno-notion" data-track-title="알뜰폰 계산기 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가 <span aria-hidden="true">→</span></b></a>
               </div>
               <div class="share-row">
                 <button type="button" class="share-btn" id="shareCopy" disabled>
@@ -306,9 +312,9 @@
               <div class="ml-body">
                 <p class="ml-lead">노션 자취 살림 OS·자동계산기·무료 12항목 점검표를 다른 마켓에서도 살 수 있고, 아낀 통신비는 다른 무료 계산기로 이어서 점검할 수 있어요.</p>
                 <ul class="ml-list">
-                  <li><a href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener noreferrer" data-track="cta-mvno-notion-ctee" data-track-title="알뜰폰 계산기 · 노션 OS 크티">크티 · 노션 자취 살림 OS <b>12,900원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener noreferrer" data-track="cta-mvno-notion-webudding" data-track-title="알뜰폰 계산기 · 노션 OS 위버딩">위버딩 · 노션 자취 살림 OS <b>8,000원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://kmong.com/gig/914604" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-mvno-kmong" data-track-title="알뜰폰 계산기 · 크몽 자취 관리비 자동계산기 5,000원~">크몽 · 자취 관리비·공과금 노션 자동계산기 <b>5,000원~</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener" data-track="cta-mvno-notion-ctee" data-track-title="알뜰폰 계산기 · 노션 OS 크티">크티 · 노션 자취 살림 OS <b>12,900원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener" data-track="cta-mvno-notion-webudding" data-track-title="알뜰폰 계산기 · 노션 OS 위버딩">위버딩 · 노션 자취 살림 OS <b>8,000원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/914604" target="_blank" rel="noopener" data-track="cta-bridge-mvno-kmong" data-track-title="알뜰폰 계산기 · 크몽 자취 관리비 자동계산기 5,000원~">크몽 · 자취 관리비·공과금 노션 자동계산기 <b>5,000원~</b> <span aria-hidden="true">→</span></a></li>
                   <li><a href="../index.html#free" data-track="cta-bridge-mvno-free" data-track-title="알뜰폰 계산기 · 무료 12항목 점검표">무료 12항목 점검표 <b>0원</b> <span aria-hidden="true">→</span></a></li>
                 </ul>
                 <p class="ml-lead" style="margin-top:12px;">이어서 계산해 보기 (무료)</p>
@@ -366,7 +372,7 @@
         </ul>
 
         <div class="source-box">
-          <b>기준일·출처</b> (확인일 2026-12-21) · 국가데이터처 가계동향조사(1인 가구 통신서비스 지출 2025년 연간 월 53,966원, 정보통신 2026년 2분기 월 105,000원) · 알뜰폰허브(<a href="https://www.mvnohub.kr/" target="_blank" rel="noopener noreferrer">mvnohub.kr</a>, 과기정통부·한국정보통신진흥협회) · 스마트초이스(<a href="https://www.smartchoice.or.kr/" target="_blank" rel="noopener noreferrer">smartchoice.or.kr</a>) · 알뜰폰 요금제 공개 자료(2026년 12월). 이 계산기는 통신 상담이 아닌 참고용 도구예요.
+          <b>기준일·출처</b> (확인일 2026-12-21) · 국가데이터처 가계동향조사(1인 가구 통신서비스 지출 2025년 연간 월 53,966원, 정보통신 2026년 2분기 월 105,000원) · 알뜰폰허브(<a href="https://www.mvnohub.kr/" target="_blank" rel="noopener">mvnohub.kr</a>, 과기정통부·한국정보통신진흥협회) · 스마트초이스(<a href="https://www.smartchoice.or.kr/" target="_blank" rel="noopener">smartchoice.or.kr</a>) · 알뜰폰 요금제 공개 자료(2026년 12월). 이 계산기는 통신 상담이 아닌 참고용 도구예요.
         </div>
       </div>
     </section>
@@ -427,12 +433,12 @@
             <span>월 대중교통 횟수·금액과 유형·지역으로 예상 환급액과 기본형·정액형 중 유리한 쪽을 계산해요.</span>
             <span class="arrow" aria-hidden="true">환급액 계산하기 →</span>
           </a>
-          <a class="related-card" href="https://www.mvnohub.kr/" target="_blank" rel="noopener noreferrer" data-track="out-mvnohub-hub" data-track-title="알뜰폰 계산기 · 알뜰폰허브">
+          <a class="related-card" href="https://www.mvnohub.kr/" target="_blank" rel="noopener" data-track="out-mvnohub-hub" data-track-title="알뜰폰 계산기 · 알뜰폰허브">
             <b>알뜰폰허브 — 공식 알뜰폰 요금제 비교</b>
             <span>과학기술정보통신부·KAIT 운영. 가입 전 실제 요금제를 확인하세요.</span>
             <span class="arrow" aria-hidden="true">공식 사이트 가기 →</span>
           </a>
-          <a class="related-card" href="https://www.smartchoice.or.kr/" target="_blank" rel="noopener noreferrer" data-track="out-smartchoice-hub" data-track-title="알뜰폰 계산기 · 스마트초이스">
+          <a class="related-card" href="https://www.smartchoice.or.kr/" target="_blank" rel="noopener" data-track="out-smartchoice-hub" data-track-title="알뜰폰 계산기 · 스마트초이스">
             <b>스마트초이스 — 통신사 요금제 비교</b>
             <span>지금 쓰는 통신사의 비슷한 요금제와 견줘 보세요.</span>
             <span class="arrow" aria-hidden="true">공식 사이트 가기 →</span>

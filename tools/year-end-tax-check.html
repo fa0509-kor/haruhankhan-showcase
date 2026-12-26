@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>2027 연말정산 체크카드·월세·현금영수증 간이 진단기 | 하루한칸랩</title>
   <meta name="description" content="연 총급여와 신용카드·체크카드·현금영수증 사용액, 연간 월세를 넣으면 2027년 연말정산(2026년 귀속)의 총급여 25% 기준선 돌파 여부와 신용→체크 전환 팁, 월세 세액공제 간이 예상 환급액을 바로 계산해요.">
   <meta name="theme-color" content="#f7f4ed">
@@ -47,11 +48,16 @@
       .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
     }
   </style>
-  <!-- v1.9.13 (2026-12-25): ?src= 출처 추적 — canonical이 지우는 쿼리 대신 GoatCounter path에 src만 남깁니다 -->
+  <!-- v1.9.23 (2026-12-26): 출처 추적 — ?src= 최우선, 없으면 인스타·스레드가 자동으로 붙이는 utm_source(ig·instagram→ig, threads→th)를 매핑해 GoatCounter path에 남깁니다 -->
   <script>
     window.goatcounter = window.goatcounter || {};
     window.goatcounter.path = function () {
-      var src = new URLSearchParams(location.search).get('src');
+      var q = new URLSearchParams(location.search);
+      var src = q.get('src');
+      if (!src) {
+        var u = (q.get('utm_source') || '').toLowerCase();
+        src = (u === 'ig' || u === 'instagram') ? 'ig' : (u === 'threads' ? 'th' : '');
+      }
       return location.pathname + (src ? '?src=' + encodeURIComponent(src.slice(0, 24)) : '');
     };
   </script>
@@ -336,7 +342,7 @@
               <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
                 <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
                 <p class="pick-lead">카드 소득공제·월세 세액공제, 제출 전 자가진단 12항목으로 빠진 공제 없이 점검하세요.</p>
-                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener noreferrer" data-track="cta-littly-tax-tool-pack" data-track-title="연말정산 진단 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 2027 연말정산·월세 점검 팩 <b>10,000원 <span aria-hidden="true">→</span></b></a>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener" data-track="cta-littly-tax-tool-pack" data-track-title="연말정산 진단 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 2027 연말정산·월세 점검 팩 <b>10,000원 <span aria-hidden="true">→</span></b></a>
               </div>
               <div class="share-row">
                 <button type="button" class="share-btn" id="shareCopy" disabled>
@@ -353,12 +359,12 @@
               <div class="ml-body">
                 <p class="ml-lead">2027 연말정산·월세 점검 팩을 크티·위버딩에서도, 자취 관리비 자동계산기·실측 바이블·꼬망 무료 맛보기를 크몽·크티·위버딩에서도 살 수 있어요.</p>
                 <ul class="ml-list">
-                  <li><a href="https://ctee.kr/item/store/127526" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-ctee" data-track-title="연말정산 진단 · 점검 팩 크티 9,900원">크티 · 2027 연말정산·월세 점검 팩 <b>9,900원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-webudding" data-track-title="연말정산 진단 · 점검 팩 위버딩 10,000원">위버딩 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://kmong.com/gig/914604" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-kmong-914604" data-track-title="연말정산 진단 · 크몽 자취 관리비 노션 자동계산기 5,000원~ 오픈가">크몽 · 자취 관리비 노션 자동계산기 <b>5,000원~ 오픈가</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://kmong.com/gig/908076" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-kmong-908076" data-track-title="연말정산 진단 · 크몽 원룸 관리비 실측 바이블 10,000원 오픈가">크몽 · 원룸 관리비 실측 바이블 <b>10,000원 오픈가</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-free-ctee" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원 크티">크티 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://webudding.com/store/product/detail/36560/" target="_blank" rel="noopener noreferrer" data-track="cta-tax-tool-free-webudding" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원 위버딩">위버딩 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://ctee.kr/item/store/127526" target="_blank" rel="noopener" data-track="cta-tax-tool-ctee" data-track-title="연말정산 진단 · 점검 팩 크티 9,900원">크티 · 2027 연말정산·월세 점검 팩 <b>9,900원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener" data-track="cta-tax-tool-webudding" data-track-title="연말정산 진단 · 점검 팩 위버딩 10,000원">위버딩 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/914604" target="_blank" rel="noopener" data-track="cta-tax-tool-kmong-914604" data-track-title="연말정산 진단 · 크몽 자취 관리비 노션 자동계산기 5,000원~ 오픈가">크몽 · 자취 관리비 노션 자동계산기 <b>5,000원~ 오픈가</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/908076" target="_blank" rel="noopener" data-track="cta-tax-tool-kmong-908076" data-track-title="연말정산 진단 · 크몽 원룸 관리비 실측 바이블 10,000원 오픈가">크몽 · 원룸 관리비 실측 바이블 <b>10,000원 오픈가</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener" data-track="cta-tax-tool-free-ctee" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원 크티">크티 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://webudding.com/store/product/detail/36560/" target="_blank" rel="noopener" data-track="cta-tax-tool-free-webudding" data-track-title="연말정산 진단 · 꼬망 무료 맛보기 0원 위버딩">위버딩 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
                 </ul>
                 <p class="cta-fine">가격·구성은 판매처 페이지에서 확인해 주세요. ‘오픈가’는 선착순 3명 한정 가격으로, 3건 판매 후 정가로 돌아갑니다. 이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
               </div>
@@ -441,7 +447,7 @@
         </ul>
 
         <div class="source-box">
-          <b>기준일·출처</b> (확인일 2026-12-25) · 국세청 「연말정산 종합 안내 — 신용카드 등 사용금액 소득공제」 (<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794&amp;mi=2304" target="_blank" rel="noopener noreferrer">nts.go.kr</a>) · 국세청 「연말정산 종합 안내 — 월세액 세액공제」 (<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&amp;mi=2304" target="_blank" rel="noopener noreferrer">nts.go.kr</a>, 2025.12.31. 기준) · 조세특례제한법 제126조의2·제95조의2 · 국세청 보도참고자료(2026.12.16., 2026년 귀속 신용카드 한도 자녀 수 상향·교육비 제외) · 2026년 세법개정안(2026.12.2. 국회 본회의 의결, 2027년 지급분 월세 한도 1,400만 원·청년 17%). 이 계산기는 세무 상담이 아닌 참고용 도구이며, 정확한 기준과 최신 공고는 국세청 안내를 확인해 주세요.
+          <b>기준일·출처</b> (확인일 2026-12-25) · 국세청 「연말정산 종합 안내 — 신용카드 등 사용금액 소득공제」 (<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794&amp;mi=2304" target="_blank" rel="noopener">nts.go.kr</a>) · 국세청 「연말정산 종합 안내 — 월세액 세액공제」 (<a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&amp;mi=2304" target="_blank" rel="noopener">nts.go.kr</a>, 2025.12.31. 기준) · 조세특례제한법 제126조의2·제95조의2 · 국세청 보도참고자료(2026.12.16., 2026년 귀속 신용카드 한도 자녀 수 상향·교육비 제외) · 2026년 세법개정안(2026.12.2. 국회 본회의 의결, 2027년 지급분 월세 한도 1,400만 원·청년 17%). 이 계산기는 세무 상담이 아닌 참고용 도구이며, 정확한 기준과 최신 공고는 국세청 안내를 확인해 주세요.
         </div>
       </div>
     </section>

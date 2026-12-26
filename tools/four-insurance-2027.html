@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>2027 4대보험·국민연금 인상 계산기 — 월 급여별 부담액·실수령 | 하루한칸랩</title>
   <meta name="description" content="2027년 1월부터 국민연금 보험료율이 10.0%(근로자 5.0%)로 오릅니다. 월 세전 급여를 넣으면 국민연금·건강보험·장기요양·고용보험 근로자 부담액과 2026년 대비 월 추가 부담액, 예상 실수령액을 바로 계산해요.">
   <meta name="theme-color" content="#f7f4ed">
@@ -47,11 +48,16 @@
       .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
     }
   </style>
-  <!-- v1.9.13 (2026-12-25): ?src= 출처 추적 — canonical이 지우는 쿼리 대신 GoatCounter path에 src만 남깁니다 -->
+  <!-- v1.9.23 (2026-12-26): 출처 추적 — ?src= 최우선, 없으면 인스타·스레드가 자동으로 붙이는 utm_source(ig·instagram→ig, threads→th)를 매핑해 GoatCounter path에 남깁니다 -->
   <script>
     window.goatcounter = window.goatcounter || {};
     window.goatcounter.path = function () {
-      var src = new URLSearchParams(location.search).get('src');
+      var q = new URLSearchParams(location.search);
+      var src = q.get('src');
+      if (!src) {
+        var u = (q.get('utm_source') || '').toLowerCase();
+        src = (u === 'ig' || u === 'instagram') ? 'ig' : (u === 'threads' ? 'th' : '');
+      }
       return location.pathname + (src ? '?src=' + encodeURIComponent(src.slice(0, 24)) : '');
     };
   </script>
@@ -247,7 +253,7 @@
               <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
                 <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
                 <p class="pick-lead">4대보험 떼고 받은 월급, 연말정산 세액공제로 더 챙길 수 있는지 자가진단 12항목으로 점검하세요.</p>
-                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener noreferrer" data-track="cta-littly-ins-pack" data-track-title="4대보험 계산기 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 2027 연말정산·월세 점검 팩 <b>10,000원 <span aria-hidden="true">→</span></b></a>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/FRYFyN7" target="_blank" rel="noopener" data-track="cta-littly-ins-pack" data-track-title="4대보험 계산기 · 리틀리 2027 연말정산·월세 점검 팩 10,000원">리틀리 직판 · 2027 연말정산·월세 점검 팩 <b>10,000원 <span aria-hidden="true">→</span></b></a>
               </div>
               <div class="share-row">
                 <button type="button" class="share-btn" id="shareCopy" disabled>
@@ -264,12 +270,12 @@
               <div class="ml-body">
                 <p class="ml-lead">자취 관리비 노션 템플릿·실측 바이블·연말정산 점검 팩·꼬망 무료 맛보기를 다른 마켓에서도 살 수 있어요.</p>
                 <ul class="ml-list">
-                  <li><a href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener noreferrer" data-track="cta-littly-ins-notion" data-track-title="4대보험 계산기 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://kmong.com/gig/914604" target="_blank" rel="noopener noreferrer" data-track="cta-ins2027-kmong-calc" data-track-title="4대보험 계산기 · 크몽 자취 관리비 노션 자동계산기 5,000원~">크몽 · 자취 관리비·공과금 노션 자동계산기 <b>5,000원~</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://kmong.com/gig/908076" target="_blank" rel="noopener noreferrer" data-track="cta-ins2027-kmong-bible" data-track-title="4대보험 계산기 · 크몽 원룸 관리비 실측 바이블 10,000원">크몽 · 원룸 관리비 실측 바이블 <b>10,000원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener noreferrer" data-track="cta-ins2027-webudding-season" data-track-title="4대보험 계산기 · 위버딩 2027 연말정산·월세 점검 팩 10,000원">위버딩 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener noreferrer" data-track="cta-ins2027-ctee-free" data-track-title="4대보험 계산기 · 크티 꼬망 무료 맛보기 0원">크티 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://webudding.com/store/product/detail/36560/" target="_blank" rel="noopener noreferrer" data-track="cta-ins2027-webudding-free" data-track-title="4대보험 계산기 · 위버딩 꼬망 무료 맛보기 0원">위버딩 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener" data-track="cta-littly-ins-notion" data-track-title="4대보험 계산기 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/914604" target="_blank" rel="noopener" data-track="cta-ins2027-kmong-calc" data-track-title="4대보험 계산기 · 크몽 자취 관리비 노션 자동계산기 5,000원~">크몽 · 자취 관리비·공과금 노션 자동계산기 <b>5,000원~</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/908076" target="_blank" rel="noopener" data-track="cta-ins2027-kmong-bible" data-track-title="4대보험 계산기 · 크몽 원룸 관리비 실측 바이블 10,000원">크몽 · 원룸 관리비 실측 바이블 <b>10,000원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://webudding.com/store/product/detail/36331/" target="_blank" rel="noopener" data-track="cta-ins2027-webudding-season" data-track-title="4대보험 계산기 · 위버딩 2027 연말정산·월세 점검 팩 10,000원">위버딩 · 2027 연말정산·월세 점검 팩 <b>10,000원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://ctee.kr/item/store/136114" target="_blank" rel="noopener" data-track="cta-ins2027-ctee-free" data-track-title="4대보험 계산기 · 크티 꼬망 무료 맛보기 0원">크티 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://webudding.com/store/product/detail/36560/" target="_blank" rel="noopener" data-track="cta-ins2027-webudding-free" data-track-title="4대보험 계산기 · 위버딩 꼬망 무료 맛보기 0원">위버딩 · 꼬망 무료 맛보기 <b>0원</b> <span aria-hidden="true">→</span></a></li>
                 </ul>
                 <p class="ml-lead" style="margin-top:12px;">이어서 계산해 보기 (무료)</p>
                 <ul class="ml-list">
@@ -338,7 +344,7 @@
         </ul>
 
         <div class="source-box">
-          <b>기준일·출처</b> (확인일 2026-12-25) · 국민연금법 개정(2025, 보험료율 9.5% → 10.0%, 2027-01-01 시행) · 건강보험료율 7.19% 동결(2026-09-08 건강보험정책심의위원회) · 장기요양보험료율 13.90%(2026-10-30 장기요양위원회 의결·2026-12-22 국무회의 의결, 공포 전) · 고용보험 실업급여 1.8%(현행) 및 <a href="https://moel.go.kr/common/downloadFile.do?bbs_id=18&bbs_seq=20260900688&file_ext=pdf&file_seq=20260901363" target="_blank" rel="noopener noreferrer">시행령 개정안 입법예고</a>(고용노동부공고 제2026-450호, 2026-09-22) · <a href="https://www.hankyung.com/article/202612049551H" target="_blank" rel="noopener noreferrer">한국경제「월급 300만원인데 더 떼간다고?」</a>(2026-12-06) · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148968169" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑</a>. 이 계산기는 법률 자문이 아닌 참고용 도구예요.
+          <b>기준일·출처</b> (확인일 2026-12-25) · 국민연금법 개정(2025, 보험료율 9.5% → 10.0%, 2027-01-01 시행) · 건강보험료율 7.19% 동결(2026-09-08 건강보험정책심의위원회) · 장기요양보험료율 13.90%(2026-10-30 장기요양위원회 의결·2026-12-22 국무회의 의결, 공포 전) · 고용보험 실업급여 1.8%(현행) 및 <a href="https://moel.go.kr/common/downloadFile.do?bbs_id=18&bbs_seq=20260900688&file_ext=pdf&file_seq=20260901363" target="_blank" rel="noopener">시행령 개정안 입법예고</a>(고용노동부공고 제2026-450호, 2026-09-22) · <a href="https://www.hankyung.com/article/202612049551H" target="_blank" rel="noopener">한국경제「월급 300만원인데 더 떼간다고?」</a>(2026-12-06) · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148968169" target="_blank" rel="noopener">대한민국 정책브리핑</a>. 이 계산기는 법률 자문이 아닌 참고용 도구예요.
         </div>
       </div>
     </section>

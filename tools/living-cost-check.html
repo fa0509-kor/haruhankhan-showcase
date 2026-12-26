@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>서울 자취 난방비·고정비 진단 계산기 — 관리비·전기 누진·가스비 | 하루한칸랩</title>
   <meta name="description" content="월세·관리비·전기요금·가스요금을 넣으면 서울 원룸 월세 중앙값(48만 원)·관리비 비율(30%)·1인 가구 평균 전력(194kWh)·전기 누진 400kWh 경계와 비교해 과다 항목과 절감 여지를 알려 줍니다. 전기요금은 2026년 12월 주택용 저압 요금표로 사용량을 역산해요.">
   <meta name="theme-color" content="#f7f4ed">
@@ -53,11 +54,16 @@
       .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
     }
   </style>
-  <!-- v1.9.13 (2026-12-25): ?src= 출처 추적 — canonical이 지우는 쿼리 대신 GoatCounter path에 src만 남깁니다 -->
+  <!-- v1.9.23 (2026-12-26): 출처 추적 — ?src= 최우선, 없으면 인스타·스레드가 자동으로 붙이는 utm_source(ig·instagram→ig, threads→th)를 매핑해 GoatCounter path에 남깁니다 -->
   <script>
     window.goatcounter = window.goatcounter || {};
     window.goatcounter.path = function () {
-      var src = new URLSearchParams(location.search).get('src');
+      var q = new URLSearchParams(location.search);
+      var src = q.get('src');
+      if (!src) {
+        var u = (q.get('utm_source') || '').toLowerCase();
+        src = (u === 'ig' || u === 'instagram') ? 'ig' : (u === 'threads' ? 'th' : '');
+      }
       return location.pathname + (src ? '?src=' + encodeURIComponent(src.slice(0, 24)) : '');
     };
   </script>
@@ -323,8 +329,8 @@
               <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
                 <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
                 <p class="pick-lead">오늘 숫자를 한 번 봤으니, 다음은 매달이에요. 지난달·이번 달 고지서를 나란히 넣으면 어디가 늘었는지 보여 주는 노션 템플릿이에요.</p>
-                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener noreferrer" data-track="cta-littly-fixed-notion" data-track-title="고정비 진단 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가 <span aria-hidden="true">→</span></b></a>
-                <p class="pick-bundle"><a href="https://litt.ly/haruhankhanlab/sale/SRYuKmF" target="_blank" rel="noopener noreferrer" data-track="cta-littly-bundle-from-fixed" data-track-title="고정비 진단 · 리틀리 자취 관리비 2종 세트 12,900원 (정가 22,000원 → 41% 할인)">노션+전자책 둘 다 필요하면 2종 세트 12,900원 (41% 할인) →</a></p>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener" data-track="cta-littly-fixed-notion" data-track-title="고정비 진단 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가 <span aria-hidden="true">→</span></b></a>
+                <p class="pick-bundle"><a href="https://litt.ly/haruhankhanlab/sale/SRYuKmF" target="_blank" rel="noopener" data-track="cta-littly-bundle-from-fixed" data-track-title="고정비 진단 · 리틀리 자취 관리비 2종 세트 12,900원 (정가 22,000원 → 41% 할인)">노션+전자책 둘 다 필요하면 2종 세트 12,900원 (41% 할인) →</a></p>
                 <p class="pick-free">아직 결제는 이르다고 느끼면 — <a href="../index.html#free" data-track="cta-free-from-livecalc" data-track-title="고정비 진단 · 무료 12칸 점검표 0원">무료 12칸 점검표 0원</a>으로 새는 돈부터 체크해 보세요.</p>
               </div>
               <div class="share-row">
@@ -341,11 +347,11 @@
               <div class="ml-body">
                 <p class="ml-lead">노션 자취 살림 OS·자동계산기·실측 바이블·무료 점검표를 다른 마켓에서도 살 수 있어요.</p>
                 <ul class="ml-list">
-                  <li><a href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener noreferrer" data-track="cta-fixed-notion-ctee" data-track-title="고정비 진단 · 노션 OS 크티">크티 · 노션 자취 살림 OS <b>12,900원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener noreferrer" data-track="cta-fixed-notion-webudding" data-track-title="고정비 진단 · 노션 OS 위버딩">위버딩 · 노션 자취 살림 OS <b>8,000원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://kmong.com/gig/914604" target="_blank" rel="noopener noreferrer" data-track="cta-bridge-fixed-kmong" data-track-title="고정비 진단 · 크몽 자취 관리비 자동계산기 5,000원~">크몽 · 자취 관리비·공과금 노션 자동계산기 <b>5,000원~</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://kmong.com/gig/908076" target="_blank" rel="noopener noreferrer" data-track="cta-fixed-kmong-bible" data-track-title="고정비 진단 · 크몽 바이블">크몽 · 실측 바이블 <b>10,000원</b> <span aria-hidden="true">→</span></a></li>
-                  <li><a href="https://kmong.com/gig/861265" target="_blank" rel="noopener noreferrer" data-track="cta-fixed-kmong-planner" data-track-title="고정비 진단 · 크몽 노션 가계부">크몽 · 노션 가계부 <b>9,000원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://ctee.kr/item/store/123439" target="_blank" rel="noopener" data-track="cta-fixed-notion-ctee" data-track-title="고정비 진단 · 노션 OS 크티">크티 · 노션 자취 살림 OS <b>12,900원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://webudding.com/store/product/detail/36111/" target="_blank" rel="noopener" data-track="cta-fixed-notion-webudding" data-track-title="고정비 진단 · 노션 OS 위버딩">위버딩 · 노션 자취 살림 OS <b>8,000원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/914604" target="_blank" rel="noopener" data-track="cta-bridge-fixed-kmong" data-track-title="고정비 진단 · 크몽 자취 관리비 자동계산기 5,000원~">크몽 · 자취 관리비·공과금 노션 자동계산기 <b>5,000원~</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/908076" target="_blank" rel="noopener" data-track="cta-fixed-kmong-bible" data-track-title="고정비 진단 · 크몽 바이블">크몽 · 실측 바이블 <b>10,000원</b> <span aria-hidden="true">→</span></a></li>
+                  <li><a href="https://kmong.com/gig/861265" target="_blank" rel="noopener" data-track="cta-fixed-kmong-planner" data-track-title="고정비 진단 · 크몽 노션 가계부">크몽 · 노션 가계부 <b>9,000원</b> <span aria-hidden="true">→</span></a></li>
                   <li><a href="../index.html#free" data-track="cta-bridge-fixed-free" data-track-title="고정비 진단 · 무료 12항목 점검표">무료 12항목 점검표 <b>0원</b> <span aria-hidden="true">→</span></a></li>
                 </ul>
                 <p class="cta-fine">가격·구성은 판매처 페이지에서 확인해 주세요. 이 페이지의 상품 링크는 하루한칸랩이 직접 판매하는 상품이에요(제휴 수수료 링크 아님).</p>
@@ -473,7 +479,7 @@
             <span>월세·관리비·통신비·구독료 네 칸으로 절감 여지 TOP 1을 찾아요.</span>
             <span class="arrow" aria-hidden="true">쇼케이스 가기 →</span>
           </a>
-          <a class="related-card" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener noreferrer" data-track="cta-fixed-free-checklist" data-track-title="고정비 진단 · 무료 점검표">
+          <a class="related-card" href="https://ctee.kr/item/store/124966" target="_blank" rel="noopener" data-track="cta-fixed-free-checklist" data-track-title="고정비 진단 · 무료 점검표">
             <b>무료 3분 자취 고정비 점검표 (0원)</b>
             <span>A4 1장 PDF · 관리비·구독·환급 12항목 체크리스트.</span>
             <span class="arrow" aria-hidden="true">크티에서 0원으로 받기 →</span>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>무료 자취 계산기 8종 — 월세·연말정산·알바·최저임금·4대보험·K-패스 | 하루한칸랩</title>
   <meta name="description" content="로그인 없이 바로 쓰는 무료 자취 계산기 8종. 2027 월세 세액공제 환급액, 연말정산 카드·월세 진단, 자취 난방비·고정비, 알뜰폰 통신비, K-패스(모두의카드) 교통비 환급, 최저임금 월급, 4대보험, 알바 2.2% 원천징수를 30초 안에 계산해요.">
   <meta name="theme-color" content="#f7f4ed">
@@ -76,11 +77,16 @@
     .hh-trustnote a { color: var(--forest-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 560px) { .hh-trustnote { padding: 13px 14px; } .hh-trustnote p { font-size: 12.5px; } }
   </style>
-  <!-- v1.9.13 (2026-12-25): ?src= 출처 추적 — canonical이 지우는 쿼리 대신 GoatCounter path에 src만 남깁니다 -->
+  <!-- v1.9.23 (2026-12-26): 출처 추적 — ?src= 최우선, 없으면 인스타·스레드가 자동으로 붙이는 utm_source(ig·instagram→ig, threads→th)를 매핑해 GoatCounter path에 남깁니다 -->
   <script>
     window.goatcounter = window.goatcounter || {};
     window.goatcounter.path = function () {
-      var src = new URLSearchParams(location.search).get('src');
+      var q = new URLSearchParams(location.search);
+      var src = q.get('src');
+      if (!src) {
+        var u = (q.get('utm_source') || '').toLowerCase();
+        src = (u === 'ig' || u === 'instagram') ? 'ig' : (u === 'threads' ? 'th' : '');
+      }
       return location.pathname + (src ? '?src=' + encodeURIComponent(src.slice(0, 24)) : '');
     };
   </script>
@@ -462,8 +468,8 @@
               <span class="k-tag">국가장학금 · 외부 안내</span>
               <b>1차 신청 1.7(목) 18시 마감</b>
               <p>2027학년도 1학기 1차 신청은 2026.11.24~2027.1.7 18시, 서류·가구원 동의는 1.14(목)까지. 지원구간은 가~마 5구간으로 개편돼요.</p>
-              <a class="k-link" href="https://110.go.kr/data/counselView.do?curPage=1&amp;num=A01_721202" target="_blank" rel="noopener noreferrer" data-track="key2027-scholarship-guide" data-track-title="2027 국가장학금 1차 신청 안내 · 정부민원안내">신청 안내 보기 ↗</a>
-              <a class="k-sub" href="https://www.kosaf.go.kr/" target="_blank" rel="noopener noreferrer" data-track="key2027-scholarship-kosaf" data-track-title="한국장학재단 누리집">한국장학재단 누리집 ↗</a>
+              <a class="k-link" href="https://110.go.kr/data/counselView.do?curPage=1&amp;num=A01_721202" target="_blank" rel="noopener" data-track="key2027-scholarship-guide" data-track-title="2027 국가장학금 1차 신청 안내 · 정부민원안내">신청 안내 보기 ↗</a>
+              <a class="k-sub" href="https://www.kosaf.go.kr/" target="_blank" rel="noopener" data-track="key2027-scholarship-kosaf" data-track-title="한국장학재단 누리집">한국장학재단 누리집 ↗</a>
             </div>
           </div>
         </div>
