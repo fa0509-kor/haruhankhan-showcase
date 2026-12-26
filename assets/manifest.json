@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-16",
-  "updated": "2026-12-20 (season_pack 5장 추가)",
+  "updated": "2026-12-26 (v1.9.18 JSON-LD image용 6장 추가 — ai_playbook·kmong_notion_template·kkomang_freebie_5·hankani_ogq_exam·hankani_ogq_home·bundle_living_cost_set)",
   "by": "피클 (실물 구동 캡처)",
   "base_url": "https://fa0509-kor.github.io/haruhankhan-showcase/assets/",
   "note": "개인 연락처(이메일·전화·카카오톡 등) 없음. 파일명 영문 소문자·하이픈.",
@@ -42,6 +42,42 @@
         {"file": "season-pack-2027-p3.png", "w": 869, "h": 1228, "alt": "점검 팩 3쪽 — 제출 전 자가진단 12항목과 자주 묻는 질문 3개"},
         {"file": "season-pack-2027-p4.png", "w": 869, "h": 1228, "alt": "점검 팩 4쪽 — 2027년 지급분부터 달라지는 것과 자주 하는 실수 TOP 6"},
         {"file": "season-pack-2027-calc.png", "w": 1375, "h": 1235, "alt": "월세 세액공제 환급 계산기 실제 구동 화면 (총급여 3,600만 원·월세 100만 원 예시)"}
+      ]
+    },
+    "ai_playbook": {
+      "title": "AI 자동화 실전 플레이북 2027 (v1.9.18 추가)",
+      "files": [
+        {"file": "ai-playbook-hero.png", "w": 1600, "h": 2000, "alt": "AI 자동화 실전 플레이북 2027 표지 — 프롬프트 32종·워크플로 6종·도구 3종"}
+      ]
+    },
+    "kmong_notion_template": {
+      "title": "자취 관리비 절약 노션 템플릿 (공과금 자동계산기) · 크몽 914604 (v1.9.18 추가)",
+      "files": [
+        {"file": "kmong-notion-template-main.png", "w": 1304, "h": 976, "alt": "자취 관리비 절약 노션 템플릿 대표 이미지 — 새는 돈 6곳을 한 페이지에"}
+      ]
+    },
+    "kkomang_freebie_5": {
+      "title": "꼬망 무료 맛보기 스티커 5종 · 0원 (v1.9.18 추가)",
+      "files": [
+        {"file": "kkomang-freebie-5.png", "w": 1600, "h": 1200, "alt": "꼬망 무료 맛보기 스티커 5종 — 0원 체험판 안내"}
+      ]
+    },
+    "hankani_ogq_exam": {
+      "title": "한칸이 시험·과제·팀플 일상 24종 (OGQ마켓) (v1.9.18 추가)",
+      "files": [
+        {"file": "hankani-exam-24.png", "w": 1800, "h": 1540, "alt": "한칸이 시험·과제·팀플 일상 24종 OGQ 한국어판 전체 미리보기"}
+      ]
+    },
+    "hankani_ogq_home": {
+      "title": "한칸이 자취 살림 일상 24종 (OGQ마켓) (v1.9.18 추가)",
+      "files": [
+        {"file": "hankani-home-24.png", "w": 1800, "h": 1540, "alt": "한칸이 자취 살림 일상 24종 OGQ 한국어판 전체 미리보기"}
+      ]
+    },
+    "bundle_living_cost_set": {
+      "title": "자취 관리비 2종 세트 (노션 템플릿 + 48쪽 실측 바이블) 12,900원 (v1.9.18 추가)",
+      "files": [
+        {"file": "bundle-living-cost-set.png", "w": 1080, "h": 1080, "alt": "자취 관리비 2종 세트 표지 — 노션 템플릿 + 48쪽 실측 바이블, 정가 22,000원 → 12,900원"}
       ]
     }
   }
