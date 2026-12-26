@@ -50,6 +50,44 @@
     /* v1.9.20 (2026-12-26, P22): 결과 카드 아래 무료 점검표(0원) 1줄 — 무료 체험 → 유료 5,000원 계단 */
     .pick-free { margin-top: 8px; font-size: 12px; line-height: 1.55; text-align: center; color: rgba(241, 234, 223, 0.72); word-break: keep-all; }
     .pick-free a { color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    /* v1.9.25 (2026-12-26, C2): 자취생 현실 상황 프리셋 3종 */
+    .preset-box { margin-top: 12px; padding: 12px 12px 13px; border-radius: 16px; background: var(--forest-soft); border: 1px solid rgba(18, 80, 58, 0.16); }
+    .preset-label { font-size: 12.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; color: var(--forest-deep); }
+    .preset-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .preset-btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 52px; padding: 9px 10px; border: 1px solid rgba(18, 80, 58, 0.22); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+    .preset-btn:hover { border-color: var(--forest); transform: translateY(-1px); }
+    .preset-btn:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+    .preset-btn[aria-pressed="true"] { border-color: var(--forest); background: var(--forest); }
+    .preset-btn b { font-size: 12.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; word-break: keep-all; }
+    .preset-btn span { font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--ink-3); word-break: keep-all; }
+    .preset-btn[aria-pressed="true"] b { color: #fff; }
+    .preset-btn[aria-pressed="true"] span { color: rgba(255, 255, 255, 0.82); }
+    .preset-note { margin-top: 7px; font-size: 11.5px; line-height: 1.55; color: var(--ink-3); word-break: keep-all; }
+    /* v1.9.25 (2026-12-26, C2): 결과 아래 이번 주 당장 아낄 3단계 실행 체크리스트 */
+    .week-check { padding: 16px 18px 17px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 18px 40px -32px rgba(20, 40, 30, 0.45); }
+    .week-check .wk-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--coral); }
+    .week-check h3 { margin-top: 4px; font-size: 17px; font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; }
+    .week-steps { margin-top: 12px; display: grid; gap: 10px; list-style: none; padding: 0; counter-reset: wk; }
+    .week-steps li { position: relative; padding-left: 28px; counter-increment: wk; }
+    .week-steps li::before { content: counter(wk); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--forest); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .week-steps b { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; }
+    .week-steps span { display: block; margin-top: 1px; font-size: 12.5px; line-height: 1.62; color: var(--ink-2); word-break: keep-all; }
+    .week-foot { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line-2); font-size: 12.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+    .week-foot a { font-weight: 800; color: var(--forest-deep); text-decoration: underline; text-underline-offset: 3px; }
+    .week-foot a:hover { color: var(--coral-deep); }
+    @media (max-width: 720px) {
+      /* v1.9.25: 프리셋 박스가 첫 화면을 밀지 않도록 이 페이지 모바일에서만 히어로 키커를 접고 여백을 줄임 */
+      .hero .kicker { display: none; }
+      .hero h1 { margin-top: 0; }
+      .preset-box { padding: 10px 10px 11px; }
+      .preset-row { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 6px; }
+      .preset-btn { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 44px; padding: 5px 12px; }
+      .preset-note { margin-top: 5px; font-size: 11px; line-height: 1.5; }
+      .week-check { padding: 14px 16px 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .preset-btn, .preset-btn:hover { transition: none; transform: none; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
     }
@@ -221,6 +259,16 @@
             </div>
             <p class="calc-hint">예시 값은 실제 고지서(월세 50만 · 관리비 143,000 · 전기 82,000 · 가스 84,000원)예요. 내 숫자로 바꾸면 결과가 바로 바뀌어요.</p>
 
+            <div class="preset-box" role="group" aria-labelledby="presetLabel">
+              <p class="preset-label" id="presetLabel">내 상황과 비슷한 예시로 3초 만에 시작해요</p>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-preset="oneroom" aria-pressed="false"><b>원룸 · 보증금 1천 / 월세 50</b><span>월세 50 · 관리비 14.3 · 전기 8.2 · 가스 8.4만</span></button>
+                <button type="button" class="preset-btn" data-preset="share" aria-pressed="false"><b>셰어하우스 · 기숙사</b><span>월세 35 · 관리비 7 · 전기 2.5 · 가스 2만 (봄·가을)</span></button>
+                <button type="button" class="preset-btn" data-preset="year2" aria-pressed="false"><b>자취 2년차 고정비 점검</b><span>월세 55 · 관리비 12 · 전기 9.5 (414kWh) · 가스 6.4만</span></button>
+              </div>
+              <p class="preset-note" id="presetNote">누르면 예시 값이 한 번에 들어가요. 내 금액으로 바꿔도 돼요.</p>
+            </div>
+
             <div class="field-row">
               <div class="field">
                 <label for="rent">월세 <small>보증금 제외</small></label>
@@ -341,6 +389,17 @@
                 <span class="share-hint">결과 요약과 이 계산기 주소를 함께 복사해요</span>
               </div>
             </div>
+
+            <section class="week-check" aria-labelledby="weekCheckTitle">
+              <p class="wk-kicker">실행 체크리스트</p>
+              <h3 id="weekCheckTitle">이번 주 당장 아낄 3단계</h3>
+              <ol class="week-steps">
+                <li><b>월세 이체 내역과 관리비 고지서 사진 남기기</b><span>월세 세액공제와 관리비 점검의 첫 재료예요. 이번 주 자동이체일 전에 두 장만 찍어 두세요.</span></li>
+                <li><b>이번 달 전기 사용량이 380kWh 이상이면 플러그 3개 뽑기</b><span>400kWh를 1kWh 넘기면 기본요금이 1,600원에서 7,300원으로 뛰어요. 안 쓰는 충전기와 멀티탭부터 빼 보세요.</span></li>
+                <li><b>보일러 설정 1℃ 낮추고 외출 모드는 15~17℃로</b><span>난방 에너지가 약 7% 줄어요. 가스요금 84,000원이면 월 약 5,880원이에요.</span></li>
+              </ol>
+              <p class="week-foot">3가지를 해 두고 새는 돈 전체가 궁금하다면 <a href="../index.html#free" data-track="cta-fixed-week-check-free" data-track-title="고정비 진단 · 이번 주 체크리스트 → 무료 12칸 웹 점검표">무료 12칸 점검표</a>나 <a href="../assets/free-home-cost-checklist-2027-v2.pdf" download="free-home-cost-checklist-2027-v2.pdf" data-track="cta-fixed-week-check-pdf" data-track-title="고정비 진단 · 이번 주 체크리스트 → 무료 점검표 PDF (A4 2쪽 · 클릭 링크 17개)">A4 2쪽 PDF(클릭 링크 17개 · 무료 계산기 8종)</a>로 이어서 확인해 보세요.</p>
+            </section>
 
             <details class="more-links" aria-label="다른 곳에서 보기">
               <summary>다른 곳에서 보기 (크몽·위버딩·크티·무료)</summary>
@@ -585,6 +644,34 @@
     var bElecKwh = $('bElecKwh'), bGasM3 = $('bGasM3');
     var DEFAULTS = { rent: '500,000', manage: '143,000', elec: '82,000', gas: '84,000', season: 'winter', kwh: '', phone: '' };
     var calcDone = false;
+    // v1.9.25 (2026-12-26, C2): 자취생 현실 상황 프리셋 3종 — 기존 입력값·계산 로직을 그대로 채웁니다(외부 의존 0).
+    var PRESETS = {
+      oneroom: { rent: 500000, manage: 143000, elec: 82000, gas: 84000, season: 'winter', kwh: '', phone: '', name: '원룸 · 보증금 1천 / 월세 50' },
+      share: { rent: 350000, manage: 70000, elec: 25000, gas: 20000, season: 'mid', kwh: '', phone: '', name: '셰어하우스 · 기숙사' },
+      year2: { rent: 550000, manage: 120000, elec: 95000, gas: 64000, season: 'winter', kwh: '', phone: '', name: '자취 2년차 고정비 점검' }
+    };
+    function markPreset(key) {
+      var btns = document.querySelectorAll('[data-preset]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-preset') === key ? 'true' : 'false');
+      }
+    }
+    function applyPreset(key, silent) {
+      var p = PRESETS[key];
+      if (!p) return;
+      rentEl.value = p.rent.toLocaleString('ko-KR');
+      manageEl.value = p.manage.toLocaleString('ko-KR');
+      elecEl.value = p.elec.toLocaleString('ko-KR');
+      gasEl.value = p.gas.toLocaleString('ko-KR');
+      seasonEl.value = p.season;
+      kwhEl.value = p.kwh;
+      phoneEl.value = p.phone;
+      markPreset(key);
+      compute();
+      var note = $('presetNote');
+      if (note) note.textContent = p.name + ' 예시 값을 넣었어요. 아래 결과가 바로 바뀌어요.';
+      if (!silent && window.hhTrack) window.hhTrack('preset-fixed-' + key, '고정비 진단 프리셋 · ' + p.name);
+    }
 
     var shareCopy = $('shareCopy'), shareToast = $('shareToast');
     var shareLine = '';
@@ -795,21 +882,26 @@
         var d = digits(this.value);
         if (d.length > (maxLen || 8)) d = d.slice(0, maxLen || 8);
         this.value = d ? parseInt(d, 10).toLocaleString('ko-KR') : '';
+        markPreset('');
         compute();
       });
     }
     [rentEl, manageEl, elecEl, gasEl, phoneEl].forEach(function (el) { bindFormat(el, 8); });
-    kwhEl.addEventListener('input', function () { var d = digits(this.value).slice(0, 4); this.value = d; compute(); });
-    seasonEl.addEventListener('change', compute);
+    kwhEl.addEventListener('input', function () { var d = digits(this.value).slice(0, 4); this.value = d; markPreset(''); compute(); });
+    seasonEl.addEventListener('change', function () { markPreset(''); compute(); });
 
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.getAttribute) return;
+      var presetBtn = t.closest ? t.closest('[data-preset]') : null;
+      var preset = presetBtn ? presetBtn.getAttribute('data-preset') : null;
+      if (preset) { applyPreset(preset); return; }
       ['rent', 'manage', 'elec', 'gas'].forEach(function (k) {
         var v = t.getAttribute('data-' + k);
         if (v) {
           var el = (k === 'rent') ? rentEl : (k === 'manage' ? manageEl : (k === 'elec' ? elecEl : gasEl));
           el.value = parseInt(v, 10).toLocaleString('ko-KR');
+          markPreset('');
           compute();
         }
       });
@@ -818,10 +910,12 @@
     $('reset').addEventListener('click', function () {
       rentEl.value = DEFAULTS.rent; manageEl.value = DEFAULTS.manage; elecEl.value = DEFAULTS.elec; gasEl.value = DEFAULTS.gas;
       seasonEl.value = DEFAULTS.season; kwhEl.value = DEFAULTS.kwh; phoneEl.value = DEFAULTS.phone;
+      markPreset('oneroom');
       compute();
     });
 
     compute();
+    markPreset('oneroom');
   })();
   </script>
 </body>

@@ -42,10 +42,41 @@
     .pick-link:hover { transform: translateY(-1px); background: #edb36f; }
     .pick-link b { font-weight: 800; }
     /* v1.9.21 (2026-12-26): 2027 공고 전 안내 배너 — 계산 결과 위에 분명하게 */
-    .notice-box { margin-top: 14px; padding: 11px 13px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); font-size: 12px; line-height: 1.6; color: rgba(241, 234, 223, 0.86); word-break: keep-all; }
-    .notice-box b { color: var(--gold); font-weight: 800; }
+    /* v1.9.25 (2026-12-26, C2): 2026년 12월 기준 유의 안내 가독성 */
+    .notice-box { margin-top: 14px; padding: 12px 14px 13px; border-radius: 12px; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(226, 163, 90, 0.5); border-left: 4px solid var(--gold); font-size: 12.5px; line-height: 1.65; color: rgba(241, 234, 223, 0.94); word-break: keep-all; }
+    .notice-box .nb-title { display: block; font-size: 13px; font-weight: 800; color: var(--gold); letter-spacing: -0.01em; }
+    .notice-box ul { margin: 5px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+    .notice-box li { position: relative; padding-left: 10px; }
+    .notice-box li::before { content: "·"; position: absolute; left: 1px; top: 0; color: var(--gold); font-weight: 800; }
+    .asof-strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 14px; padding: 10px 14px; border-radius: 14px; background: rgba(226, 163, 90, 0.16); border: 1px solid rgba(226, 163, 90, 0.5); font-size: 12.5px; line-height: 1.6; color: var(--ink); word-break: keep-all; }
+    .asof-strip b { flex: none; font-size: 12.5px; font-weight: 800; color: var(--coral-deep); }
+    .asof-strip span { flex: 1 1 240px; min-width: 0; }
+    .disclosure b { display: block; font-size: 12.5px; color: var(--forest-deep); }
+    .disclosure span { display: block; margin-top: 2px; }
+    /* v1.9.25 (2026-12-26, C2): 자취생 통학·주말 이동 패턴별 카드 3종 */
+    .pattern-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .pattern-card { display: flex; flex-direction: column; padding: 18px 18px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 40px -32px rgba(20, 40, 30, 0.4); }
+    .pattern-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--coral); }
+    .pattern-card h3 { margin-top: 6px; font-size: 17px; font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; word-break: keep-all; }
+    .pattern-in { margin-top: 6px; font-size: 12.5px; font-weight: 700; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+    .pattern-figs { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--forest-soft); display: grid; gap: 4px; }
+    .pattern-figs div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .pattern-figs dt { font-size: 12px; font-weight: 700; color: var(--forest-deep); }
+    .pattern-figs dd { margin: 0; font-size: 14px; font-weight: 800; color: var(--forest-deep); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; text-align: right; }
+    .pattern-figs div:first-child dd { font-size: 13px; }
+    .pattern-why { margin-top: 10px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+    .pattern-why b { color: var(--ink); font-weight: 800; }
+    .pattern-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; margin-top: auto; padding: 10px 14px; border: 1.5px solid var(--forest); border-radius: 999px; background: transparent; color: var(--forest-deep); font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; transition: background .15s ease, color .15s ease, transform .15s ease; }
+    .pattern-btn:hover { background: var(--forest); color: #fff; transform: translateY(-1px); }
+    .pattern-btn:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+    .pattern-btn[aria-pressed="true"] { background: var(--forest); color: #fff; }
+    .pattern-note { margin-top: 12px; font-size: 12.5px; line-height: 1.65; color: var(--ink-3); word-break: keep-all; }
+    @media (max-width: 960px) {
+      .pattern-grid { grid-template-columns: minmax(0, 1fr); }
+    }
     @media (prefers-reduced-motion: reduce) {
       .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
+      .pattern-btn, .pattern-btn:hover { transition: none; transform: none; }
     }
   </style>
   <!-- v1.9.23 (2026-12-26): 출처 추적 — ?src= 최우선, 없으면 인스타·스레드가 자동으로 붙이는 utm_source(ig·instagram→ig, threads→th)를 매핑해 GoatCounter path에 남깁니다 -->
@@ -210,6 +241,7 @@
           <li>모두의카드 안내·국토교통부 공표 수치 기준</li>
           <li class="warn">제휴 링크가 없어요 (생기면 먼저 밝혀요)</li>
         </ul>
+        <p class="asof-strip"><b>기준일 2026년 12월</b><span>2027년 환급률·기준금액·시차시간은 공고 전이에요. 2027년 예산 8,720억 원은 확정됐고, 계산은 2026년 12월 공표 수치로 했어요.</span></p>
       </div>
     </section>
 
@@ -222,7 +254,7 @@
               <h2>이번 달 대중교통 기록 넣기</h2>
               <button type="button" class="calc-reset" id="reset">예시 값으로 되돌리기</button>
             </div>
-            <p class="calc-hint">예시 값이 채워져 있어요. 내 기록으로 바꾸면 바로 다시 계산돼요.</p>
+            <p class="calc-hint">예시 값이 채워져 있어요. 내 기록으로 바꾸면 바로 다시 계산돼요. <a class="link-underline" href="#patterns" data-track="kpass-patterns-link" data-track-title="K-패스 계산기 · 이동 패턴별 예시 3가지">이동 패턴별 예시 3가지 보기 ↓</a></p>
 
             <div class="field">
               <label for="trips">한 달 대중교통 이용 횟수 <small>환승은 한 번으로 세요</small></label>
@@ -290,7 +322,8 @@
             </details>
 
             <div class="disclosure">
-              <b>안내</b> · 2027년 K-패스(모두의카드)의 환급률·정액형 기준금액·시차시간 조건은 아직 공고 전이에요. 이 계산기는 2026년 12월 기준 공식 공표 수치(모두의카드 안내문·국토교통부)로 계산하고, 결과에도 '2026년 12월 기준'이라고 밝혀요. 이 페이지에는 제휴(수수료) 링크가 없어요.
+              <b>기준일 2026년 12월 · 2027년 기준은 공고 전</b>
+              <span>2027년 예산 8,720억 원은 확정됐지만 환급률·정액형 기준금액·시차시간 조건은 아직 공고 전이에요. 이 계산기는 2026년 12월 공표 수치(모두의카드 안내문·국토교통부)로 계산하고, 결과에도 같은 기준을 밝혀요. 이 페이지에는 제휴(수수료) 링크가 없어요.</span>
             </div>
           </form>
 
@@ -314,7 +347,13 @@
                 <li><span>연 환급액 (12개월)</span><b id="bYear">—</b></li>
                 <li><span>환급 후 월 내 부담</span><b id="bPay">—</b></li>
               </ul>
-              <div class="notice-box"><b>2027년 기준 공고 전</b> · 2027년 예산 8,720억 원은 확정됐지만 환급률·기준금액·시차시간 조건은 아직 공고 전이에요. 이 결과는 <b>2026년 12월 기준</b> 공식 수치로 계산한 예상 금액이에요.</div>
+              <div class="notice-box" role="note">
+                <b class="nb-title">2026년 12월 기준 예상 금액이에요</b>
+                <ul>
+                  <li>2027년 예산 8,720억 원은 확정됐지만 환급률·기준금액·시차시간 조건은 아직 공고 전이에요.</li>
+                  <li>2027년 1월 공고가 나오면 모두의카드 누리집(korea-pass.kr)에서 내 권역 기준금액을 다시 확인해 주세요.</li>
+                </ul>
+              </div>
               <p class="result-note" id="resultNote">2026년 12월 기준 공식 수치(모두의카드 안내문·국토교통부)로 계산한 예상 금액이에요. 2027년 1월 이용분부터는 기본 환급률(일반 20%, 청년 30%) 기준으로 계획하고 모두의카드 누리집(korea-pass.kr) 1월 공지를 확인해 주세요. 출퇴근 시차시간 +30%p는 2026년 12월 31일 이용분까지라 이 계산기에는 넣지 않았어요.</p>
               <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
                 <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
@@ -331,6 +370,54 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ========== 이동 패턴별 예시 (v1.9.25, 2026-12-26, C2) ========== -->
+    <section class="sec" id="patterns" aria-labelledby="patternTitle">
+      <div class="wrap">
+        <p class="kicker">이동 패턴별 예시</p>
+        <h2 class="sec-title" id="patternTitle" style="margin-top:10px">자취생 통학·주말 이동,<br>이 3가지 패턴이면 얼마 돌려받나요?</h2>
+        <p class="sec-desc">수도권 청년(만 19~34세 · 기본형 30%)이 2026년 12월 기준으로 계산한 예시예요. 내 기록과 비슷한 카드의 버튼을 누르면 위 계산기에 그대로 들어가요.</p>
+        <div class="pattern-grid">
+          <article class="pattern-card">
+            <span class="pattern-tag">01 · 단거리 통학</span>
+            <h3>학교 왕복만 타는 달</h3>
+            <p class="pattern-in">월 40회 · 60,000원</p>
+            <dl class="pattern-figs">
+              <div><dt>유리한 방식</dt><dd>기본형</dd></div>
+              <div><dt>월 환급</dt><dd>18,000원</dd></div>
+              <div><dt>연 환급</dt><dd>216,000원</dd></div>
+            </dl>
+            <p class="pattern-why"><b>기본형 = 60,000 × 30% = 18,000원.</b> 정액형 일반형(5,000원)보다 커요.</p>
+            <button type="button" class="pattern-btn" data-pattern="short" aria-pressed="false">이 예시로 계산해 보기 →</button>
+          </article>
+          <article class="pattern-card">
+            <span class="pattern-tag">02 · 경기→서울 장거리</span>
+            <h3>광역버스·지하철로 매일 오가는 달</h3>
+            <p class="pattern-in">월 40회 · 100,000원 (그중 1회 3,000원 이상 10,000원)</p>
+            <dl class="pattern-figs">
+              <div><dt>유리한 방식</dt><dd>정액형 일반형</dd></div>
+              <div><dt>월 환급</dt><dd>35,000원</dd></div>
+              <div><dt>연 환급</dt><dd>420,000원</dd></div>
+            </dl>
+            <p class="pattern-why"><b>정액형 일반형 = (100,000 − 10,000) − 55,000 = 35,000원.</b> 기본형(30,000원)보다 5,000원 더 많아요.</p>
+            <button type="button" class="pattern-btn" data-pattern="long" aria-pressed="false">이 예시로 계산해 보기 →</button>
+          </article>
+          <article class="pattern-card">
+            <span class="pattern-tag">03 · 주말 알바 + 모임</span>
+            <h3>주말에만 20번 타는 달</h3>
+            <p class="pattern-in">월 20회 · 40,000원</p>
+            <dl class="pattern-figs">
+              <div><dt>유리한 방식</dt><dd>기본형</dd></div>
+              <div><dt>월 환급</dt><dd>12,000원</dd></div>
+              <div><dt>연 환급</dt><dd>144,000원</dd></div>
+            </dl>
+            <p class="pattern-why"><b>기본형 = 40,000 × 30% = 12,000원.</b> 15회 기준을 넘겨서 환급돼요.</p>
+            <button type="button" class="pattern-btn" data-pattern="weekend" aria-pressed="false">이 예시로 계산해 보기 →</button>
+          </article>
+        </div>
+        <p class="pattern-note">일반(만 35~64세 · 20%)이면 같은 조건에서 월 12,000원 · 28,000원 · 8,000원(연 144,000원 · 336,000원 · 96,000원)이에요. 월 15회를 못 채우면 그달 환급은 0원이라, 주말에만 타는 달은 횟수를 꼭 세어 보세요. 2026년 12월 기준 수치라 2027년 1월 공고에서 환급률·기준금액이 바뀌면 카드 숫자도 달라져요.</p>
       </div>
     </section>
 
@@ -569,6 +656,34 @@
     var DEFAULTS = { trips: '40', amount: '60,000', high: '', type: 'general', region: 'metro' };
     var state = { type: 'general', region: 'metro' };
     var calcDone = false;
+    // v1.9.25 (2026-12-26, C2): 이동 패턴별 예시 3종 — 카드 숫자와 같은 입력값(수도권·청년 30%)을 계산기에 넣습니다.
+    var PATTERNS = {
+      short: { trips: 40, amount: 60000, high: 0, name: '단거리 통학' },
+      long: { trips: 40, amount: 100000, high: 10000, name: '경기→서울 장거리' },
+      weekend: { trips: 20, amount: 40000, high: 0, name: '주말 알바 + 모임' }
+    };
+    function markPattern(key) {
+      var btns = document.querySelectorAll('[data-pattern]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-pattern') === key ? 'true' : 'false');
+      }
+    }
+    function applyPattern(key) {
+      var p = PATTERNS[key];
+      if (!p) return;
+      tripsEl.value = String(p.trips);
+      amountEl.value = p.amount.toLocaleString('ko-KR');
+      highEl.value = p.high ? p.high.toLocaleString('ko-KR') : '';
+      state.type = 'youth'; state.region = 'metro';
+      setPressed('type', state.type); setPressed('region', state.region);
+      if (p.high) { var det = document.querySelector('.opt-details'); if (det) det.open = true; }
+      fillHint();
+      markPattern(key);
+      compute();
+      if (window.hhTrack) window.hhTrack('preset-kpass-' + key, 'K-패스 패턴 예시 · ' + p.name);
+      var form = document.getElementById('kpassForm');
+      if (form && form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
     var shareCopy = $('shareCopy'), shareToast = $('shareToast');
     var shareLine = '';
@@ -726,12 +841,14 @@
         var d = digits(this.value);
         if (d.length > (maxLen || 7)) d = d.slice(0, maxLen || 7);
         this.value = d ? parseInt(d, 10).toLocaleString('ko-KR') : '';
+        markPattern('');
         compute();
       });
     }
     tripsEl.addEventListener('input', function () {
       var d = digits(this.value).slice(0, 3);
       this.value = d ? String(parseInt(d, 10)) : '';
+      markPattern('');
       compute();
     });
     bindFormat(amountEl, 8);
@@ -740,20 +857,23 @@
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.getAttribute) return;
+      var patternBtn = t.closest ? t.closest('[data-pattern]') : null;
+      if (patternBtn) { applyPattern(patternBtn.getAttribute('data-pattern')); return; }
       var c = t.getAttribute('data-trips');
       var a = t.getAttribute('data-amount');
       var ty = t.getAttribute('data-type');
       var rg = t.getAttribute('data-region');
-      if (c) { tripsEl.value = c; compute(); }
-      if (a) { amountEl.value = parseInt(a, 10).toLocaleString('ko-KR'); compute(); }
-      if (ty) { state.type = ty; setPressed('type', ty); fillHint(); compute(); }
-      if (rg) { state.region = rg; setPressed('region', rg); fillHint(); compute(); }
+      if (c) { tripsEl.value = c; markPattern(''); compute(); }
+      if (a) { amountEl.value = parseInt(a, 10).toLocaleString('ko-KR'); markPattern(''); compute(); }
+      if (ty) { state.type = ty; setPressed('type', ty); markPattern(''); fillHint(); compute(); }
+      if (rg) { state.region = rg; setPressed('region', rg); markPattern(''); fillHint(); compute(); }
     });
 
     $('reset').addEventListener('click', function () {
       tripsEl.value = DEFAULTS.trips; amountEl.value = DEFAULTS.amount; highEl.value = DEFAULTS.high;
       state.type = DEFAULTS.type; state.region = DEFAULTS.region;
       setPressed('type', state.type); setPressed('region', state.region);
+      markPattern('');
       fillHint();
       compute();
     });
