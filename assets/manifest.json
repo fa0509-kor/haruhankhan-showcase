@@ -29,8 +29,8 @@
     "free_checklist": {
       "title": "자취 고정비 3분 점검표 (무료 PDF)",
       "files": [
-        {"file": "free-checklist-cover.png", "w": 1489, "h": 2105, "alt": "무료 점검표 PDF A4 전체 페이지"},
-        {"file": "free-checklist-web.png", "w": 1280, "h": 1410, "alt": "무료 점검표 웹 버전 (체크박스 12항목)"}
+        {"file": "free-checklist-cover.png", "w": 1489, "h": 2106, "alt": "무료 점검표 v2.0 PDF 2쪽 — 2027년 1월에 챙길 돈 3가지 요약"},
+        {"file": "free-checklist-web.png", "w": 1280, "h": 1811, "alt": "무료 점검표 v2.0 PDF 1쪽 — 12칸 고정비 점검표와 무료 계산기 8종 링크"}
       ]
     },
     "season_pack": {
