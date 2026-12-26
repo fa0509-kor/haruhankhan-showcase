@@ -376,8 +376,9 @@ table.data tr:last-child td { border-bottom: 0; }
   .seg.cols-3 { grid-template-columns: minmax(0, 1fr); }
   .compare { grid-template-columns: minmax(0, 1fr); }
 }
-/* 헤더 내비 8개 항목(알바 2.2% 추가, v1.9.8) — 721~960px에서 브랜드 부제·간격을 줄여 한 줄에 맞춰요 */
-@media (min-width: 721px) and (max-width: 960px) {
+/* 헤더 내비 8개 항목(알바 2.2% 추가, v1.9.8) — 721~960px에서 브랜드 부제·간격을 줄여 한 줄에 맞춰요
+   v1.9.21: K-패스 항목 추가로 9개가 되어 1120px까지 범위를 넓혀요 */
+@media (min-width: 721px) and (max-width: 1120px) {
   .brand small { display: none; }
   .tool-nav { gap: 11px; font-size: 12px; }
 }

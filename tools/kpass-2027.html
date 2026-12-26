@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 K-패스(모두의카드) 환급 계산기 — 월·연 환급액·정액형 비교 | 하루한칸랩</title>
+  <meta name="description" content="2027 K-패스(모두의카드) 환급 계산기. 월 대중교통 횟수·금액과 유형(일반·청년·2자녀·3자녀+·저소득), 지역만 넣으면 2026년 12월 기준 예상 월·연 환급액과 기본형·정액형 중 유리한 쪽을 보여 드려요. 2027년 기준은 공고 전이에요.">
+  <meta name="theme-color" content="#f7f4ed">
+  <link rel="canonical" href="https://fa0509-kor.github.io/haruhankhan-showcase/tools/kpass-2027.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="하루한칸랩">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2027 K-패스(모두의카드) 환급 계산기 | 하루한칸랩">
+  <meta property="og:description" content="월 대중교통 횟수·금액과 유형·지역만 넣으면 예상 월·연 환급액과 기본형·정액형 중 유리한 쪽을 계산해요. 2026년 12월 기준 · 2027년 기준은 공고 전.">
+  <meta property="og:url" content="https://fa0509-kor.github.io/haruhankhan-showcase/tools/kpass-2027.html">
+  <meta property="og:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-cost.png">
+  <meta property="og:image:alt" content="하루한칸랩 자취 고정비 구성 화면">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="1396">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 K-패스(모두의카드) 환급 계산기 | 하루한칸랩">
+  <meta name="twitter:description" content="월 대중교통 횟수·금액으로 예상 환급액과 유리한 방식을 계산해요. 2026년 12월 기준, 2027년 기준은 공고 전.">
+  <meta name="twitter:image" content="https://fa0509-kor.github.io/haruhankhan-showcase/assets/fixedcost-calc-cost.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312503a'/%3E%3Cpath d='M17 34l10 10 20-24' fill='none' stroke='%23fffdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="tools.css?v=20261226b">
+  <style>
+    /* v1.9.11 (2026-12-25): 내 결과 한 줄 복사 */
+    .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255, 255, 255, 0.2); }
+    .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 10px 18px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: var(--gold); color: #20180c; font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; transition: transform .15s ease, background .15s ease, opacity .15s ease; }
+    .share-btn:hover { transform: translateY(-1px); background: #edb36f; }
+    .share-btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+    .share-btn svg { width: 15px; height: 15px; flex: none; }
+    .share-hint { font-size: 11.5px; line-height: 1.5; color: rgba(241, 234, 223, 0.68); }
+    .share-toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 90; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 999px; background: #173f31; color: #fff; border: 1px solid rgba(226, 163, 90, 0.7); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.5); font-size: 13.5px; font-weight: 800; text-align: center; }
+    .share-toast[hidden] { display: none; }
+    /* v1.9.12 (2026-12-25): 결과 카드 안 1:1 맞춤 리틀리 전환 박스 (v1.9.14 CTA 3→1: 주 버튼 1개만) */
+    .pick-box { margin-top: 14px; padding: 14px 16px 15px; border-radius: 16px; background: rgba(226, 163, 90, 0.14); border: 1px solid rgba(226, 163, 90, 0.46); }
+    .pick-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold); }
+    .pick-lead { margin-top: 5px; font-size: 14px; font-weight: 700; line-height: 1.6; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
+    .pick-link { display: flex; width: 100%; box-sizing: border-box; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; margin-top: 10px; max-width: 100%; min-height: 56px; padding: 16px 20px; border-radius: 16px; background: var(--gold); color: #20180c; font-size: 16px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; text-align: center; text-decoration: none; box-shadow: 0 14px 28px -16px rgba(226, 163, 90, 0.8); transition: transform .15s ease, background .15s ease; }
+    .pick-link:hover { transform: translateY(-1px); background: #edb36f; }
+    .pick-link b { font-weight: 800; }
+    /* v1.9.21 (2026-12-26): 2027 공고 전 안내 배너 — 계산 결과 위에 분명하게 */
+    .notice-box { margin-top: 14px; padding: 11px 13px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); font-size: 12px; line-height: 1.6; color: rgba(241, 234, 223, 0.86); word-break: keep-all; }
+    .notice-box b { color: var(--gold); font-weight: 800; }
+    @media (prefers-reduced-motion: reduce) {
+      .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
+    }
+  </style>
+  <!-- v1.9.13 (2026-12-25): ?src= 출처 추적 — canonical이 지우는 쿼리 대신 GoatCounter path에 src만 남깁니다 -->
+  <script>
+    window.goatcounter = window.goatcounter || {};
+    window.goatcounter.path = function () {
+      var src = new URLSearchParams(location.search).get('src');
+      return location.pathname + (src ? '?src=' + encodeURIComponent(src.slice(0, 24)) : '');
+    };
+  </script>
+  <!-- 방문 계측: GoatCounter (무료·쿠키 없음) — 대시보드 https://haruhankhan.goatcounter.com/ -->
+  <script data-goatcounter="https://haruhankhan.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script type="application/ld+json" id="kpass-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/kpass-2027.html#app",
+      "name": "2027 K-패스(모두의카드) 환급 계산기",
+      "url": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/kpass-2027.html",
+      "description": "월 대중교통 이용 횟수·금액과 유형(일반·청년·2자녀·3자녀 이상·저소득), 거주지역을 입력해 K-패스(모두의카드) 예상 월·연 환급액과 기본형·정액형 일반형·정액형 플러스형 중 유리한 방식을 계산하는 무료 도구. 2026년 12월 기준 공식 수치이며 2027년 기준은 공고 전.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "dateModified": "2026-12-26",
+      "publisher": {
+        "@type": "Organization",
+        "name": "하루한칸랩"
+      },
+      "isPartOf": {
+        "@id": "https://fa0509-kor.github.io/haruhankhan-showcase/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "하루한칸랩 쇼케이스",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "무료 계산기 8종",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2027 K-패스(모두의카드) 환급 계산기",
+          "item": "https://fa0509-kor.github.io/haruhankhan-showcase/tools/kpass-2027.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 K-패스는 지금 계산한 금액 그대로 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 2027년 예산 8,720억 원은 확정됐지만 환급률·정액형 기준금액·시차시간 조건은 아직 공고 전이에요. 이 계산기는 가장 최근에 공표된 2026년 12월 기준 공식 수치로 계산해요. 2027년 1월 공고가 나오면 내 주소지 권역의 기준금액과 환급률을 모두의카드 누리집(korea-pass.kr)에서 다시 확인해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기본형과 정액형 중 뭘 골라야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고르지 않아도 돼요. 모두의카드(옛 K-패스)는 기본형(정률형), 정액형 일반형, 정액형 플러스형을 매달 각각 계산해서 가장 큰 금액 하나를 시스템이 자동으로 적용해요. 이 계산기도 세 가지를 모두 계산해 가장 큰 쪽을 보여 드려요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월 15회를 못 채우면 환급을 못 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 월 1일~말일 기준으로 대중교통을 15회 이상 이용해야 그 달 환급이 지급돼요. 15회에 못 미치면 그달 환급액은 0원이에요. 단, 가입한 첫 달만 15회 미만이어도 지급돼요. 환승은 한 번으로 세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "KTX·SRT·고속버스도 K-패스 적립에 들어가나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. KTX·새마을·무궁화·SRT와 시외·고속버스, 공항버스는 K-패스(모두의카드) 적립과 이용 횟수에서 빠져요. 마을버스·시내버스·광역버스·지하철·GTX·공항철도 같은 대중교통만 적립돼요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "출퇴근 시차시간 추가 환급은 2027년에도 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 31일 이용분까지는 기본형 환급률에 30%포인트를 더해 주는 시차시간 인센티브가 확정돼 있어요. 시간대는 05:30~06:30, 09:00~10:00, 16:00~17:00, 19:00~20:00이고 처음 탄 시각이 기준이에요. 2027년 기간·시간대·가산율은 예산에는 반영됐지만 아직 공고 전이라, 이 계산기는 시차시간 가산을 빼고 기본 환급률로만 계산해요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "정액형 기준금액은 왜 지역마다 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정액형은 월 이용금액이 기준금액을 넘는 부분을 전액 돌려주는 방식이라, 대중교통이 적은 지역일수록 기준금액을 낮게 잡아요. 수도권, 일반 지방권, 우대지원 지역, 특별지원 지역 4개로 나뉘고 주민등록 주소지 기준이에요. 내 시·군·구가 어느 권역인지는 모두의카드 누리집에서 시·도를 골라 확인할 수 있어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="tool-header" id="toolHeader">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="하루한칸랩 쇼케이스로 이동">하루한칸랩<small>HARUHANKHAN LAB</small></a>
+      <nav class="tool-nav" aria-label="무료 계산기">
+        <a href="./" data-track="toolnav-hub">계산기</a>
+        <a href="rent-tax-credit.html" data-track="toolnav-rent">월세 세액공제</a>
+        <a href="year-end-tax-check.html" data-track="toolnav-tax">연말정산 진단</a>
+        <a href="part-time-tax-2027.html" data-track="toolnav-tax22">알바 2.2%</a>
+        <a href="living-cost-check.html" data-track="toolnav-fixed">고정비·난방비</a>
+        <a href="mvno-savings.html" data-track="toolnav-mvno">알뜰폰</a>
+        <a href="kpass-2027.html" class="active" aria-current="page">K-패스</a>
+        <a href="min-wage-2027.html" data-track="toolnav-minwage">최저임금</a>
+        <a href="four-insurance-2027.html" data-track="toolnav-ins">4대보험</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== 히어로 ========== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="현재 위치">
+          <a href="../index.html">하루한칸랩</a><span aria-hidden="true">›</span><a href="./">무료 계산기 8종</a><span aria-hidden="true">›</span><span>K-패스 환급</span>
+        </nav>
+        <p class="kicker">2027 K-패스(모두의카드) · 대중교통 환급</p>
+        <h1 id="heroTitle">K-패스 환급<br><em>계산기</em></h1>
+        <p class="lede">한 달에 대중교통을 몇 번, 얼마나 탔는지만 넣어 보세요. 유형과 거주지역을 고르면 <strong>예상 월·연 환급액</strong>과 기본형·정액형 중 유리한 쪽을 계산해 드려요. 2027년 예산 8,720억 원은 확정됐지만 세부 기준은 아직 공고 전이라, <strong>2026년 12월 기준</strong> 수치로 보여 드려요.</p>
+        <ul class="trust">
+          <li>가입 없이 바로 계산</li>
+          <li>입력한 숫자는 브라우저 밖으로 나가지 않아요</li>
+          <li>2026년 12월 기준 · 2027년 세부 기준 공고 전</li>
+          <li>모두의카드 안내·국토교통부 공표 수치 기준</li>
+          <li class="warn">제휴 링크가 없어요 (생기면 먼저 밝혀요)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 계산기 ========== -->
+    <section class="sec calc-sec" aria-label="2027 K-패스(모두의카드) 환급 계산기">
+      <div class="wrap">
+        <div class="calc-grid">
+          <form class="calc-card" id="kpassForm" novalidate>
+            <div class="calc-head">
+              <h2>이번 달 대중교통 기록 넣기</h2>
+              <button type="button" class="calc-reset" id="reset">예시 값으로 되돌리기</button>
+            </div>
+            <p class="calc-hint">예시 값이 채워져 있어요. 내 기록으로 바꾸면 바로 다시 계산돼요.</p>
+
+            <div class="field">
+              <label for="trips">한 달 대중교통 이용 횟수 <small>환승은 한 번으로 세요</small></label>
+              <div class="unit-input">
+                <input type="text" id="trips" name="trips" inputmode="numeric" autocomplete="off" value="40">
+                <span class="unit">회</span>
+              </div>
+              <div class="chips" role="group" aria-label="이용 횟수 예시">
+                <button type="button" class="chip-btn" data-trips="10">10회</button>
+                <button type="button" class="chip-btn" data-trips="20">20회</button>
+                <button type="button" class="chip-btn" data-trips="40">40회</button>
+                <button type="button" class="chip-btn" data-trips="60">60회</button>
+              </div>
+              <p class="hint">월 1일~말일 기준 <strong>15회 이상</strong> 타야 환급 대상이에요(가입 첫 달은 예외). 마을버스·시내버스·광역버스·지하철·GTX가 모두 들어가요.</p>
+            </div>
+
+            <div class="field">
+              <label for="amount">한 달 대중교통 이용 금액 <small>KTX·고속·시외버스는 빼고 적어 주세요</small></label>
+              <div class="unit-input">
+                <input type="text" id="amount" name="amount" inputmode="numeric" autocomplete="off" value="60,000">
+                <span class="unit">원</span>
+              </div>
+              <div class="chips" role="group" aria-label="월 이용 금액 예시">
+                <button type="button" class="chip-btn" data-amount="40000">4만</button>
+                <button type="button" class="chip-btn" data-amount="60000">6만</button>
+                <button type="button" class="chip-btn" data-amount="80000">8만</button>
+                <button type="button" class="chip-btn" data-amount="100000">10만</button>
+              </div>
+              <p class="hint">교통카드 앱의 이번 달 이용 내역에서 확인할 수 있어요. 1회 3,000원 이상인 통행(광역버스·GTX 등)이 섞여 있으면 아래 선택 입력도 함께 넣어 보세요.</p>
+            </div>
+
+            <div class="field">
+              <label id="typeLabel">내 유형 <small>기본형(정률형) 환급률이 달라져요</small></label>
+              <div class="chips" role="group" aria-labelledby="typeLabel" id="typeChips">
+                <button type="button" class="chip-btn" data-type="general" aria-pressed="true">일반 20%</button>
+                <button type="button" class="chip-btn" data-type="youth" aria-pressed="false">청년 30%</button>
+                <button type="button" class="chip-btn" data-type="kids2" aria-pressed="false">2자녀 30%</button>
+                <button type="button" class="chip-btn" data-type="kids3" aria-pressed="false">3자녀+ 50%</button>
+                <button type="button" class="chip-btn" data-type="low" aria-pressed="false">저소득 53.3%</button>
+              </div>
+              <p class="hint" id="typeHint">일반 · 만 35~64세 · 기본형 20% · 정액형 기준금액(수도권) 일반형 62,000원 / 플러스형 100,000원</p>
+            </div>
+
+            <div class="field">
+              <label id="regionLabel">거주지역 <small>주민등록 주소지 기준</small></label>
+              <div class="chips" role="group" aria-labelledby="regionLabel" id="regionChips">
+                <button type="button" class="chip-btn" data-region="metro" aria-pressed="true">수도권</button>
+                <button type="button" class="chip-btn" data-region="local" aria-pressed="false">비수도권</button>
+                <button type="button" class="chip-btn" data-region="pref" aria-pressed="false">우대지원 지역</button>
+                <button type="button" class="chip-btn" data-region="special" aria-pressed="false">특별지원 지역</button>
+              </div>
+              <p class="hint">서울·경기·인천은 수도권, 그 밖은 비수도권(일반 지방권)이에요. 우대지원·특별지원 지역(인구감소 지역 등)은 기준금액이 더 낮아요. 내 시·군·구가 어느 권역인지 헷갈리면 비수도권으로 두고 보거나 모두의카드 누리집에서 확인하세요.</p>
+            </div>
+
+            <details class="opt-details">
+              <summary>선택 입력 · 1회 3,000원 이상(광역버스·GTX 등) 이용금액</summary>
+              <div class="field">
+                <label for="high">그중 1회 3,000원 이상인 통행의 월 이용금액 <small>모르면 비워 두세요</small></label>
+                <div class="unit-input">
+                  <input type="text" id="high" name="high" inputmode="numeric" autocomplete="off" value="" placeholder="예: 25,000">
+                  <span class="unit">원</span>
+                </div>
+                <p class="hint">정액형 일반형은 1회 3,000원 미만 통행만 계산해요. 이 금액을 넣으면 일반형에서는 빼고, 플러스형은 전체 금액으로 계산해서 가장 큰 쪽을 보여 드려요.</p>
+              </div>
+            </details>
+
+            <div class="disclosure">
+              <b>안내</b> · 2027년 K-패스(모두의카드)의 환급률·정액형 기준금액·시차시간 조건은 아직 공고 전이에요. 이 계산기는 2026년 12월 기준 공식 공표 수치(모두의카드 안내문·국토교통부)로 계산하고, 결과에도 '2026년 12월 기준'이라고 밝혀요. 이 페이지에는 제휴(수수료) 링크가 없어요.
+            </div>
+          </form>
+
+          <div class="result-col">
+            <div class="result-card" id="resultCard" aria-live="polite">
+              <div class="result-top">
+                <span class="result-kicker">2027 K-패스 예상 환급</span>
+                <span class="verdict" id="verdict">계산 대기</span>
+              </div>
+              <p class="result-label">예상 연 환급액 (월 환급액 × 12)</p>
+              <p class="result-num"><span id="mainNum">—</span><small>원</small></p>
+              <p class="result-sub" id="mainSub">이용 횟수와 금액을 입력하면 바로 계산돼요.</p>
+              <div class="result-alt" id="altBox" hidden></div>
+              <ul class="breakdown" aria-label="계산 내역">
+                <li><span>월 대중교통 이용 금액</span><b id="bAmount">—</b></li>
+                <li><span>이용 횟수 (15회 기준)</span><b id="bTrips">—</b></li>
+                <li><span>기본형 (정률형 <span id="bRate">20%</span>)</span><b id="bBasic">—</b></li>
+                <li><span>정액형 일반형 (기준 <span id="bGenBase">62,000원</span>)</span><b id="bGen">—</b></li>
+                <li><span>정액형 플러스형 (기준 <span id="bPlusBase">100,000원</span>)</span><b id="bPlus">—</b></li>
+                <li class="total"><span>총 예상 월 환급액 (<span id="bBestLabel">기본형</span>)</span><b id="bBest">—</b></li>
+                <li><span>연 환급액 (12개월)</span><b id="bYear">—</b></li>
+                <li><span>환급 후 월 내 부담</span><b id="bPay">—</b></li>
+              </ul>
+              <div class="notice-box"><b>2027년 기준 공고 전</b> · 2027년 예산 8,720억 원은 확정됐지만 환급률·기준금액·시차시간 조건은 아직 공고 전이에요. 이 결과는 <b>2026년 12월 기준</b> 공식 수치로 계산한 예상 금액이에요.</div>
+              <p class="result-note" id="resultNote">2026년 12월 기준 공식 수치(모두의카드 안내문·국토교통부)로 계산한 예상 금액이에요. 2027년 1월 이용분부터는 기본 환급률(일반 20%, 청년 30%) 기준으로 계획하고 모두의카드 누리집(korea-pass.kr) 1월 공지를 확인해 주세요. 출퇴근 시차시간 +30%p는 2026년 12월 31일 이용분까지라 이 계산기에는 넣지 않았어요.</p>
+              <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
+                <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
+                <p class="pick-lead">매달 돌려받는 교통비까지, 자취 고정비 전체를 노션 한곳에서 매달 자동으로 관리하세요.</p>
+                <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener noreferrer" data-track="cta-littly-from-kpass" data-track-title="K-패스 계산기 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가 <span aria-hidden="true">→</span></b></a>
+              </div>
+              <div class="share-row">
+                <button type="button" class="share-btn" id="shareCopy" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+                  내 결과 한 줄 복사
+                </button>
+                <span class="share-hint">결과 요약과 이 계산기 주소를 함께 복사해요</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 해설 ========== -->
+    <section class="sec sec-tint" aria-labelledby="guideTitle">
+      <div class="wrap prose">
+        <p class="kicker">계산 방법</p>
+        <h2 id="guideTitle" style="margin-top:10px">K-패스 환급액, 이렇게 계산해요</h2>
+        <ol class="steps">
+          <li>한 달 대중교통 <strong>15회 이상</strong> 탔는지 먼저 봐요. 15회 미만이면 그달 환급은 0원이에요(가입 첫 달만 예외).</li>
+          <li><strong>기본형(정률형)</strong> = 월 이용금액 × 유형별 환급률</li>
+          <li><strong>정액형 일반형</strong> = (월 이용금액 − 1회 3,000원 이상 이용금액) − 일반형 기준금액</li>
+          <li><strong>정액형 플러스형</strong> = 월 이용금액 − 플러스형 기준금액</li>
+          <li>세 가지 중 <strong>가장 큰 금액 하나</strong>가 그달 환급액이에요. 직접 고르지 않아도 시스템이 자동으로 적용해요.</li>
+        </ol>
+        <p>예를 들어 수도권 일반(20%)이 시내버스·지하철로 월 100,000원(30회)을 썼다면, 기본형은 100,000 × 20% = <strong>20,000원</strong>, 정액형 일반형은 100,000 − 62,000 = <strong>38,000원</strong>, 정액형 플러스형은 100,000 − 100,000 = 0원이에요. 그래서 이 달은 정액형 일반형 38,000원이 적용돼요.</p>
+        <p>같은 100,000원이라도 청년(30%)이라면 기본형이 30,000원이라 일반형 38,000원이 아직 크고, 월 60,000원(40회)이면 기본형 18,000원이 일반형 5,000원(60,000 − 55,000)보다 커요.</p>
+
+        <h3>유형별 기본형(정률형) 환급률</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>유형</th><th>대상</th><th class="num">기본형 환급률</th></tr></thead>
+            <tbody>
+              <tr><td>일반</td><td>만 35~64세 (청소년 포함)</td><td class="num">20%</td></tr>
+              <tr><td>청년</td><td>만 19~34세</td><td class="num">30%</td></tr>
+              <tr><td>2자녀 부모</td><td>미성년 자녀 2명 이상</td><td class="num">30%</td></tr>
+              <tr><td>3자녀 이상 부모</td><td>미성년 자녀 3명 이상</td><td class="num">50%</td></tr>
+              <tr><td>저소득</td><td>기초생활수급자·차상위계층</td><td class="num">53.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-cap">출처: 대도시권광역교통위원회 모두의카드 안내문(2026-12-26 확인), 국토교통부 유형별 환급률 자료. 어르신(만 65세 이상)은 청년과 같은 30%에 정액형 기준금액도 같아서 이 계산기에서는 '청년'을 고르면 같은 결과가 나와요. 청소년(만 13~18세, 2026-12-01 신설)은 일반과 같은 20%에 기준금액도 같아서 '일반'을 고르면 돼요.</p>
+
+        <h3>정액형 기준금액 (2026년 10월 이용분부터 적용 · 12월 기준)</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>유형 구분</th><th>거주지역</th><th class="num">일반형 기준</th><th class="num">플러스형 기준</th></tr></thead>
+            <tbody>
+              <tr><td>일반·청소년</td><td>수도권</td><td class="num">62,000원</td><td class="num">100,000원</td></tr>
+              <tr><td>일반·청소년</td><td>일반 지방권(비수도권)</td><td class="num">55,000원</td><td class="num">95,000원</td></tr>
+              <tr><td>일반·청소년</td><td>우대지원 지역</td><td class="num">50,000원</td><td class="num">90,000원</td></tr>
+              <tr><td>일반·청소년</td><td>특별지원 지역</td><td class="num">45,000원</td><td class="num">85,000원</td></tr>
+              <tr><td>청년·2자녀·어르신</td><td>수도권</td><td class="num">55,000원</td><td class="num">90,000원</td></tr>
+              <tr><td>청년·2자녀·어르신</td><td>일반 지방권(비수도권)</td><td class="num">50,000원</td><td class="num">85,000원</td></tr>
+              <tr><td>청년·2자녀·어르신</td><td>우대지원 지역</td><td class="num">45,000원</td><td class="num">80,000원</td></tr>
+              <tr><td>청년·2자녀·어르신</td><td>특별지원 지역</td><td class="num">40,000원</td><td class="num">75,000원</td></tr>
+              <tr><td>3자녀 이상·저소득</td><td>수도권</td><td class="num">45,000원</td><td class="num">80,000원</td></tr>
+              <tr><td>3자녀 이상·저소득</td><td>일반 지방권(비수도권)</td><td class="num">40,000원</td><td class="num">75,000원</td></tr>
+              <tr><td>3자녀 이상·저소득</td><td>우대지원 지역</td><td class="num">35,000원</td><td class="num">70,000원</td></tr>
+              <tr><td>3자녀 이상·저소득</td><td>특별지원 지역</td><td class="num">30,000원</td><td class="num">65,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-cap">출처: 모두의카드 안내문(대도시권광역교통위원회, 2026-12-26 확인). 2026년 4~9월 이용분에 한시 적용된 기준금액 50% 인하(반값)는 9월 이용분으로 끝났고, 10월 이용분부터 위 금액이 적용돼요. 1회 총 이용금액(환승 포함) 3,000원 미만 통행은 일반형, 3,000원 이상 통행까지 넣으면 플러스형이에요.</p>
+
+        <h3>기본형과 정액형, 어디서 갈릴까요</h3>
+        <p>기본형과 정액형 일반형이 같아지는 월 이용금액은 <strong>(기준금액 + 3,000원 이상 이용금액) ÷ (1 − 환급률)</strong>이에요. 이 금액을 넘으면 정액형 일반형이 더 커져요. 3,000원 이상 통행이 없다고 할 때 수도권 기준으로는 일반 77,501원, 청년·2자녀 78,572원, 3자녀 이상 90,001원, 저소득 96,360원이에요.</p>
+
+        <h3>적립 대상이 아닌 교통수단</h3>
+        <ul class="bullets">
+          <li><strong>빠지는 것</strong> — KTX·새마을·무궁화·SRT, 시외·고속버스, 공항버스. 적립 금액과 이용 횟수(15회) 양쪽에서 모두 빠져요.</li>
+          <li><strong>들어가는 것</strong> — 마을버스·시내버스·광역버스, 지하철·전철(도시철도·신분당선·GTX·공항철도 등).</li>
+          <li><strong>횟수 세는 법</strong> — 환승은 한 번으로 세요. 월 1일~말일 기준이에요.</li>
+        </ul>
+
+        <h3>2026년 12월에 확정된 것과 2027년 공고 전인 것</h3>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th>항목</th><th>상태 (2026-12-26 기준)</th></tr></thead>
+            <tbody>
+              <tr><td>2027년 사업 예산</td><td>8,720억 원 확정 (2026-12-02 국회 본회의 의결, 국토교통부 12-03 발표 · 2026년 본예산 5,580억 원 대비 +3,140억 원)</td></tr>
+              <tr><td>청소년 유형(만 13~18세)</td><td>2026-12-01 시행 · 기본형 20% · 정액형 기준금액은 일반과 같아요</td></tr>
+              <tr><td>2027년 기본형 환급률</td><td>공고 전 (2026년 수치: 일반 20% · 청년 30% · 3자녀 이상 50% · 저소득 53.3%)</td></tr>
+              <tr><td>2027년 정액형 기준금액</td><td>공고 전 (지방권 혜택 강화 방향만 발표)</td></tr>
+              <tr><td>출퇴근 시차시간 +30%p</td><td>2026-12-31 이용분까지 확정 · 2027년 기간·시간대·가산율은 공고 전</td></tr>
+              <tr><td>기준금액 50% 인하(반값)</td><td>2026년 4~9월 이용분까지 종료 · 2027년 시행 발표 없음</td></tr>
+              <tr><td>특화 카드 3종</td><td>카카오뱅크(청소년)·KB국민카드(청년)·한패스(국내 거주 외국인) 2027년 2월 발급 예정</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-cap">출처: 국토교통부 「2027년 예산 확정」 보도참고자료(2026-12-03), 대도시권광역교통위원회 보도자료(2026-09-28·2026-11-25), 모두의카드 누리집(korea-pass.kr) 안내(2026-12-26 확인). 2027년 1월 이용분부터는 기본 환급률(일반 20%, 청년 30%)을 기준으로 계획하고, 1월 공고에서 기준금액·시차시간을 다시 확인해 주세요.</p>
+
+        <h3>가입 전에 확인할 것</h3>
+        <ul class="bullets">
+          <li><strong>카드 발급 + 회원가입 + 카드 등록</strong> — 모두의카드 전용 카드를 발급받아 누리집(korea-pass.kr)이나 앱에서 회원가입하고 카드를 등록해야 환급돼요.</li>
+          <li><strong>주소지 권역</strong> — 정액형 기준금액은 주민등록 주소지 기준으로 정해져요. 이사하면 권역이 바뀔 수 있어요.</li>
+          <li><strong>다자녀·저소득 인증</strong> — 해당되면 회원가입 때 자녀 수(다자녀)·저소득(수급·차상위) 인증을 해야 높은 환급률과 낮은 기준금액이 적용돼요.</li>
+          <li><strong>첫 달 예외</strong> — 가입한 첫 달은 15회 미만이어도 환급돼요. 이후에는 매달 15회 이상이어야 해요.</li>
+          <li><strong>최대한도 없음</strong> — 정액형은 기준금액을 넘는 금액을 한도 없이 전액 돌려줘요. 월 교통비가 아주 많으면 플러스형이 가장 오를 수 있어요.</li>
+        </ul>
+
+        <div class="source-box">
+          <b>기준일·출처</b> (확인일 2026-12-26) · 대도시권광역교통위원회 <a href="https://www.molit.go.kr/mtc/USR/WPGE0201/m_37187/DTL.jsp" target="_blank" rel="noopener noreferrer">모두의카드 안내문</a> · 모두의카드 누리집 <a href="https://korea-pass.kr/" target="_blank" rel="noopener noreferrer">korea-pass.kr</a> · 국토교통부 2027년 예산 확정 보도참고자료(2026-12-03) · 대도시권광역교통위원회 보도자료(2026-09-28·2026-11-25). 이 계산기는 신청·안내를 대신하지 않는 참고용 도구예요. 실제 환급액은 카드사 처리 결과와 공고에 따라 달라질 수 있어요.
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="sec" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap prose">
+        <p class="kicker">FAQ</p>
+        <h2 id="faqTitle" style="margin-top:10px">자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>2027년 K-패스는 지금 계산한 금액 그대로 받나요?</summary>
+            <div class="a">아니요. 2027년 예산 <strong>8,720억 원</strong>은 확정됐지만 환급률·정액형 기준금액·시차시간 조건은 아직 공고 전이에요. 이 계산기는 가장 최근에 공표된 <strong>2026년 12월 기준</strong> 공식 수치로 계산해요. 2027년 1월 공고가 나오면 내 주소지 권역의 기준금액과 환급률을 모두의카드 누리집(korea-pass.kr)에서 다시 확인해 주세요.</div>
+          </details>
+          <details>
+            <summary>기본형과 정액형 중 뭘 골라야 하나요?</summary>
+            <div class="a">고르지 않아도 돼요. 모두의카드(옛 K-패스)는 기본형(정률형), 정액형 일반형, 정액형 플러스형을 매달 각각 계산해서 <strong>가장 큰 금액 하나를 시스템이 자동으로 적용</strong>해요. 이 계산기도 세 가지를 모두 계산해 가장 큰 쪽을 보여 드려요.</div>
+          </details>
+          <details>
+            <summary>월 15회를 못 채우면 환급을 못 받나요?</summary>
+            <div class="a">네. 월 1일~말일 기준으로 대중교통을 <strong>15회 이상</strong> 이용해야 그 달 환급이 지급돼요. 15회에 못 미치면 그달 환급액은 0원이에요. 단, 가입한 첫 달만 15회 미만이어도 지급돼요. 환승은 한 번으로 세요.</div>
+          </details>
+          <details>
+            <summary>KTX·SRT·고속버스도 K-패스 적립에 들어가나요?</summary>
+            <div class="a">아니요. KTX·새마을·무궁화·SRT와 시외·고속버스, 공항버스는 K-패스(모두의카드) 적립과 이용 횟수에서 빠져요. 마을버스·시내버스·광역버스·지하철·GTX·공항철도 같은 대중교통만 적립돼요.</div>
+          </details>
+          <details>
+            <summary>출퇴근 시차시간 추가 환급은 2027년에도 있나요?</summary>
+            <div class="a"><strong>2026년 12월 31일 이용분까지</strong>는 기본형 환급률에 30%포인트를 더해 주는 시차시간 인센티브가 확정돼 있어요. 시간대는 05:30~06:30, 09:00~10:00, 16:00~17:00, 19:00~20:00이고 처음 탄 시각이 기준이에요. 2027년 기간·시간대·가산율은 예산에는 반영됐지만 아직 공고 전이라, 이 계산기는 시차시간 가산을 빼고 기본 환급률로만 계산해요.</div>
+          </details>
+          <details>
+            <summary>정액형 기준금액은 왜 지역마다 다른가요?</summary>
+            <div class="a">정액형은 월 이용금액이 기준금액을 넘는 부분을 전액 돌려주는 방식이라, 대중교통이 적은 지역일수록 기준금액을 낮게 잡아요. <strong>수도권, 일반 지방권, 우대지원 지역, 특별지원 지역</strong> 4개로 나뉘고 주민등록 주소지 기준이에요. 내 시·군·구가 어느 권역인지는 모두의카드 누리집에서 시·도를 골라 확인할 수 있어요.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 다른 계산기 ========== -->
+    <section class="sec sec-tint" aria-label="다른 무료 계산기">
+      <div class="wrap">
+        <p class="kicker">다른 계산기</p>
+        <h2 class="sec-title" style="margin-top:10px">다음에 계산해 볼 것</h2>
+        <div class="related-grid">
+          <a class="related-card" href="mvno-savings.html" data-track="tool-related-mvno" data-track-title="K-패스 계산기 → 알뜰폰 절감 계산기">
+            <b>알뜰폰 통신비 절감 계산기</b>
+            <span>지금 통신비와 데이터 사용량으로 알뜰폰으로 바꿨을 때의 월·연간 절약액을 계산해요.</span>
+            <span class="arrow" aria-hidden="true">절약액 계산하기 →</span>
+          </a>
+          <a class="related-card" href="living-cost-check.html" data-track="tool-related-fixed" data-track-title="K-패스 계산기 → 고정비 진단">
+            <b>서울 자취 난방비·고정비 진단 계산기</b>
+            <span>월세·관리비·전기·가스를 서울 원룸 기준과 견줘 어디가 센지 찾아요.</span>
+            <span class="arrow" aria-hidden="true">고지서 비교하기 →</span>
+          </a>
+          <a class="related-card" href="year-end-tax-check.html" data-track="tool-related-tax" data-track-title="K-패스 계산기 → 연말정산 진단">
+            <b>2027 연말정산 카드·월세 간이 진단기</b>
+            <span>총급여 25% 기준선 돌파 여부와 신용→체크 전환 팁, 월세 세액공제 간이 환급액을 한 화면에서 봐요.</span>
+            <span class="arrow" aria-hidden="true">간이 진단하기 →</span>
+          </a>
+          <a class="related-card" href="https://korea-pass.kr/" target="_blank" rel="noopener noreferrer" data-track="out-koreapass-hub" data-track-title="K-패스 계산기 · 모두의카드 누리집">
+            <b>모두의카드 누리집 — 공식 안내·환급 기준</b>
+            <span>내 주소지 권역, 2027년 1월 공고, 카드 발급·등록을 공식 사이트에서 확인하세요.</span>
+            <span class="arrow" aria-hidden="true">공식 사이트 가기 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="foot-brand">하루한칸랩 <small>HARUHANKHAN LAB</small></p>
+      <p>자취 1년차가 실제 고지서와 통장으로 검산한 생활비 도구를 만들어요. 이 계산기의 입력값은 서버로 보내지 않고 브라우저 안에서만 계산돼요.</p>
+      <p>기준 확인일 2026-12-26 · 모두의카드 안내문·국토교통부·대도시권광역교통위원회 공개 자료(2026년 12월 기준) 기준. 2027년 세부 기준은 공고 전이라 바뀔 수 있으니 모두의카드 누리집 공지를 확인해 주세요.</p>
+      <div class="foot-links">
+        <a href="../index.html">하루한칸랩 쇼케이스</a>
+        <a href="./">무료 계산기 8종</a>
+        <a href="year-end-tax-check.html">연말정산 카드·월세 진단</a>
+        <a href="rent-tax-credit.html">월세 세액공제 계산기</a>
+        <a href="living-cost-check.html">고정비·난방비 진단</a>
+        <a href="mvno-savings.html">알뜰폰 절감 계산기</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="share-toast" id="shareToast" role="status" aria-live="polite" hidden>복사됐어요</div>
+
+  <script src="tools.js?v=20261225b"></script>
+  <script>
+  // >>> CORE-START (계산 로직: 검산 테스트가 이 구간을 그대로 실행합니다)
+  // 2026년 12월 기준 공식 수치 — 모두의카드 안내문(대도시권광역교통위원회) · 국토교통부. 2027년 기준은 공고 전.
+  var KP_MIN_TRIPS = 15;
+  var KP_RATES_PM = { general: 200, youth: 300, kids2: 300, kids3: 500, low: 533 }; // 천분율(%)
+  var KP_LABEL = { general: '일반', youth: '청년', kids2: '2자녀', kids3: '3자녀 이상', low: '저소득' };
+  var KP_GROUP = { general: 'a', youth: 'b', kids2: 'b', kids3: 'c', low: 'c' };
+  var KP_REGION_NAME = { metro: '수도권', local: '비수도권(일반 지방권)', pref: '우대지원 지역', special: '특별지원 지역' };
+  // [일반형 기준금액, 플러스형 기준금액] — 2026년 10월 이용분부터 적용(모두의카드 안내문)
+  var KP_BASE = {
+    metro:   { a: [62000, 100000], b: [55000, 90000], c: [45000, 80000] },
+    local:   { a: [55000, 95000],  b: [50000, 85000], c: [40000, 75000] },
+    pref:    { a: [50000, 90000],  b: [45000, 80000], c: [35000, 70000] },
+    special: { a: [45000, 85000],  b: [40000, 75000], c: [30000, 65000] }
+  };
+  function kpassBase(type, region) {
+    var g = KP_GROUP[type] || 'a';
+    var b = (KP_BASE[region] || KP_BASE.metro)[g];
+    return { gen: b[0], plus: b[1] };
+  }
+  function kpassCalc(amount, trips, type, region, high) {
+    amount = Math.max(0, Math.round(amount || 0));
+    trips = Math.max(0, Math.round(trips || 0));
+    high = Math.min(amount, Math.max(0, Math.round(high || 0)));
+    var pm = KP_RATES_PM[type] != null ? KP_RATES_PM[type] : KP_RATES_PM.general;
+    var base = kpassBase(type, region);
+    var eligible = trips >= KP_MIN_TRIPS;
+    var basic = Math.floor(amount * pm / 1000);
+    var gen = Math.max(0, (amount - high) - base.gen);
+    var plus = Math.max(0, amount - base.plus);
+    var best = basic, bestType = 'basic';
+    if (gen > best) { best = gen; bestType = 'gen'; }
+    if (plus > best) { best = plus; bestType = 'plus'; }
+    // 기본형과 정액형 일반형이 같아지는 금액: (기준금액 + 3,000원 이상 이용금액) ÷ (1 − 환급률), 그 금액 + 1원부터 정액형이 큼
+    var breakEven = Math.floor((base.gen + high) * 1000 / (1000 - pm)) + 1;
+    return {
+      amount: amount, trips: trips, high: high, pm: pm, eligible: eligible,
+      need: Math.max(0, KP_MIN_TRIPS - trips),
+      baseGen: base.gen, basePlus: base.plus,
+      basic: basic, gen: gen, plus: plus, best: best, bestType: bestType,
+      month: eligible ? best : 0, year: eligible ? best * 12 : 0, pay: amount - (eligible ? best : 0),
+      breakEven: breakEven, potential: best
+    };
+  }
+  // <<< CORE-END
+
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var tripsEl = $('trips'), amountEl = $('amount'), highEl = $('high');
+    var typeHint = $('typeHint');
+    var verdictEl = $('verdict'), mainNum = $('mainNum'), mainSub = $('mainSub'), altBox = $('altBox');
+    var bAmount = $('bAmount'), bTrips = $('bTrips'), bRate = $('bRate'), bBasic = $('bBasic');
+    var bGenBase = $('bGenBase'), bGen = $('bGen'), bPlusBase = $('bPlusBase'), bPlus = $('bPlus');
+    var bBestLabel = $('bBestLabel'), bBest = $('bBest'), bYear = $('bYear'), bPay = $('bPay');
+    var DEFAULTS = { trips: '40', amount: '60,000', high: '', type: 'general', region: 'metro' };
+    var state = { type: 'general', region: 'metro' };
+    var calcDone = false;
+
+    var shareCopy = $('shareCopy'), shareToast = $('shareToast');
+    var shareLine = '';
+    var toastTimer = null;
+    var SHARE_URL = 'https://fa0509-kor.github.io/haruhankhan-showcase/tools/kpass-2027.html';
+
+    function showShareToast(msg) {
+      if (!shareToast) return;
+      shareToast.textContent = msg;
+      shareToast.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { shareToast.hidden = true; }, 2200);
+    }
+
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    function copyLine(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function digits(v) { return String(v == null ? '' : v).replace(/[^\d]/g, ''); }
+    function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+    function won(n) { return fmt(n) + '원'; }
+    function num(v, max) { var d = digits(v); if (!d) return 0; return Math.min(parseInt(d, 10), max || 999999999); }
+    function pct(pm) { return (pm / 10) + '%'; }
+    function bestName(bt) { return bt === 'gen' ? '정액형 일반형' : (bt === 'plus' ? '정액형 플러스형' : '기본형(정률형)'); }
+
+    function setPressed(attr, val) {
+      var chips = document.querySelectorAll('[data-' + attr + ']');
+      for (var i = 0; i < chips.length; i++) {
+        chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-' + attr) === String(val) ? 'true' : 'false');
+      }
+    }
+    function trackCalc() {
+      if (calcDone) return;
+      calcDone = true;
+      if (window.hhTrack) window.hhTrack('calc-kpass-done', 'K-패스 환급 계산 완료');
+    }
+
+    function fillHint() {
+      var base = kpassBase(state.type, state.region);
+      var desc = { general: '만 35~64세(청소년 포함)', youth: '만 19~34세(어르신 포함)', kids2: '미성년 자녀 2명 이상', kids3: '미성년 자녀 3명 이상', low: '기초생활수급자·차상위' };
+      typeHint.textContent = KP_LABEL[state.type] + ' · ' + desc[state.type] + ' · 기본형 ' + pct(KP_RATES_PM[state.type]) + ' · 정액형 기준금액(' + KP_REGION_NAME[state.region] + ') 일반형 ' + won(base.gen) + ' / 플러스형 ' + won(base.plus);
+    }
+
+    function compute() {
+      var trips = num(tripsEl.value, 999);
+      var amount = num(amountEl.value, 9999999);
+      var high = num(highEl.value, 9999999);
+      setPressed('trips', trips);
+      setPressed('amount', amount);
+
+      if (!trips && !amount) {
+        verdictEl.textContent = '입력 대기'; verdictEl.className = 'verdict off';
+        mainNum.textContent = '—';
+        mainSub.textContent = '이용 횟수와 금액을 입력하면 바로 계산돼요.';
+        altBox.hidden = true;
+        bAmount.textContent = bTrips.textContent = bBasic.textContent = bGen.textContent = bPlus.textContent = bBest.textContent = bYear.textContent = bPay.textContent = '—';
+        bRate.textContent = pct(KP_RATES_PM[state.type]);
+        var base0 = kpassBase(state.type, state.region);
+        bGenBase.textContent = won(base0.gen); bPlusBase.textContent = won(base0.plus);
+        shareLine = '';
+        if (shareCopy) shareCopy.disabled = true;
+        return;
+      }
+
+      var r = kpassCalc(amount, trips, state.type, state.region, high);
+      var base = kpassBase(state.type, state.region);
+      bRate.textContent = pct(r.pm);
+      bGenBase.textContent = won(base.gen);
+      bPlusBase.textContent = won(base.plus);
+      bAmount.textContent = won(r.amount);
+      bTrips.textContent = r.trips + '회' + (r.eligible ? ' · 충족' : ' · ' + r.need + '회 부족');
+      bBasic.textContent = won(r.basic);
+      bGen.textContent = won(r.gen);
+      bPlus.textContent = won(r.plus);
+
+      var label = bestName(r.bestType);
+      if (r.eligible) {
+        if (r.best > 0) {
+          verdictEl.textContent = label + ' 유리'; verdictEl.className = 'verdict';
+          mainNum.textContent = fmt(r.year);
+          mainSub.innerHTML = '월 ' + won(r.month) + ' · <b>' + label + '</b>이 세 가지 중 가장 커요 · 1년이면 ' + won(r.year);
+          bBestLabel.textContent = label;
+          bBest.textContent = won(r.month);
+          bYear.textContent = won(r.year);
+          bPay.textContent = won(r.pay);
+          altBox.hidden = false;
+          if (r.bestType === 'basic') {
+            altBox.innerHTML = '<b>정액형이 유리해지는 월 이용금액: ' + won(r.breakEven) + '</b> — 이 금액을 넘으면 정액형 일반형이 기본형보다 커져요(지금 입력한 3,000원 이상 이용금액 기준).';
+          } else if (r.bestType === 'gen') {
+            altBox.innerHTML = '<b>정액형 일반형이 기본형보다 ' + won(r.gen - r.basic) + ' 더 많아요</b> — 월 이용금액이 ' + won(r.breakEven) + '을 넘어서 정액형이 유리해졌어요.';
+          } else {
+            altBox.innerHTML = '<b>정액형 플러스형이 가장 커요</b> — 3,000원 이상 통행(광역버스·GTX 등)까지 넣은 전체 금액으로 계산해요.';
+          }
+          shareLine = '2027 K-패스 환급 계산기 · ' + KP_REGION_NAME[state.region] + ' · ' + KP_LABEL[state.type] + '(' + pct(r.pm) + ') · 월 ' + r.trips + '회 · ' + won(r.amount) + ' → ' + label + ' 월 ' + won(r.month) + ' · 연 ' + won(r.year) + ' (2026년 12월 기준) ' + SHARE_URL;
+        } else {
+          verdictEl.textContent = '환급 대상 아님'; verdictEl.className = 'verdict off';
+          mainNum.textContent = '0';
+          mainSub.textContent = '15회는 채웠지만 월 이용금액(' + won(r.amount) + ')이 환급 기준보다 작아 환급액이 0원이에요.';
+          bBestLabel.textContent = label;
+          bBest.textContent = won(0); bYear.textContent = won(0); bPay.textContent = won(r.amount);
+          altBox.hidden = true;
+          shareLine = '2027 K-패스 환급 계산기 · 월 ' + r.trips + '회 · ' + won(r.amount) + ' → 예상 환급 0원 (2026년 12월 기준) ' + SHARE_URL;
+        }
+      } else {
+        verdictEl.textContent = '15회 미만 · 환급 없음'; verdictEl.className = 'verdict off';
+        mainNum.textContent = '0';
+        mainSub.textContent = '이번 달 ' + r.trips + '회면 기준(15회)보다 ' + r.need + '회 부족해요. 월 15회 미만이면 그달 환급은 0원이에요(가입 첫 달만 예외).';
+        bBestLabel.textContent = label;
+        bBest.textContent = won(0); bYear.textContent = won(0); bPay.textContent = won(r.amount);
+        altBox.hidden = false;
+        altBox.innerHTML = '<b>15회를 채웠다면?</b> 월 ' + won(r.potential) + ' · 연 ' + won(r.potential * 12) + ' (' + label + ' 기준, 2026년 12월 수치)';
+        shareLine = '2027 K-패스 환급 계산기 · 월 ' + r.trips + '회(15회 미만) · ' + won(r.amount) + ' → 환급 0원 · 15회 채우면 월 ' + won(r.potential) + ' (2026년 12월 기준) ' + SHARE_URL;
+      }
+      if (shareCopy) shareCopy.disabled = false;
+      trackCalc();
+    }
+
+    if (shareCopy) {
+      shareCopy.addEventListener('click', function () {
+        if (!shareLine) return;
+        copyLine(shareLine).then(function (ok) {
+          if (ok) {
+            showShareToast('복사됐어요');
+            if (window.hhTrack) window.hhTrack('calc-kpass-copy', 'K-패스 환급 계산기 · 내 결과 한 줄 복사');
+          } else {
+            showShareToast('복사가 안 됐어요. 브라우저에서 복사를 허용해 주세요.');
+          }
+        });
+      });
+    }
+
+    function bindFormat(input, maxLen) {
+      input.addEventListener('input', function () {
+        var d = digits(this.value);
+        if (d.length > (maxLen || 7)) d = d.slice(0, maxLen || 7);
+        this.value = d ? parseInt(d, 10).toLocaleString('ko-KR') : '';
+        compute();
+      });
+    }
+    tripsEl.addEventListener('input', function () {
+      var d = digits(this.value).slice(0, 3);
+      this.value = d ? String(parseInt(d, 10)) : '';
+      compute();
+    });
+    bindFormat(amountEl, 8);
+    bindFormat(highEl, 8);
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.getAttribute) return;
+      var c = t.getAttribute('data-trips');
+      var a = t.getAttribute('data-amount');
+      var ty = t.getAttribute('data-type');
+      var rg = t.getAttribute('data-region');
+      if (c) { tripsEl.value = c; compute(); }
+      if (a) { amountEl.value = parseInt(a, 10).toLocaleString('ko-KR'); compute(); }
+      if (ty) { state.type = ty; setPressed('type', ty); fillHint(); compute(); }
+      if (rg) { state.region = rg; setPressed('region', rg); fillHint(); compute(); }
+    });
+
+    $('reset').addEventListener('click', function () {
+      tripsEl.value = DEFAULTS.trips; amountEl.value = DEFAULTS.amount; highEl.value = DEFAULTS.high;
+      state.type = DEFAULTS.type; state.region = DEFAULTS.region;
+      setPressed('type', state.type); setPressed('region', state.region);
+      fillHint();
+      compute();
+    });
+
+    setPressed('type', state.type); setPressed('region', state.region);
+    fillHint();
+    compute();
+  })();
+  </script>
+</body>
+</html>
