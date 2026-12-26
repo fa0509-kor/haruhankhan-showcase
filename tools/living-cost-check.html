@@ -46,6 +46,9 @@
     /* v1.9.16 (2026-12-26, P13): pick-box 하단 보조 텍스트 링크 — 2종 세트(12,900원) 객단가 경로 */
     .pick-bundle { margin-top: 10px; font-size: 12px; line-height: 1.55; text-align: center; color: rgba(241, 234, 223, 0.78); word-break: keep-all; }
     .pick-bundle a { color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    /* v1.9.20 (2026-12-26, P22): 결과 카드 아래 무료 점검표(0원) 1줄 — 무료 체험 → 유료 5,000원 계단 */
+    .pick-free { margin-top: 8px; font-size: 12px; line-height: 1.55; text-align: center; color: rgba(241, 234, 223, 0.72); word-break: keep-all; }
+    .pick-free a { color: var(--gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {
       .share-btn, .share-btn:hover, .pick-link, .pick-link:hover { transition: none; transform: none; }
     }
@@ -318,9 +321,10 @@
               <p class="result-note" id="resultNote">전기요금은 2026년 12월 주택용(저압) 요금표로 계산하거나 거꾸로 계산한 추정이고, 가스요금은 서울도시가스 주택용 요금표(2026년 12월)로 사용량을 거꾸로 계산한 추정이에요. 실제 고지서는 계량기·검침일·계절에 따라 달라질 수 있어요. 절감 여지도 공개 기준으로 계산한 참고용 금액이에요.</p>
               <div class="pick-box" aria-label="이 결과에 맞는 추천 상품">
                 <span class="pick-kicker">이 결과에 맞는 다음 한 걸음</span>
-                <p class="pick-lead">매달 고지서 숫자를 옮겨 적기만 하면 어디가 늘었는지 보여 주는 노션 템플릿이에요.</p>
+                <p class="pick-lead">오늘 숫자를 한 번 봤으니, 다음은 매달이에요. 지난달·이번 달 고지서를 나란히 넣으면 어디가 늘었는지 보여 주는 노션 템플릿이에요.</p>
                 <a class="pick-link" href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener noreferrer" data-track="cta-littly-fixed-notion" data-track-title="고정비 진단 · 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">리틀리 직판 · 자취 관리비 노션 템플릿 <b>5,000원 오픈가 <span aria-hidden="true">→</span></b></a>
                 <p class="pick-bundle"><a href="https://litt.ly/haruhankhanlab/sale/SRYuKmF" target="_blank" rel="noopener noreferrer" data-track="cta-littly-bundle-from-fixed" data-track-title="고정비 진단 · 리틀리 자취 관리비 2종 세트 12,900원 (정가 22,000원 → 41% 할인)">노션+전자책 둘 다 필요하면 2종 세트 12,900원 (41% 할인) →</a></p>
+                <p class="pick-free">아직 결제는 이르다고 느끼면 — <a href="../index.html#free" data-track="cta-free-from-livecalc" data-track-title="고정비 진단 · 무료 12칸 점검표 0원">무료 12칸 점검표 0원</a>으로 새는 돈부터 체크해 보세요.</p>
               </div>
               <div class="share-row">
                 <button type="button" class="share-btn" id="shareCopy" disabled>

@@ -2235,8 +2235,8 @@
                 <p id="wcDesc">가장 먼저 할 세 가지부터 체크해 보세요. 체크가 안 된 칸이 이번 달에 아낄 수 있는 돈입니다.</p>
                 <ul class="wc-next" id="wcNext"></ul>
                 <div class="wc-upsell" id="wcUpsell" hidden>
-                  <a href="#notion-os">매달 반복은 노션 자취 살림 OS로 <span aria-hidden="true">→</span></a>
-                  <a href="#season-pack">1월 연말정산은 월세 점검 팩으로 <span aria-hidden="true">→</span></a>
+                  <a href="https://litt.ly/haruhankhanlab/sale/Viif46V" target="_blank" rel="noopener noreferrer" data-track="cta-littly-fixed-from-free" data-track-title="무료 점검표 12칸 → 리틀리 자취 관리비 노션 템플릿 5,000원 오픈가">12칸 다 채웠다면 — 매달 반복은 노션 자취 살림 OS로 <b>5,000원 오픈가</b> <span aria-hidden="true">→</span></a>
+                  <a href="https://litt.ly/haruhankhanlab/sale/SRYuKmF" target="_blank" rel="noopener noreferrer" data-track="cta-littly-bundle-from-free" data-track-title="무료 점검표 12칸 → 리틀리 자취 관리비 2종 세트 12,900원">어디가 늘었는지까지 보려면 — 노션+48쪽 바이블 2종 세트 <b>12,900원</b> (41% 할인) <span aria-hidden="true">→</span></a>
                 </div>
                 <p class="sr-only" role="status" id="wcStatus"></p>
               </div>
@@ -3039,12 +3039,12 @@
       var topAmount = el('diagTopAmount');
       var nextBtn = el('diagNextBtn');
       var NEXT_MAP = {
-        rent: { href: '#season-pack', label: '월세 점검 팩 9,900원 보기' },
-        manage: { href: '#bible', label: '바이블 + 자동계산기 4종 보기' },
-        phone: { href: '#notion-os', label: '매달 고정비 관리 — 노션 OS 보기' },
-        sub: { href: '#notion-os', label: '매달 고정비 관리 — 노션 OS 보기' }
+        rent: { href: 'tools/rent-tax-credit.html?src=home', label: '월세 세액공제 계산기로 이어서' },
+        manage: { href: 'tools/living-cost-check.html?src=home', label: '난방비·관리비 진단기로 이어서' },
+        phone: { href: 'tools/mvno-savings.html?src=home', label: '알뜰폰 절약 계산기로 이어서' },
+        sub: { href: '#free', label: '무료 12칸 점검표로 새는 돈 체크' }
       };
-      var NEXT_DEFAULT = { href: '#notion-os', label: '대표 상품 보기' };
+      var NEXT_DEFAULT = { href: 'tools/living-cost-check.html?src=home', label: '난방비·관리비 진단기로 이어서' };
 
       function setNext(key) {
         if (!nextBtn) return;
@@ -3364,7 +3364,7 @@
           desc = '가장 먼저 할 세 가지부터 체크해 보세요. 체크가 안 된 칸이 이번 달에 아낄 수 있는 돈입니다.';
         } else if (done === TOTAL) {
           title = '12칸 완료 — 이번 달 새는 돈은 다 확인했어요';
-          desc = '이 상태를 매달 반복하려면 기록이 자동으로 굴러가는 도구가 필요합니다. 무료 PDF로 항목을 남기고, 매달 관리가 필요하면 노션 OS로 이어가세요.';
+          desc = '이걸 매달 5분으로 줄이려면, 고지서 숫자만 옮겨 적는 노션 템플릿이 있어요. 아래에서 바로 볼 수 있어요.';
         } else if (done >= 7) {
           title = '12칸 중 ' + done + '칸 확인 — 남은 ' + remain + '칸이 이번 달 아낄 돈이에요';
           desc = '체크가 안 된 항목부터 처리하면 이번 달 고정비가 바로 줄어듭니다. 아래 순서대로 남아 있어요.';
@@ -3485,6 +3485,8 @@
           if (node.id === 'diagShare') track('diag-share', '진단 결과 복사·공유');
           return;
         }
+        var dt = node.getAttribute('data-track');
+        if (dt) { track(dt, node.getAttribute('data-track-title') || dt); return; }
 
         var href = node.getAttribute('href') || '';
         if (href.charAt(0) === '#') {
