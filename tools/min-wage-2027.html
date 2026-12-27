@@ -47,6 +47,44 @@
     @media (prefers-reduced-motion: reduce) {
       .pick-link, .pick-link:hover { transition: none; transform: none; }
     }
+    /* v1.9.26 (2026-12-27, C18): 알바 상황 프리셋 3종 */
+    .preset-box { margin-top: 12px; padding: 12px 12px 13px; border-radius: 16px; background: var(--forest-soft); border: 1px solid rgba(18, 80, 58, 0.16); }
+    .preset-label { font-size: 12.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; color: var(--forest-deep); }
+    .preset-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .preset-btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 52px; padding: 9px 10px; border: 1px solid rgba(18, 80, 58, 0.22); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+    .preset-btn:hover { border-color: var(--forest); transform: translateY(-1px); }
+    .preset-btn:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+    .preset-btn[aria-pressed="true"] { border-color: var(--forest); background: var(--forest); }
+    .preset-btn b { font-size: 12.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; word-break: keep-all; }
+    .preset-btn span { font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--ink-3); word-break: keep-all; }
+    .preset-btn[aria-pressed="true"] b { color: #fff; }
+    .preset-btn[aria-pressed="true"] span { color: rgba(255, 255, 255, 0.82); }
+    .preset-note { margin-top: 7px; font-size: 11.5px; line-height: 1.55; color: var(--ink-3); word-break: keep-all; }
+    /* v1.9.26 (2026-12-27, C18): 결과 아래 이번 주 알바비 챙길 3단계 체크리스트 */
+    .week-check { padding: 16px 18px 17px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 18px 40px -32px rgba(20, 40, 30, 0.45); }
+    .week-check .wk-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--coral); }
+    .week-check h3 { margin-top: 4px; font-size: 17px; font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; }
+    .week-steps { margin-top: 12px; display: grid; gap: 10px; list-style: none; padding: 0; counter-reset: wk; }
+    .week-steps li { position: relative; padding-left: 28px; counter-increment: wk; }
+    .week-steps li::before { content: counter(wk); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--forest); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .week-steps b { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; }
+    .week-steps span { display: block; margin-top: 1px; font-size: 12.5px; line-height: 1.62; color: var(--ink-2); word-break: keep-all; }
+    .week-foot { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line-2); font-size: 12.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all; }
+    .week-foot a { font-weight: 800; color: var(--forest-deep); text-decoration: underline; text-underline-offset: 3px; }
+    .week-foot a:hover { color: var(--coral-deep); }
+    @media (max-width: 720px) {
+      /* v1.9.26: 프리셋 박스가 첫 화면을 밀지 않도록 이 페이지 모바일에서만 히어로 키커를 접고 여백을 줄임 */
+      .hero .kicker { display: none; }
+      .hero h1 { margin-top: 0; }
+      .preset-box { padding: 10px 10px 11px; }
+      .preset-row { grid-template-columns: minmax(0, 1fr); gap: 4px; margin-top: 6px; }
+      .preset-btn { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 44px; padding: 5px 12px; }
+      .preset-note { margin-top: 5px; font-size: 11px; line-height: 1.5; }
+      .week-check { padding: 14px 16px 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .preset-btn, .preset-btn:hover { transition: none; transform: none; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .share-btn, .share-btn:hover { transition: none; transform: none; }
     }
@@ -87,7 +125,7 @@
         "price": "0",
         "priceCurrency": "KRW"
       },
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-27",
       "publisher": {
         "@type": "Organization",
         "name": "하루한칸랩"
@@ -202,6 +240,16 @@
             </div>
             <p class="calc-hint">2027년 최저시급 10,700원, 주 40시간(주 5일)이 미리 채워져 있어요. 숫자를 바꾸면 바로 다시 계산돼요.</p>
 
+            <div class="preset-box" role="group" aria-labelledby="presetLabel">
+              <p class="preset-label" id="presetLabel">내 알바 조건과 비슷한 예시로 3초 만에 시작해요</p>
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-preset="convenience" aria-pressed="false"><b>주 15시간 · 편의점(주휴 O)</b><span>시급 10,700 · 하루 5시간 × 3일 → 월 834,600원</span></button>
+                <button type="button" class="preset-btn" data-preset="cafe" aria-pressed="false"><b>주 14시간 · 카페(주휴 X)</b><span>시급 10,700 · 하루 3.5시간 × 4일 → 월 652,700원</span></button>
+                <button type="button" class="preset-btn" data-preset="weekend" aria-pressed="false"><b>주 20시간 · 주말+평일</b><span>시급 10,700 · 하루 5시간 × 4일 → 월 1,112,800원</span></button>
+              </div>
+              <p class="preset-note" id="presetNote">누르면 예시 값이 한 번에 들어가요. 내 금액으로 바꿔도 돼요.</p>
+            </div>
+
             <div class="field">
               <label for="hourly">시급 <small>2027년 최저시급 10,700원</small></label>
               <div class="unit-input">
@@ -304,6 +352,18 @@
                 <span class="share-hint">결과 요약과 이 계산기 주소를 함께 복사해요</span>
               </div>
             </div>
+
+            <!-- v1.9.26 (2026-12-27, C18): 결과 아래 이번 주 알바비 챙길 3단계 체크리스트 -->
+            <section class="week-check" aria-labelledby="albaWeekTitle">
+              <p class="wk-kicker">실행 체크리스트</p>
+              <h3 id="albaWeekTitle">이번 주 알바비 챙길 3단계</h3>
+              <ol class="week-steps">
+                <li><b>근로계약서에 적힌 주 소정근로시간이 15시간 이상인지 확인하기</b><span>주 15시간 이상이고 소정근로일을 개근하면 주휴수당이 붙어요. 계약서에 주휴수당 줄이 없어도 법으로 받을 수 있으니, 주휴 포함 월급이 최저임금(10,700원) 이상인지 비교해 보세요.</span></li>
+                <li><b>급여명세서에서 원천징수가 2.2%인지, 4대보험인지 확인하기</b><span>2027년 1월 지급분부터 인적용역 알바 원천징수는 3.3%에서 2.2%로 내려가요(소득세법 개정, 2026-12-22 공포). 급여명세서에 3.3%가 찍혀 있으면 2.2%로 다시 계산해 달라고 말하고, 근로계약이면 4대보험(약 9.99%) 공제가 맞는지 보세요.</span></li>
+                <li><b>주 15시간(월 60시간) 4대보험 경계 확인하기</b><span>주 15시간을 넘으면 국민연금·건강보험·고용보험 부담이 붙고, 월 60시간 미만이면 국민연금·건강보험 적용이 빠질 수 있어요. 공제 방식 토글로 4대보험과 3.3%를 견줘 실수령을 확인하세요.</span></li>
+              </ol>
+              <p class="week-foot">2.2% 원천징수는 <a href="part-time-tax-2027.html" data-track="cta-minwage-week-check-tax22" data-track-title="최저임금 계산기 · 3단계 체크리스트 → 알바 2.2% 환급 계산기">알바 2.2%·5월 환급 계산기</a>, 4대보험 부담은 <a href="four-insurance-2027.html" data-track="cta-minwage-week-check-ins" data-track-title="최저임금 계산기 · 3단계 체크리스트 → 4대보험 계산기">4대보험 계산기</a>에서 이어서 확인하고, 빠진 돈은 <a href="../index.html#free" data-track="cta-minwage-week-check-free" data-track-title="최저임금 계산기 · 3단계 체크리스트 → 무료 12칸 웹 점검표">무료 12칸 점검표</a>나 <a href="../assets/free-home-cost-checklist-2027-v2.pdf" download="free-home-cost-checklist-2027-v2.pdf" data-track="cta-minwage-week-check-pdf" data-track-title="최저임금 계산기 · 3단계 체크리스트 → 무료 점검표 PDF (A4 2쪽 · 클릭 링크 17개)">A4 2쪽 PDF(클릭 링크 17개 · 무료 계산기 8종)</a>로 점검해 보세요.</p>
+            </section>
 
             <!-- v1.9.14 (2026-12-26): CTA 3→1 7/7 완결 — 다른 마켓·다음 계산기는 접힌 「다른 곳에서 보기」로 -->
             <details class="more-links" aria-label="다른 곳에서 보기">
@@ -512,6 +572,35 @@
     var lblDeduct = $('lblDeduct'), bDeduct = $('bDeduct'), bNet = $('bNet');
     var DEFAULTS = { hourly: '10,700', weekly: '40', days: '5', mode: 'insurance' };
     var calcDone = false;
+    // v1.9.26 (2026-12-27, C18): 알바 상황 프리셋 3종 — 기존 입력칸과 계산 로직을 그대로 채웁니다(외부 의존 0).
+    //   convenience 주 15시간(하루 5시간 × 3일) → 주휴 3시간 → 78시간 × 10,700원 = 834,600원
+    //   cafe        주 14시간(하루 3.5시간 × 4일) → 주휴 없음 → 61시간 × 10,700원 = 652,700원
+    //   weekend     주 20시간(하루 5시간 × 4일) → 주휴 4시간 → 104시간 × 10,700원 = 1,112,800원
+    var PRESETS = {
+      convenience: { hourly: 10700, weekly: 15, days: 3, mode: 'insurance', name: '주 15시간 · 편의점(주휴 O)' },
+      cafe: { hourly: 10700, weekly: 14, days: 4, mode: 'insurance', name: '주 14시간 · 카페(주휴 X)' },
+      weekend: { hourly: 10700, weekly: 20, days: 4, mode: 'insurance', name: '주 20시간 · 주말+평일' }
+    };
+    function markPreset(key) {
+      var btns = document.querySelectorAll('[data-preset]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-preset') === key ? 'true' : 'false');
+      }
+    }
+    function applyPreset(key, silent) {
+      var p = PRESETS[key];
+      if (!p) return;
+      hourlyEl.value = p.hourly.toLocaleString('ko-KR');
+      weeklyEl.value = String(p.weekly);
+      daysEl.value = String(p.days);
+      $('deductIns').checked = p.mode === 'insurance';
+      $('deductFree').checked = p.mode === 'freelance';
+      markPreset(key);
+      compute();
+      var note = $('presetNote');
+      if (note) note.textContent = p.name + ' 예시 값을 넣었어요.';
+      if (!silent && window.hhTrack) window.hhTrack('preset-minwage-' + key, '최저임금 프리셋 · ' + p.name);
+    }
     var shareCopy = $('shareCopy'), shareToast = $('shareToast');
     var shareLine = '';
     var toastTimer = null;
@@ -666,6 +755,7 @@
     hourlyEl.addEventListener('input', function () {
       var d = digits(this.value).slice(0, 6);
       this.value = d ? parseInt(d, 10).toLocaleString('ko-KR') : '';
+      markPreset('');
       compute();
     });
     weeklyEl.addEventListener('input', function () {
@@ -673,28 +763,33 @@
       var parts = raw.split('.');
       if (parts.length > 2) raw = parts[0] + '.' + parts.slice(1).join('');
       this.value = raw.slice(0, 5);
+      markPreset('');
       compute();
     });
-    daysEl.addEventListener('change', compute);
-    $('deductIns').addEventListener('change', compute);
-    $('deductFree').addEventListener('change', compute);
+    daysEl.addEventListener('change', function () { markPreset(''); compute(); });
+    $('deductIns').addEventListener('change', function () { markPreset(''); compute(); });
+    $('deductFree').addEventListener('change', function () { markPreset(''); compute(); });
 
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.getAttribute) return;
+      var presetBtn = t.closest ? t.closest('[data-preset]') : null;
+      if (presetBtn) { applyPreset(presetBtn.getAttribute('data-preset')); return; }
       var h = t.getAttribute('data-hourly');
       var w = t.getAttribute('data-hours');
-      if (h) { hourlyEl.value = parseInt(h, 10).toLocaleString('ko-KR'); compute(); }
-      if (w) { weeklyEl.value = w; compute(); }
+      if (h) { hourlyEl.value = parseInt(h, 10).toLocaleString('ko-KR'); markPreset(''); compute(); }
+      if (w) { weeklyEl.value = w; markPreset(''); compute(); }
     });
 
     $('reset').addEventListener('click', function () {
       hourlyEl.value = DEFAULTS.hourly; weeklyEl.value = DEFAULTS.weekly; daysEl.value = DEFAULTS.days;
       $('deductIns').checked = true; $('deductFree').checked = false;
+      markPreset('');
       compute();
     });
 
     compute();
+    markPreset('');
   })();
   </script>
 </body>
