@@ -386,3 +386,136 @@ table.data tr:last-child td { border-bottom: 0; }
   html { scroll-behavior: auto; }
   .btn, .tool-card, .chip-btn { transition: none; }
 }
+
+/* ==========================================================================
+   v1.9.27 (2026-12-29) UI 리뉴얼 — 계산기 허브·계산기 8종 공통(화이트·웜그레이 카드 UI)
+   색·타이포·간격·라운드만 겹쳐 덮습니다. 계산 로직(CORE)·링크·이벤트·JSON-LD 무변경.
+   ========================================================================== */
+:root {
+  --paper: #F7F8FA;
+  --paper-2: #FFFFFF;
+  --card: #FFFFFF;
+  --ink: #191F28;
+  --ink-2: #4E5968;
+  --ink-3: #8B95A1;
+  --line: #E8EBEE;
+  --line-2: #D9DEE4;
+  --forest: #12503A;
+  --forest-deep: #0C3A2A;
+  --forest-soft: #EAF4EF;
+  --coral: #E5693A;
+  --coral-deep: #C7522B;
+  --gold: #F2A93B;
+  --night: #171C24;
+  --night-ink: #F2F4F6;
+  --night-soft: #98A2AE;
+  --shadow: 0 18px 40px -24px rgba(17, 24, 39, 0.22);
+}
+html { -webkit-tap-highlight-color: transparent; }
+body { background: var(--paper); color: var(--ink); line-height: 1.65; }
+::selection { background: rgba(18, 80, 58, 0.16); }
+:focus-visible { outline: 2px solid var(--forest); }
+
+/* ---------- 헤더 ---------- */
+.tool-header { background: rgba(255, 255, 255, 0.92); border-bottom: 1px solid var(--line); }
+.tool-header.scrolled { box-shadow: 0 10px 24px -22px rgba(17, 24, 39, 0.45); }
+.tool-header .wrap { height: 64px; }
+.brand { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+.tool-nav { color: var(--ink-2); }
+.tool-nav a { font-weight: 600; }
+.tool-nav a:hover { color: var(--ink); }
+.tool-nav a.active { color: var(--ink); font-weight: 700; border-bottom-color: var(--forest); }
+
+/* ---------- 히어로 ---------- */
+.hero { padding: clamp(28px, 4.2vw, 48px) 0 clamp(22px, 3.4vw, 36px); }
+.hero::before { background: radial-gradient(760px 420px at 88% 0%, rgba(18, 80, 58, 0.07), transparent 62%), radial-gradient(560px 340px at 2% 0%, rgba(242, 169, 59, 0.1), transparent 60%); }
+.crumbs { color: var(--ink-3); }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.kicker { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: var(--forest-soft); color: var(--forest); font-size: 12px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; text-transform: none; }
+.kicker::before { display: none; }
+.hero h1 { margin-top: 12px; font-size: clamp(28px, 4vw, 46px); line-height: 1.16; letter-spacing: -0.045em; color: var(--ink); }
+.hero h1 em { color: var(--forest); background: linear-gradient(transparent 68%, rgba(242, 169, 59, 0.34) 68%); }
+.lede { color: var(--ink-2); }
+.trust li { padding: 6px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.trust li.warn { border-color: #F6DCCB; background: #FFF3EC; color: var(--coral-deep); }
+.sec { padding: clamp(28px, 4vw, 52px) 0; }
+.sec-tint { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sec-title { font-size: clamp(22px, 2.8vw, 32px); line-height: 1.25; letter-spacing: -0.035em; }
+.sec-desc { color: var(--ink-2); }
+
+/* ---------- 계산기 카드 ---------- */
+.calc-card { padding: clamp(20px, 2.6vw, 30px); border-radius: 24px; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 50px -34px rgba(17, 24, 39, 0.28); }
+.calc-reset { color: var(--ink-3); }
+.calc-hint { color: var(--ink-3); }
+.unit-input { border-radius: 14px; border-color: var(--line-2); }
+select.field-select, .field select { border-radius: 14px; border-color: var(--line-2); }
+.seg { border-radius: 14px; background: var(--paper); border-color: var(--line); }
+.seg span { border-radius: 10px; }
+.opt-details { border-top-color: var(--line); }
+.result-card { border-radius: 24px; background: linear-gradient(155deg, #12503A 0%, #0C3A2A 60%, #082B1F 100%); box-shadow: 0 30px 56px -34px rgba(9, 45, 32, 0.6); }
+.result-bridge { border-radius: 16px; background: var(--forest-soft); border-color: rgba(18, 80, 58, 0.14); }
+.more-links { border-radius: 16px; background: var(--forest-soft); border-color: rgba(18, 80, 58, 0.14); }
+.cta-card { border-radius: 22px; border: 1px solid var(--line); background: #fff; box-shadow: 0 24px 50px -34px rgba(17, 24, 39, 0.28); }
+.table-wrap { border-radius: 16px; border-color: var(--line); }
+.source-box { border-radius: 16px; border-color: var(--line); }
+
+/* ---------- 버튼 ---------- */
+.btn { border-radius: 14px; font-weight: 700; }
+.btn-primary { background: var(--forest); color: #fff; box-shadow: 0 10px 20px -12px rgba(18, 80, 58, 0.6); }
+.btn-primary:hover { background: var(--forest-deep); transform: translateY(-1px); }
+.btn-forest { background: var(--forest); color: #fff; box-shadow: 0 10px 20px -14px rgba(18, 80, 58, 0.55); }
+.btn-forest:hover { background: var(--forest-deep); transform: translateY(-1px); }
+.btn-ghost { background: #fff; color: var(--ink); border-color: var(--line-2); }
+.btn-ghost:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+/* ---------- 허브 카드 ---------- */
+.tool-cards { gap: 14px; margin-top: 20px; }
+.tool-card { padding: 24px 24px 20px; border-radius: 22px; border: 1px solid var(--line); background: #fff; box-shadow: 0 2px 6px rgba(17, 24, 39, 0.03); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.tool-card:hover { transform: translateY(-2px); border-color: #C9E0D4; box-shadow: 0 18px 32px -22px rgba(17, 24, 39, 0.35); }
+.tool-card::before { content: ""; display: block; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 14px; background: var(--forest-soft) center / 22px 22px no-repeat; }
+.tool-card:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2312503A%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2010.6%2012%204l8%206.6V19a1.4%201.4%200%200%201-1.4%201.4h-4.1v-6.1H9.5v6.1H5.4A1.4%201.4%200%200%201%204%2019z%27%2F%3E%3C%2Fsvg%3E"); }
+.tool-card:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2312503A%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203.2c3.3%203.9%205.8%206.4%205.8%2010.2a5.8%205.8%200%200%201-11.6%200c0-2.2.9-3.9%202.4-5.7.4%201.5%201.2%202.4%202.1%202.9.2-2.6.6-5%201.3-7.4z%27%2F%3E%3C%2Fsvg%3E"); }
+.tool-card:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2312503A%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%276.8%27%20y%3D%272.6%27%20width%3D%2710.4%27%20height%3D%2718.8%27%20rx%3D%272.6%27%2F%3E%3Cpath%20d%3D%27M10.8%2018.2h2.4%27%2F%3E%3C%2Fsvg%3E"); }
+.tool-card:nth-child(4)::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2312503A%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275.2%27%20width%3D%2718%27%20height%3D%2713.6%27%20rx%3D%273%27%2F%3E%3Cpath%20d%3D%27M3%2010.2h18%27%2F%3E%3Cpath%20d%3D%27M6.8%2015h3.6%27%2F%3E%3C%2Fsvg%3E"); }
+.tool-card:nth-child(5)::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2312503A%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278.6%27%2F%3E%3Cpath%20d%3D%27m8.7%208.6%203.3%203.6%203.3-3.6M12%2012.2v4.4M9.1%2012.6h5.8M9.1%2014.8h5.8%27%2F%3E%3C%2Fsvg%3E"); }
+.tool-card:nth-child(6)::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2312503A%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203.4%2019%206v6c0%204.2-2.9%207.3-7%208.6-4.1-1.3-7-4.4-7-8.6V6z%27%2F%3E%3Cpath%20d%3D%27m8.8%2012%202.3%202.3%204.1-4.4%27%2F%3E%3C%2Fsvg%3E"); }
+.tool-card:nth-child(7)::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2312503A%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%273%27%20width%3D%2714%27%20height%3D%2718%27%20rx%3D%273%27%2F%3E%3Cpath%20d%3D%27M8.4%207.6h7.2%27%2F%3E%3Cpath%20d%3D%27M8.4%2012.2h1.2M11.4%2012.2h1.2M14.4%2012.2h1.2M8.4%2015.8h1.2M11.4%2015.8h1.2M14.4%2015.8h1.2%27%2F%3E%3C%2Fsvg%3E"); }
+.tool-card:nth-child(8)::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2312503A%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%274%27%20y%3D%273.6%27%20width%3D%2716%27%20height%3D%2713.4%27%20rx%3D%273.2%27%2F%3E%3Cpath%20d%3D%27M4%2010h16%27%2F%3E%3Cpath%20d%3D%27M7.6%2017v2.4M16.4%2017v2.4%27%2F%3E%3Cpath%20d%3D%27M7.6%2013.6h1M15.4%2013.6h1%27%2F%3E%3C%2Fsvg%3E"); }
+.tool-no { font-size: 11.5px; font-weight: 700; letter-spacing: 0; color: var(--ink-3); }
+.tool-card h2 { margin-top: 6px; font-size: 18px; font-weight: 700; line-height: 1.38; letter-spacing: -0.03em; }
+.tool-card p { margin-top: 8px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+.tool-meta span { padding: 5px 10px; background: var(--forest-soft); color: var(--forest); font-size: 11.5px; font-weight: 600; }
+.tool-go { padding-top: 16px; font-size: 13.5px; font-weight: 700; color: var(--forest); }
+.tool-card:hover .tool-go { color: var(--forest-deep); }
+.related-card { border-radius: 16px; border-color: var(--line); background: #fff; }
+.faq-list details { border-radius: 16px; border-color: var(--line); background: #fff; }
+.faq-list summary::after { color: var(--forest); }
+
+/* ---------- 푸터 ---------- */
+.site-footer { padding: 32px 0 44px; border-top: 1px solid var(--line); background: #fff; }
+.site-footer p { color: var(--ink-3); }
+.site-footer a { color: var(--ink-2); }
+.foot-brand { color: var(--ink); }
+
+/* ---------- 반응형 보정 (원래 모바일 값 유지) ---------- */
+@media (max-width: 960px) {
+  .tool-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .tool-header .wrap { height: 58px; }
+  .brand { font-size: 17px; }
+  .hero { padding-top: 10px; padding-bottom: 14px; }
+  .hero .crumbs { font-size: 11.5px; }
+  .hero .kicker { margin-top: 8px; padding: 4px 10px; font-size: 10.5px; letter-spacing: 0.02em; }
+  .hero h1 { margin-top: 6px; font-size: clamp(26px, 7.4vw, 36px); }
+  .hero .lede { margin-top: 8px; font-size: 13.5px; line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .calc-card { padding: 14px 16px 16px; border-radius: 20px; }
+  .calc-head h2 { font-size: 16px; }
+  .tool-card { padding: 18px 18px 16px; border-radius: 20px; }
+  .tool-card::before { width: 40px; height: 40px; margin-bottom: 12px; border-radius: 13px; }
+  .tool-card h2 { font-size: 17px; }
+  .sec { padding: 22px 0; }
+  .calc-sec { padding-top: 10px; }
+  .sec-title { font-size: 22px; }
+}
